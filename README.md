@@ -31,6 +31,7 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 | `content1.js`, `content2.js` | Kapitel 1 (Psychologie als Wissenschaft) und 9 (Lernen, nicht-assoziatives Lernen), je mit Karten, Kreuz- und offenen Aufgaben |
 | `content3.js`, `content4.js`, `content5.js` | Kapitel 11 (Operante Konditionierung), 12 (Lernen am Modell), 2 (Gedächtnis), 3 (Vergessen und Abruf), 10 (Klassische Konditionierung) aus Sitzung 3–5 |
 | `content7.js` | Kapitel 6 (Exekutive Funktionen und Selbststeuerung) aus Sitzung 6 |
+| `content8.js` | Kapitel 5 (Motivation) aus Sitzung 7 (Input 4) und Sitzung 8 |
 | `content6.js` | Klausurschärfung (17.11.): Kreuzaufgaben nach dem Muster 24/25 (eine, keine oder alle Aussagen wahr), Verbindungsfragen `xv-…`, Karten zu Bild- und Grafikfolien als Ergänzung (`erg:true`) |
 | `cardinfo.js` | Kontextzeile (Vorderseite) und dezente i-Infos (Rückseite) je Karte |
 | `diag.js` | Rechentrainer Diagnostik: z-Wert, Abweichungs-IQ, Normskalen, Normalverteilung, Prozentrang, Testvergleich |

@@ -6,7 +6,7 @@ let sess=null;
 const dayIndex=()=>Math.floor(dayStart()/864e5);
 /* Neue Karten (03.12.): erst aus Kapiteln mit gelesener Lektion, sonst in der Reihenfolge der Vorlesung (Sitzung 1–6),
    dann die übrigen Kapitel. Neue Karten zeigen sich zuerst zum Kennenlernen (views.js), Lesen vorher ist nicht nötig. */
-const FRESH_ORDER=[1,9,10,11,12,2,3,6];
+const FRESH_ORDER=[1,9,10,11,12,2,3,6,5];
 function freshChapter(){ const has=n=>(CARDS[n]||[]).some(x=>!isSeen(x.id));
   for(const ch of CHAPTERS){ const L=LESSONS[ch.n]||[]; if(L.some(x=>lessonState(x.id)) && has(ch.n)) return ch.n; }
   for(const n of FRESH_ORDER.concat(CHAPTERS.map(c=>c.n))) if(has(n)) return n; return 0; }

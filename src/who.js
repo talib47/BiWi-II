@@ -24,7 +24,13 @@ const WHO_SETS={
     cats:{upd:"Updating", inh:"Inhibition", shift:"Switching/Shifting"}},
   srl:{t:"Welche Phase nach Pintrich?", kap:6, q:"In welche Phase der Selbstregulation beim Lernen (Pintrich, 2000) gehört das?",
     hint:"Vorher (planen, Ziele, Erwartungen), währenddessen beobachten (Monitoring), währenddessen eingreifen (Kontrolle) oder hinterher bewerten (Reflexion)?",
-    cats:{plan:"Voraussicht, Planung, Aktivierung", mon:"Monitoring", kon:"Kontrolle", ref:"Reaktion, Reflexion"}}
+    cats:{plan:"Voraussicht, Planung, Aktivierung", mon:"Monitoring", kon:"Kontrolle", ref:"Reaktion, Reflexion"}},
+  sdt:{t:"Welche Regulation?", kap:5, q:"Wo liegt dieser Beweggrund auf dem Kontinuum nach Deci & Ryan (2000)?",
+    hint:"Belohnung oder Strafe von außen? Schlechtes Gewissen? Ist mir das Ergebnis wichtig, passt es zu meinen Werten? Oder macht schon die Tätigkeit Freude?",
+    cats:{ext:"Externale Regulation", intro:"Introjizierte Regulation", ident:"Identifizierte Regulation", integ:"Integrierte Regulation", intr:"Intrinsische Motivation"}},
+  attr:{t:"Welche Ursache nach Weiner?", kap:5, q:"Wie ordnet sich diese Erklärung nach Lokation und Stabilität ein (Weiner, 1979)?",
+    hint:"Liegt die Ursache in der Person oder außerhalb? Bleibt sie über die Zeit gleich oder schwankt sie?",
+    cats:{is:"internal, stabil", iv:"internal, variabel", es:"external, stabil", ev:"external, variabel"}}
 };
 const WHO=[
  {id:"l01", set:"lern", t:"Nach zwei Wochen im neuen Klassenraum bemerkt Ayla das Rauschen der Lüftung nicht mehr.", s:"hab", ex:"Ein schwacher, regelmäßiger Reiz wird wiederholt dargeboten, die Reaktion wird schwächer."},
@@ -74,6 +80,22 @@ const WHO=[
  {id:"k06", set:"kkb", t:"Ein Licht wird mehrmals vor dem Ton gezeigt, auf den der Hund schon speichelt, aber nie mit Futter. Bald speichelt er beim Licht.", s:"zwei", ex:"Folie Sitzung 3: Lernen ohne US, der dritte Reiz wird zum abgeschwächten CS."},
  {id:"k07", set:"kkb", t:"Ein Kind, das Angst vor einer weißen Ratte gelernt hat, reagiert auch auf ein weißes Kaninchen ängstlich.", s:"gen", ex:"Ähnliche Reize lösen eine (meist schwächere) CR aus."}
  ,{id:"e01", set:"ef", t:"Beim Diktat schreibt Lukas „das“ statt „dass“, obwohl er die Regel kennt. Er muss die gewohnte Schreibweise bewusst bremsen.", s:"inh", ex:"Eine vorherrschende, eingeschliffene Antworttendenz wird unterdrückt."},
+ {id:"m01", set:"sdt", t:"Ben macht seine Aufgaben nur, weil es dafür Pluspunkte gibt.", s:"ext", ex:"Äußere Belohnung: „für eine Belohnung“."},
+ {id:"m02", set:"sdt", t:"Aylin übt Vokabeln, weil sie sonst ein schlechtes Gewissen hätte.", s:"intro", ex:"Innere Belohnung und Strafe: „ich sollte es tun …“."},
+ {id:"m03", set:"sdt", t:"Malte lernt Englisch, weil er später im Ausland arbeiten möchte.", s:"ident", ex:"Das Ergebnis ist ihm persönlich wichtig: „es ist wichtig …“."},
+ {id:"m04", set:"sdt", t:"Für Lea gehört gründliches Arbeiten einfach zu der Person, die sie sein will.", s:"integ", ex:"In Einklang mit den eigenen Werten und dem Selbstbild."},
+ {id:"m05", set:"sdt", t:"Can programmiert nachmittags, weil ihm das Tüfteln selbst Spaß macht.", s:"intr", ex:"„Aus Freude an der Tätigkeit“."},
+ {id:"m06", set:"sdt", t:"Nora räumt den Klassenraum auf, damit sie keinen Eintrag ins Klassenbuch bekommt.", s:"ext", ex:"Vermeidung einer äußeren Strafe."},
+ {id:"m07", set:"sdt", t:"Elias meldet sich oft, weil er vor den anderen nicht dumm dastehen will.", s:"intro", ex:"Ich-Beteiligung und Selbstwert: innerer Druck, noch fremdbestimmt."},
+ {id:"m08", set:"sdt", t:"Sara liest Romane, weil sie beim Lesen alles um sich herum vergisst.", s:"intr", ex:"Freude an der Tätigkeit, Nähe zum Flow."},
+ {id:"a01", set:"attr", t:"„Ich bin halt nicht begabt in Mathe.“", s:"is", ex:"Fähigkeit: internal, stabil (und unkontrollierbar)."},
+ {id:"a02", set:"attr", t:"„Ich hab diesmal einfach zu wenig gelernt.“", s:"iv", ex:"Kurzfristiger Aufwand: internal, instabil (und kontrollierbar)."},
+ {id:"a03", set:"attr", t:"„Die Arbeiten bei Frau K. sind immer extrem schwer.“", s:"es", ex:"Aufgabenschwierigkeit: external, stabil."},
+ {id:"a04", set:"attr", t:"„Ich hatte Glück, genau das kam dran.“", s:"ev", ex:"Glück: external, instabil."},
+ {id:"a05", set:"attr", t:"„Ich war krank und total müde an dem Tag.“", s:"iv", ex:"Situativer Zustand (Gesundheit, Energie): internal, instabil."},
+ {id:"a06", set:"attr", t:"„Mein Sitznachbar hat mir in der Stunde vorher alles noch mal erklärt.“", s:"ev", ex:"Aktuell verfügbare Unterstützung: external, instabil."},
+ {id:"a07", set:"attr", t:"„Ich arbeite das ganze Jahr regelmäßig mit, darum klappt es.“", s:"is", ex:"Langfristiges Engagement: internal, stabil."},
+ {id:"a08", set:"attr", t:"„Meine Eltern helfen mir immer bei den Hausaufgaben.“", s:"es", ex:"Dauerhaft verfügbare soziale Ressourcen: external, stabil."},
  {id:"e02", set:"ef", t:"Beim Kopfrechnen einer langen Aufgabe merkt sich Nora jedes neue Zwischenergebnis und vergisst das alte.", s:"upd", ex:"Arbeitsgedächtnisinhalte werden überwacht und laufend aktualisiert."},
  {id:"e03", set:"ef", t:"Erst sortiert die Klasse Wörter nach Wortart, dann sollen sie dieselben Wörter nach Silbenzahl ordnen.", s:"shift", ex:"Wechsel zwischen Regeln bzw. Strategien: kognitive Flexibilität. Wer bei der alten Regel bleibt, perseveriert."},
  {id:"e04", set:"ef", t:"Obwohl draußen die Feuerwehr vorbeifährt, bleibt Emre bei seiner Aufgabe sitzen.", s:"inh", ex:"Eine naheliegende Reaktion (aufstehen, hinsehen) wird unterdrückt."},

@@ -8,7 +8,7 @@ const CHAPTERS=[
   {n:2,  teil:1, title:"Gedächtnis", teaser:"Modales Modell, Gedächtnissysteme, episodisches und prozedurales Gedächtnis, Schlaf, Kurzzeit- und Arbeitsgedächtnis."},
   {n:3,  teil:1, title:"Vergessen und Abruf", teaser:"Enkodierung, Gedächtnis als Konstruktion, Abruf-Cues, Interferenz, Cue-Overload, abrufinduziertes Vergessen."},
   {n:4,  teil:1, title:"Emotion", teaser:"Circumplexmodell nach Russell (Valenz und Erregung) und Strategien der Emotionsregulation."},
-  {n:5,  teil:1, title:"Motivation", teaser:"Intrinsisch und extrinsisch, Erwartungs-Wert-Modell nach Atkinson, Attribution und Feedback."},
+  {n:5,  teil:1, title:"Motivation", teaser:"Person as machine vs. scientist, Maslow, Equity, Atkinson und Eccles, Selbstbestimmungstheorie, Zielorientierungen, Attribution nach Weiner."},
   {n:6,  teil:1, title:"Exekutive Funktionen und Selbststeuerung", teaser:"Frontalhirnsyndrom, Updating, Inhibition, Shifting, Entwicklung und Förderung, Selbstregulation und Selbstkontrolle, Modelle selbstregulierten Lernens."},
   {n:7,  teil:1, title:"Aufmerksamkeit", teaser:"Selektive und geteilte Aufmerksamkeit, Aufmerksamkeitssteuerung."},
   {n:8,  teil:1, title:"Intelligenz", teaser:"Von Binet bis Wechsler, Generalfaktor, fluide und kristalline Intelligenz, Anlage und Umwelt nach Plomin."},
