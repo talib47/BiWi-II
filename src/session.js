@@ -4,7 +4,12 @@
    Gemischtes Üben (Interleaving) und Abstände (Spacing), ohne dass du selbst planen musst. */
 let sess=null;
 const dayIndex=()=>Math.floor(dayStart()/864e5);
-function freshChapter(){ for(const ch of CHAPTERS){ const L=LESSONS[ch.n]||[]; if(L.some(x=>lessonState(x.id)) && (CARDS[ch.n]||[]).some(x=>!isSeen(x.id))) return ch.n; } return 0; }
+/* Neue Karten (03.12.): erst aus Kapiteln mit gelesener Lektion, sonst in der Reihenfolge der Vorlesung (Sitzung 1–6),
+   dann die übrigen Kapitel. Neue Karten zeigen sich zuerst zum Kennenlernen (views.js), Lesen vorher ist nicht nötig. */
+const FRESH_ORDER=[1,9,10,11,12,2,3,6];
+function freshChapter(){ const has=n=>(CARDS[n]||[]).some(x=>!isSeen(x.id));
+  for(const ch of CHAPTERS){ const L=LESSONS[ch.n]||[]; if(L.some(x=>lessonState(x.id)) && has(ch.n)) return ch.n; }
+  for(const n of FRESH_ORDER.concat(CHAPTERS.map(c=>c.n))) if(has(n)) return n; return 0; }
 /* Höchstens vier Schritte (23.11.): 1 Karten (fällige und neue zusammen), 2 Fragen (Verständnisfragen,
    Kreuzaufgaben und Zuordnen gemischt, alle als Auswahlkarten), 3 abwechselnd offene Aufgabe oder Rechenaufgabe,
    4 Neu lernen, wenn eine Lektion ansteht. */
