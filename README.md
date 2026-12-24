@@ -32,6 +32,8 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 | `content3.js`, `content4.js`, `content5.js` | Kapitel 11 (Operante Konditionierung), 12 (Lernen am Modell), 2 (Gedächtnis), 3 (Vergessen und Abruf), 10 (Klassische Konditionierung) aus Sitzung 3–5 |
 | `content7.js` | Kapitel 6 (Exekutive Funktionen und Selbststeuerung) aus Sitzung 6 |
 | `content8.js` | Kapitel 5 (Motivation) aus Sitzung 7 (Input 4) und Sitzung 8 |
+| `content9.js` | Kapitel 4 (Emotion) aus Sitzung 9, dazu Ergänzungen zu Kapitel 5 (SMART, Klausuraufgabe 24/25) |
+| `content10.js` | Kapitel 8 (Intelligenz, Klausurteil 3) aus Sitzung 10, mit den Grafikaufgaben Plomin, Interaktionstypen, gf/gc |
 | `content6.js` | Klausurschärfung (17.11.): Kreuzaufgaben nach dem Muster 24/25 (eine, keine oder alle Aussagen wahr), Verbindungsfragen `xv-…`, Karten zu Bild- und Grafikfolien als Ergänzung (`erg:true`) |
 | `cardinfo.js` | Kontextzeile (Vorderseite) und dezente i-Infos (Rückseite) je Karte |
 | `diag.js` | Rechentrainer Diagnostik: z-Wert, Abweichungs-IQ, Normskalen, Normalverteilung, Prozentrang, Testvergleich |
@@ -55,7 +57,7 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 ## Stand der Inhalte
 
 Grundlage: Folien Heine WiSe 26/27, Lehrbuch Urhahne/Dresel/Fischer (2019, im Projekt), Altklausuren (WiSe 17/18, 18/19, 22/23, 24/25), Fragenkatalog „Fragen Heine“. Studentische Unterlagen nur nach Prüfung.
-Fertig: Kapitel 1 und 9 (Sitzungen 1–2), Kapitel 2, 3, 10, 11 und 12 (Sitzungen 3–5), Kapitel 6 (Sitzung 6) sowie Kapitel 16 (Normwerte). Übrige Kapitel stehen im Lernpfad als „folgt“.
+Fertig: Kapitel 1 und 9 (Sitzungen 1–2), Kapitel 2, 3, 10, 11 und 12 (Sitzungen 3–5), Kapitel 6 (Sitzung 6), Kapitel 5 (Sitzungen 7–9), Kapitel 4 (Sitzung 9), Kapitel 8 (Sitzung 10) sowie Kapitel 16 (Normwerte). Übrige Kapitel stehen im Lernpfad als „folgt“.
 
 ## Updates
 

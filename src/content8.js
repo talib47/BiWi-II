@@ -122,7 +122,7 @@ check:[
 <tr><th>Annäherung (Erfolg)</th><td>Task-approach</td><td>Self-approach</td><td>Other-approach</td></tr>
 <tr><th>Vermeidung (Misserfolg)</th><td>Task-avoidance</td><td>Self-avoidance</td><td>Other-avoidance</td></tr></table>
 <p>Maßstäbe: die <b>Anforderung der Aufgabe</b>, <b>intrapersonale Standards</b> (Lernverlauf, „ME-Self“) oder <b>interpersonale Standards</b>. Aufgabe und Selbst bilden die <b>Mastery orientation</b>, Andere die <b>Performance orientation</b>.</p>
-<div class="litbox"><p><span class="lit">Lehrbuch</span> SMART steht für spezifisch, messbar, attraktiv, realistisch und terminiert.</p></div>
+<p><b>SMART</b> steht für <b>s</b>pezifisch, <b>m</b>essbar, <b>a</b>ttraktiv (bzw. ausführbar, akzeptiert), <b>r</b>ealistisch und <b>t</b>erminiert (Folie 5, Sitzung 9).</p>
 <p class="small muted">Folien 23–25 (Sitzung 8)</p>`,
 check:[
  {q:"Eine Schülerin will vor allem besser abschneiden als ihre Mitschüler. Welches Ziel ist das nach Elliot et al. (2011)?", o:["Task-approach","Self-approach","Other-approach","Other-avoidance"], a:2, ex:"Interpersonaler Standard (andere) und Annäherung an Erfolg: Other-approach, also Performance orientation.", w:["Hier wäre der Maßstab die Aufgabe selbst (alles richtig lösen).","Hier wäre der Maßstab der eigene Lernverlauf (besser als ich letzte Woche).",null,"Vermeidung hieße: nicht schlechter sein als die anderen."]},

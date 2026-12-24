@@ -26,6 +26,11 @@ const ABBR={
  "AIQ":["Abweichungs-IQ","100 + 15 · z (Wechsler)"],
  "SD":["Standardabweichung","durchschnittliche Streuung um den Mittelwert"],
  "PR":["Prozentrang","Anteil der Vergleichsgruppe, der gleich gut oder schlechter ist"],
+ "gf":["fluide Intelligenz","angeborene Denkfähigkeit, z. B. Schlussfolgern"],
+ "gc":["kristalline Intelligenz","erworbenes Wissen, z. B. Wortschatz"],
+ "BIS":["Berliner Intelligenzstrukturtest","erfasst vier Operationen und drei Inhalte (Jäger)"],
+ "CFT":["Culture Fair Test, Grundintelligenztest","sprachfrei, misst fluide Intelligenz"],
+ "INVO":["Modell individueller Voraussetzungen erfolgreichen Lernens","Zahnradbild von Hasselhorn & Gold"],
  "KMK":["Kultusministerkonferenz","Konferenz der Bildungsminister der Länder"],
  "WCST":["Wisconsin Card Sorting-Test","Test zu Strategiewechsel und Perseveration"],
  "S → S":["Reiz → Reiz","klassische Konditionierung: zwei Reize werden verknüpft"],
@@ -37,7 +42,7 @@ const ABBR_RE=new RegExp("(^|[^\\p{L}\\p{N}])("+Object.keys(ABBR).sort((a,b)=>b.
 function abbrMark(root){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
     const p=n.parentElement; if(!p||!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-    if(p.closest("abbr,button,textarea,input,select,script,style,.eq,#sessbar,#focusbar,nav,.qhtxt,.abpop")) return NodeFilter.FILTER_REJECT;
+    if(p.closest("abbr,svg,button,textarea,input,select,script,style,.eq,#sessbar,#focusbar,nav,.qhtxt,.abpop")) return NodeFilter.FILTER_REJECT;
     ABBR_RE.lastIndex=0; return ABBR_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
   const L=[]; while(w.nextNode()) L.push(w.currentNode);
   for(const n of L){ const t=n.nodeValue, f=document.createDocumentFragment(); let last=0; ABBR_RE.lastIndex=0; let m;
