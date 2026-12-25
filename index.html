@@ -154,6 +154,9 @@ nav button[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
 .chap .bar{grid-column:2/-1}
 .chap.off .no,.chap.off .t{color:var(--muted)}
 .chap:disabled{cursor:default}
+.chaprow{display:grid;grid-template-columns:minmax(0,1fr) 30px;border-top:1px solid var(--line)}.chaprow:first-child{border-top:0}.chaprow .chap{border-top:0}
+.chapdl{display:flex;align-items:flex-start;justify-content:center;width:44px;min-height:44px;margin-left:-2px;padding:14px 0 0;background:none;border:0;color:var(--muted)}.chapdl svg{width:20px;height:20px}
+.chapdl:active{opacity:.5}@media (hover:hover){.chapdl:hover{color:var(--accent)}}
 .chap .d.src{color:var(--accent);font-weight:600}
 .modes{display:flex;flex-direction:column}
 .mode{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
@@ -999,7 +1002,7 @@ function judge(step,raw){
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel mit Farbe und Luft: je Thema eine Farbe (Register am Rand, Nummern, Schlüsselwörter, Namen), feste Abstände (17 pt zwischen Themen, 11 pt zwischen Zeilen, 2 pt in Listen; `PCSS` in `tools/pdf.py`)", "y": "Talib: mehr Farbe, mehr auf Abstände achten"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel nach festen Mustern (Form verrät die Art der Antwort: `seq`, `stair`, `set`, `dir`, `pair` in `src/pauk.js`), Seite ganz genutzt, Namen wie Bloom und Weinert dezent farbig, Eselsbrücke unter dem Stichwort", "y": "Talib: Platz sinnvoller nutzen, Schritte untereinander, gehirnschonend, Namen hervorheben"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel dezenter: Gruppentitel klein am linken Rand, nur feine Linien zwischen Gruppen, wenig Fettung, keine Farbflächen, kleiner Punkt statt Stern für Altklausur; „Theorie mitnehmen“ als ruhige Liste statt Knöpfe", "y": "Talib: „bisschen dezenter und schöner“"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel als Muster für Kapitel 1 (eine A4-Seite, Knopf „Paukzettel“ unter „Theorie mitnehmen“, „Als PDF“ heißt jetzt „Ausführlich“); übrige Kapitel erst nach Freigabe", "y": "Talib will zum Wiederholen eine schmale Fassung mit dem Nötigsten"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Kapitel im Lernpfad jetzt in der Reihenfolge der Vorlesung und lückenlos 1–12 nummeriert (`no`, `kapNo` in `content.js`; `n` bleibt interner Schlüssel, Lernstand unberührt), je Kapitel Sitzung und Klausurteil sichtbar, 11 Themen ohne Folien ohne Nummer unter „Kommt noch“, „Neu lernen“ folgt derselben Reihenfolge; neu „Theorie mitnehmen“ je Kapitel: PDF und Text kopieren (Muster, wartet auf Freigabe)", "y": "Talib: Die Nummern liefen kreuz und quer (nach Klausurteil sortiert, 8 hinter 14, Lücken durch leere Kapitel); er will die Theorie in NotebookLM geben und ausdrucken"}, {"d": "2026-12-24", "a": "BiWi II", "w": "Update Sitzung 9 und 10: Kapitel 4 Emotion neu in `src/content9.js` (6 Lektionen, 35 Karten, 17 Verständnisfragen, 14 Kreuzaufgaben, 2 offene Aufgaben), Kapitel 8 Intelligenz neu in `src/content10.js` (9 Lektionen, 45 Karten, 22 Verständnisfragen, 20 Kreuzaufgaben, 4 offene Aufgaben), Wahr-Anteil 48 %; erstmals Grafikaufgaben zum Beschriften (`GRAPHS`: Circumplex wie Klausur 24/25, Plomin wie Klausur 22/23, Interaktionstypen, fluide/kristallin); vier Zuordnen-Sätze (Emotionstheorie, Ansatz der Regulation, Genotyp-Umwelt-Interaktion, Intelligenzmodell); echte Klausuraufgaben x5-16, x8-01, k4-1, k8-1, k8-2; Kapitel 8 von Klausurteil 1 nach 3 verschoben; Abkürzungen in SVG-Grafiken werden nicht mehr markiert (`svg` in `abbrMark`, sonst verschwindet das Kürzel aus der Grafik)", "y": "Talib hat die Folien hochgeladen; Heine führt Intelligenz unter Diagnostik, und in der Klausur 24/25 stand es in Teil 3"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-25", "a": "BiWi II", "w": "Dezentes Download-Symbol rechts neben jedem Kapitel im Lernpfad: öffnet ein Blatt mit Paukzettel, Ausführlich und Text für NotebookLM (`showExportSheet` in `src/export.js`, dieselbe Liste wie im Kapitel)", "y": "Talib will direkt von der Startseite herunterladen"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel mit Farbe und Luft: je Thema eine Farbe (Register am Rand, Nummern, Schlüsselwörter, Namen), feste Abstände (17 pt zwischen Themen, 11 pt zwischen Zeilen, 2 pt in Listen; `PCSS` in `tools/pdf.py`)", "y": "Talib: mehr Farbe, mehr auf Abstände achten"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel nach festen Mustern (Form verrät die Art der Antwort: `seq`, `stair`, `set`, `dir`, `pair` in `src/pauk.js`), Seite ganz genutzt, Namen wie Bloom und Weinert dezent farbig, Eselsbrücke unter dem Stichwort", "y": "Talib: Platz sinnvoller nutzen, Schritte untereinander, gehirnschonend, Namen hervorheben"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel dezenter: Gruppentitel klein am linken Rand, nur feine Linien zwischen Gruppen, wenig Fettung, keine Farbflächen, kleiner Punkt statt Stern für Altklausur; „Theorie mitnehmen“ als ruhige Liste statt Knöpfe", "y": "Talib: „bisschen dezenter und schöner“"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel als Muster für Kapitel 1 (eine A4-Seite, Knopf „Paukzettel“ unter „Theorie mitnehmen“, „Als PDF“ heißt jetzt „Ausführlich“); übrige Kapitel erst nach Freigabe", "y": "Talib will zum Wiederholen eine schmale Fassung mit dem Nötigsten"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Kapitel im Lernpfad jetzt in der Reihenfolge der Vorlesung und lückenlos 1–12 nummeriert (`no`, `kapNo` in `content.js`; `n` bleibt interner Schlüssel, Lernstand unberührt), je Kapitel Sitzung und Klausurteil sichtbar, 11 Themen ohne Folien ohne Nummer unter „Kommt noch“, „Neu lernen“ folgt derselben Reihenfolge; neu „Theorie mitnehmen“ je Kapitel: PDF und Text kopieren (Muster, wartet auf Freigabe)", "y": "Talib: Die Nummern liefen kreuz und quer (nach Klausurteil sortiert, 8 hinter 14, Lücken durch leere Kapitel); er will die Theorie in NotebookLM geben und ausdrucken"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -1128,7 +1131,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel mit Farbe und Luft: je Thema eine Farbe (Register am Rand, Nummern, Schlüsselwörter, Namen), feste Abstände (17 pt zwischen Themen, 11 pt zwischen Zeilen, 2 pt in Listen; `PCSS` in `tools/pdf.py`)", "y": "Talib: mehr Farbe, mehr auf Abstände achten"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel nach festen Mustern (Form verrät die Art der Antwort: `seq`, `stair`, `set`, `dir`, `pair` in `src/pauk.js`), Seite ganz genutzt, Namen wie Bloom und Weinert dezent farbig, Eselsbrücke unter dem Stichwort", "y": "Talib: Platz sinnvoller nutzen, Schritte untereinander, gehirnschonend, Namen hervorheben"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel dezenter: Gruppentitel klein am linken Rand, nur feine Linien zwischen Gruppen, wenig Fettung, keine Farbflächen, kleiner Punkt statt Stern für Altklausur; „Theorie mitnehmen“ als ruhige Liste statt Knöpfe", "y": "Talib: „bisschen dezenter und schöner“"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel als Muster für Kapitel 1 (eine A4-Seite, Knopf „Paukzettel“ unter „Theorie mitnehmen“, „Als PDF“ heißt jetzt „Ausführlich“); übrige Kapitel erst nach Freigabe", "y": "Talib will zum Wiederholen eine schmale Fassung mit dem Nötigsten"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Kapitel im Lernpfad jetzt in der Reihenfolge der Vorlesung und lückenlos 1–12 nummeriert (`no`, `kapNo` in `content.js`; `n` bleibt interner Schlüssel, Lernstand unberührt), je Kapitel Sitzung und Klausurteil sichtbar, 11 Themen ohne Folien ohne Nummer unter „Kommt noch“, „Neu lernen“ folgt derselben Reihenfolge; neu „Theorie mitnehmen“ je Kapitel: PDF und Text kopieren (Muster, wartet auf Freigabe)", "y": "Talib: Die Nummern liefen kreuz und quer (nach Klausurteil sortiert, 8 hinter 14, Lücken durch leere Kapitel); er will die Theorie in NotebookLM geben und ausdrucken"}, {"d": "2026-12-24", "a": "BiWi II", "w": "Update Sitzung 9 und 10: Kapitel 4 Emotion neu in `src/content9.js` (6 Lektionen, 35 Karten, 17 Verständnisfragen, 14 Kreuzaufgaben, 2 offene Aufgaben), Kapitel 8 Intelligenz neu in `src/content10.js` (9 Lektionen, 45 Karten, 22 Verständnisfragen, 20 Kreuzaufgaben, 4 offene Aufgaben), Wahr-Anteil 48 %; erstmals Grafikaufgaben zum Beschriften (`GRAPHS`: Circumplex wie Klausur 24/25, Plomin wie Klausur 22/23, Interaktionstypen, fluide/kristallin); vier Zuordnen-Sätze (Emotionstheorie, Ansatz der Regulation, Genotyp-Umwelt-Interaktion, Intelligenzmodell); echte Klausuraufgaben x5-16, x8-01, k4-1, k8-1, k8-2; Kapitel 8 von Klausurteil 1 nach 3 verschoben; Abkürzungen in SVG-Grafiken werden nicht mehr markiert (`svg` in `abbrMark`, sonst verschwindet das Kürzel aus der Grafik)", "y": "Talib hat die Folien hochgeladen; Heine führt Intelligenz unter Diagnostik, und in der Klausur 24/25 stand es in Teil 3"}];
+const BRUECKE=[{"d": "2026-12-25", "a": "BiWi II", "w": "Dezentes Download-Symbol rechts neben jedem Kapitel im Lernpfad: öffnet ein Blatt mit Paukzettel, Ausführlich und Text für NotebookLM (`showExportSheet` in `src/export.js`, dieselbe Liste wie im Kapitel)", "y": "Talib will direkt von der Startseite herunterladen"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel mit Farbe und Luft: je Thema eine Farbe (Register am Rand, Nummern, Schlüsselwörter, Namen), feste Abstände (17 pt zwischen Themen, 11 pt zwischen Zeilen, 2 pt in Listen; `PCSS` in `tools/pdf.py`)", "y": "Talib: mehr Farbe, mehr auf Abstände achten"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel nach festen Mustern (Form verrät die Art der Antwort: `seq`, `stair`, `set`, `dir`, `pair` in `src/pauk.js`), Seite ganz genutzt, Namen wie Bloom und Weinert dezent farbig, Eselsbrücke unter dem Stichwort", "y": "Talib: Platz sinnvoller nutzen, Schritte untereinander, gehirnschonend, Namen hervorheben"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel dezenter: Gruppentitel klein am linken Rand, nur feine Linien zwischen Gruppen, wenig Fettung, keine Farbflächen, kleiner Punkt statt Stern für Altklausur; „Theorie mitnehmen“ als ruhige Liste statt Knöpfe", "y": "Talib: „bisschen dezenter und schöner“"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel als Muster für Kapitel 1 (eine A4-Seite, Knopf „Paukzettel“ unter „Theorie mitnehmen“, „Als PDF“ heißt jetzt „Ausführlich“); übrige Kapitel erst nach Freigabe", "y": "Talib will zum Wiederholen eine schmale Fassung mit dem Nötigsten"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Kapitel im Lernpfad jetzt in der Reihenfolge der Vorlesung und lückenlos 1–12 nummeriert (`no`, `kapNo` in `content.js`; `n` bleibt interner Schlüssel, Lernstand unberührt), je Kapitel Sitzung und Klausurteil sichtbar, 11 Themen ohne Folien ohne Nummer unter „Kommt noch“, „Neu lernen“ folgt derselben Reihenfolge; neu „Theorie mitnehmen“ je Kapitel: PDF und Text kopieren (Muster, wartet auf Freigabe)", "y": "Talib: Die Nummern liefen kreuz und quer (nach Klausurteil sortiert, 8 hinter 14, Lücken durch leere Kapitel); er will die Theorie in NotebookLM geben und ausdrucken"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -1575,10 +1578,10 @@ function bindCrumb(fn){ const b=$("#crumb"); if(b) b.onclick=fn; }
 function renderHome(){
   const nx=nextStep(), days=examDaysLeft();
   const chapRow=ch=>{ const p=chapterProgress(ch.n);
-    return `<button class="chap" data-n="${ch.n}">
+    return `<div class="chaprow"><button class="chap" data-n="${ch.n}">
       <span class="no">${ch.no}</span><span class="t">${ch.title}</span><span class="chip ${p.total>=80?"l3":p.total>0?"l2":""}">${p.total} %</span>
       <span class="d src">${ch.von} · Klausurteil ${ch.teil}</span><span class="d">${ch.teaser}</span><span class="bar"><i style="width:${p.total}%"></i></span>
-    </button>`; };
+    </button><button class="chapdl" data-dl="${ch.n}" aria-label="${ch.title} mitnehmen">${DL_ICON}</button></div>`; };
   const soon=CHAPTERS.filter(c=>!LESSONS[c.n]);
   $("#app").innerHTML=`
     <p class="eyebrow">Bildungswissenschaften II · Psychologie · Heine</p>
@@ -1619,6 +1622,7 @@ function renderHome(){
   /* Die ganze Platte „Heute“ startet die Einheit, nicht nur der Knopf */
   const td=$(".block.today"); if(td) td.onclick=e=>{ if(e.target.closest("a,button")) return; $("#goSess").click(); };
   document.querySelectorAll(".chap").forEach(b=>b.onclick=()=>{ if(b.disabled) return; cur.ch=+b.dataset.n; go("chapter"); });
+  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>showExportSheet(+b.dataset.dl));
 }
 /* Startseite: als unklar markierte Lektionen */
 function lessonRef(id){ for(const ch of CHAPTERS){ const i=(LESSONS[ch.n]||[]).findIndex(x=>x.id===id); if(i>=0) return {n:ch.n,i,t:LESSONS[ch.n][i].t,ch:ch.title}; } return null; }
@@ -1649,10 +1653,7 @@ function renderChapter(){
       ${G.length?`<button class="mode" id="mG"><span class="t">Grafiken</span><span class="n">${ng}/${G.length}</span><span class="d">Mit dem Stift zeichnen, dann die Musterlösung darüberlegen.</span></button>`:""}
       ${W.length?`<button class="mode" id="mW"><span class="t">Schreiben</span><span class="n">${nw}/${W.length}</span><span class="d">Offene Aufgaben: Antwort schreiben, mit dem Erwartungshorizont abhaken, auf Wunsch von Claude bewerten lassen.</span></button>`:""}
     </div></div>
-    ${L.length?`<div class="block"><h3>Theorie mitnehmen</h3><div class="tlist takeaway">
-      ${PAUK[n]?`<button class="titem" id="xPauk"><span class="t">Paukzettel</span><span class="small muted">PDF, 1 Seite</span></button>`:""}
-      <button class="titem" id="xPdf"><span class="t">Ausführlich</span><span class="small muted">PDF</span></button>
-      <button class="titem" id="xTxt"><span class="t">Text für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div></div>`:""}
+    ${L.length?`<div class="block"><h3>Theorie mitnehmen</h3>${exportList(n)}</div>`:""}
     <div class="block"><h3>Lektionen</h3><p class="small muted" style="margin:0 0 6px">${tagOf("")} brauchst du für die Klausur. ${tagOf("hg")} einmal lesen genügt.</p><div class="tlist">${L.map((x,i)=>{ const s=lessonState(x.id);
       return `<button class="titem" data-i="${i}"><span class="t">${i+1}. ${x.t} ${tagOf(x.id)}</span>${state.unclear[x.id]?`<span class="chip flag">unklar</span>`:`<span class="chip ${s?(s.ok?"l3":"l2"):""}">${s?(s.ok?"sicher":"gelesen"):"offen"}</span>`}</button>`;}).join("")}</div></div>`;
   bindCrumb(()=>go("home"));
@@ -2047,7 +2048,20 @@ function chapterText(n){
   LESSONS[n].forEach((x,i)=>{ const d=document.createElement("template"); d.innerHTML=lessonHTML(x).replace(/([^\s<>])((?:<\/\w+>)*)\s*<br\s*\/?>/g,(_,z,t)=>z+(/[.:;,!?]/.test(z)?"":";")+t+" "); const L=[]; walk(d.content,L); out.push(`${c.no}.${i+1} ${x.t}`,"",...L,""); });
   return out.join("\n").trim()+"\n";
 }
-function bindPdf(b,name){
+const DL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10.2M7.8 10.8l4.2 4.2 4.2-4.2M5 19.2h14"/></svg>';
+/* Dieselbe Liste auf der Kapitelseite und im Blatt auf der Startseite */
+const exportList=n=>`<div class="tlist takeaway">
+      ${PAUK[n]?`<button class="titem" id="xPauk"><span class="t">Paukzettel</span><span class="small muted">PDF, 1 Seite</span></button>`:""}
+      <button class="titem" id="xPdf"><span class="t">Ausführlich</span><span class="small muted">PDF</span></button>
+      <button class="titem" id="xTxt"><span class="t">Text für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>`;
+function showExportSheet(n){
+  const c=CHAPTERS.find(x=>x.n===n), from=document.activeElement, el=document.createElement("div"); el.className="sheet"; el.setAttribute("role","dialog"); el.setAttribute("aria-label",c.title+" mitnehmen");
+  el.innerHTML=`<div class="sheetin"><div class="row between"><p class="eyebrow">Kapitel ${c.no} · mitnehmen</p><button class="btn ghost lclose">Schließen</button></div><h2>${c.title}</h2>${exportList(n)}</div>`;
+  const close=()=>{ el.remove(); document.removeEventListener("keydown",esc,true); if(from&&from.isConnected) from.focus({preventScroll:true}); }, esc=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } };
+  el.onclick=e=>{ if(e.target===el||e.target.closest(".lclose")) close(); };
+  document.addEventListener("keydown",esc,true); document.body.appendChild(el); bindExport(n,close); el.querySelector(".lclose").focus({preventScroll:true});
+}
+function bindPdf(b,name,done){
   if(!b) return; const touch=matchMedia("(pointer:coarse)").matches;
   /* Datei schon beim Öffnen des Kapitels holen: Das Teilen-Menü braucht sie sofort beim Tippen */
   let file=null; const load=()=>fetch("pdf/"+name).then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(x=>file=new File([x],name,{type:"application/pdf"}));
@@ -2055,17 +2069,17 @@ function bindPdf(b,name){
   b.onclick=async()=>{
     try{ if(!file) await load(); }catch(e){ toast("PDF nicht erreichbar. Bist du online?"); return; }
     if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file]}); return; }
+      try{ await navigator.share({files:[file]}); done(); return; }
       catch(e){ if(e.name==="AbortError") return; }
     }
     const a=document.createElement("a"), u=URL.createObjectURL(file); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),6e4);
-    toast("PDF gespeichert");
+    done(); toast("PDF gespeichert");
   };
 }
-function bindExport(n){
+function bindExport(n,done=()=>{}){
   if(!$("#xPdf")) return;
-  bindPdf($("#xPdf"),pdfName(n)); bindPdf($("#xPauk"),paukName(n));
-  $("#xTxt").onclick=()=>copyText(chapterText(n),"#xBox","Text kopiert");
+  bindPdf($("#xPdf"),pdfName(n),done); bindPdf($("#xPauk"),paukName(n),done);
+  $("#xTxt").onclick=()=>copyText(chapterText(n),"#xBox","Text kopiert").then(ok=>{ if(ok) done(); });
 }
 
 /* ================= Paukzettel: das Nötigste je Kapitel auf einer A4-Seite =================
@@ -5711,7 +5725,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="5dca61314b9f", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="f1bdbdeb006f", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }

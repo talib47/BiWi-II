@@ -154,6 +154,9 @@ nav button[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
 .chap .bar{grid-column:2/-1}
 .chap.off .no,.chap.off .t{color:var(--muted)}
 .chap:disabled{cursor:default}
+.chaprow{display:grid;grid-template-columns:minmax(0,1fr) 30px;border-top:1px solid var(--line)}.chaprow:first-child{border-top:0}.chaprow .chap{border-top:0}
+.chapdl{display:flex;align-items:flex-start;justify-content:center;width:44px;min-height:44px;margin-left:-2px;padding:14px 0 0;background:none;border:0;color:var(--muted)}.chapdl svg{width:20px;height:20px}
+.chapdl:active{opacity:.5}@media (hover:hover){.chapdl:hover{color:var(--accent)}}
 .chap .d.src{color:var(--accent);font-weight:600}
 .modes{display:flex;flex-direction:column}
 .mode{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}

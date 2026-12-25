@@ -22,7 +22,20 @@ function chapterText(n){
   LESSONS[n].forEach((x,i)=>{ const d=document.createElement("template"); d.innerHTML=lessonHTML(x).replace(/([^\s<>])((?:<\/\w+>)*)\s*<br\s*\/?>/g,(_,z,t)=>z+(/[.:;,!?]/.test(z)?"":";")+t+" "); const L=[]; walk(d.content,L); out.push(`${c.no}.${i+1} ${x.t}`,"",...L,""); });
   return out.join("\n").trim()+"\n";
 }
-function bindPdf(b,name){
+const DL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10.2M7.8 10.8l4.2 4.2 4.2-4.2M5 19.2h14"/></svg>';
+/* Dieselbe Liste auf der Kapitelseite und im Blatt auf der Startseite */
+const exportList=n=>`<div class="tlist takeaway">
+      ${PAUK[n]?`<button class="titem" id="xPauk"><span class="t">Paukzettel</span><span class="small muted">PDF, 1 Seite</span></button>`:""}
+      <button class="titem" id="xPdf"><span class="t">Ausführlich</span><span class="small muted">PDF</span></button>
+      <button class="titem" id="xTxt"><span class="t">Text für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>`;
+function showExportSheet(n){
+  const c=CHAPTERS.find(x=>x.n===n), from=document.activeElement, el=document.createElement("div"); el.className="sheet"; el.setAttribute("role","dialog"); el.setAttribute("aria-label",c.title+" mitnehmen");
+  el.innerHTML=`<div class="sheetin"><div class="row between"><p class="eyebrow">Kapitel ${c.no} · mitnehmen</p><button class="btn ghost lclose">Schließen</button></div><h2>${c.title}</h2>${exportList(n)}</div>`;
+  const close=()=>{ el.remove(); document.removeEventListener("keydown",esc,true); if(from&&from.isConnected) from.focus({preventScroll:true}); }, esc=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } };
+  el.onclick=e=>{ if(e.target===el||e.target.closest(".lclose")) close(); };
+  document.addEventListener("keydown",esc,true); document.body.appendChild(el); bindExport(n,close); el.querySelector(".lclose").focus({preventScroll:true});
+}
+function bindPdf(b,name,done){
   if(!b) return; const touch=matchMedia("(pointer:coarse)").matches;
   /* Datei schon beim Öffnen des Kapitels holen: Das Teilen-Menü braucht sie sofort beim Tippen */
   let file=null; const load=()=>fetch("pdf/"+name).then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(x=>file=new File([x],name,{type:"application/pdf"}));
@@ -30,15 +43,15 @@ function bindPdf(b,name){
   b.onclick=async()=>{
     try{ if(!file) await load(); }catch(e){ toast("PDF nicht erreichbar. Bist du online?"); return; }
     if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file]}); return; }
+      try{ await navigator.share({files:[file]}); done(); return; }
       catch(e){ if(e.name==="AbortError") return; }
     }
     const a=document.createElement("a"), u=URL.createObjectURL(file); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),6e4);
-    toast("PDF gespeichert");
+    done(); toast("PDF gespeichert");
   };
 }
-function bindExport(n){
+function bindExport(n,done=()=>{}){
   if(!$("#xPdf")) return;
-  bindPdf($("#xPdf"),pdfName(n)); bindPdf($("#xPauk"),paukName(n));
-  $("#xTxt").onclick=()=>copyText(chapterText(n),"#xBox","Text kopiert");
+  bindPdf($("#xPdf"),pdfName(n),done); bindPdf($("#xPauk"),paukName(n),done);
+  $("#xTxt").onclick=()=>copyText(chapterText(n),"#xBox","Text kopiert").then(ok=>{ if(ok) done(); });
 }

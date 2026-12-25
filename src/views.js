@@ -63,10 +63,10 @@ function bindCrumb(fn){ const b=$("#crumb"); if(b) b.onclick=fn; }
 function renderHome(){
   const nx=nextStep(), days=examDaysLeft();
   const chapRow=ch=>{ const p=chapterProgress(ch.n);
-    return `<button class="chap" data-n="${ch.n}">
+    return `<div class="chaprow"><button class="chap" data-n="${ch.n}">
       <span class="no">${ch.no}</span><span class="t">${ch.title}</span><span class="chip ${p.total>=80?"l3":p.total>0?"l2":""}">${p.total} %</span>
       <span class="d src">${ch.von} · Klausurteil ${ch.teil}</span><span class="d">${ch.teaser}</span><span class="bar"><i style="width:${p.total}%"></i></span>
-    </button>`; };
+    </button><button class="chapdl" data-dl="${ch.n}" aria-label="${ch.title} mitnehmen">${DL_ICON}</button></div>`; };
   const soon=CHAPTERS.filter(c=>!LESSONS[c.n]);
   $("#app").innerHTML=`
     <p class="eyebrow">Bildungswissenschaften II · Psychologie · Heine</p>
@@ -107,6 +107,7 @@ function renderHome(){
   /* Die ganze Platte „Heute“ startet die Einheit, nicht nur der Knopf */
   const td=$(".block.today"); if(td) td.onclick=e=>{ if(e.target.closest("a,button")) return; $("#goSess").click(); };
   document.querySelectorAll(".chap").forEach(b=>b.onclick=()=>{ if(b.disabled) return; cur.ch=+b.dataset.n; go("chapter"); });
+  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>showExportSheet(+b.dataset.dl));
 }
 /* Startseite: als unklar markierte Lektionen */
 function lessonRef(id){ for(const ch of CHAPTERS){ const i=(LESSONS[ch.n]||[]).findIndex(x=>x.id===id); if(i>=0) return {n:ch.n,i,t:LESSONS[ch.n][i].t,ch:ch.title}; } return null; }
@@ -137,10 +138,7 @@ function renderChapter(){
       ${G.length?`<button class="mode" id="mG"><span class="t">Grafiken</span><span class="n">${ng}/${G.length}</span><span class="d">Mit dem Stift zeichnen, dann die Musterlösung darüberlegen.</span></button>`:""}
       ${W.length?`<button class="mode" id="mW"><span class="t">Schreiben</span><span class="n">${nw}/${W.length}</span><span class="d">Offene Aufgaben: Antwort schreiben, mit dem Erwartungshorizont abhaken, auf Wunsch von Claude bewerten lassen.</span></button>`:""}
     </div></div>
-    ${L.length?`<div class="block"><h3>Theorie mitnehmen</h3><div class="tlist takeaway">
-      ${PAUK[n]?`<button class="titem" id="xPauk"><span class="t">Paukzettel</span><span class="small muted">PDF, 1 Seite</span></button>`:""}
-      <button class="titem" id="xPdf"><span class="t">Ausführlich</span><span class="small muted">PDF</span></button>
-      <button class="titem" id="xTxt"><span class="t">Text für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div></div>`:""}
+    ${L.length?`<div class="block"><h3>Theorie mitnehmen</h3>${exportList(n)}</div>`:""}
     <div class="block"><h3>Lektionen</h3><p class="small muted" style="margin:0 0 6px">${tagOf("")} brauchst du für die Klausur. ${tagOf("hg")} einmal lesen genügt.</p><div class="tlist">${L.map((x,i)=>{ const s=lessonState(x.id);
       return `<button class="titem" data-i="${i}"><span class="t">${i+1}. ${x.t} ${tagOf(x.id)}</span>${state.unclear[x.id]?`<span class="chip flag">unklar</span>`:`<span class="chip ${s?(s.ok?"l3":"l2"):""}">${s?(s.ok?"sicher":"gelesen"):"offen"}</span>`}</button>`;}).join("")}</div></div>`;
   bindCrumb(()=>go("home"));
