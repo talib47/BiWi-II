@@ -11,7 +11,7 @@ const APP={
  halves:false,
  chap:n=>CHAPTERS.find(c=>c.n===n),
  unit:()=>"Sitzung",
- unitNo:c=>c.n,
+ unitNo:c=>c.no||"",
  examTs:()=>examDateTs(),
  focus:{                                        /* Lernmodus ohne Ablenkung (status.js) */
   views:["cards","recall","who","kreuz","kurz","task","graph","exam"],

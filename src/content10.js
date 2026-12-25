@@ -30,7 +30,7 @@ check:[
 <table class="kvq"><tr><th>Klassischer IQ (Stern, 1912)</th><td>Intelligenzalter / Lebensalter × 100</td></tr>
 <tr><th>Abweichungs-IQ (Wechsler, 1939)</th><td><b>keine altersspezifischen Aufgaben</b>, sondern Items für alle Altersgruppen mit breitem Schwierigkeitsbereich; beschreibt die Person im Verhältnis zu einer <b>repräsentativen Gruppe</b></td></tr></table>
 <p>Unabhängig von der Bezugsgruppe wird deren Mittelwert immer auf <b>IQ 100</b> festgelegt (SD = 15). In der Standardverteilung liegen <b>68,3 %</b> innerhalb von μ ± 1σ, <b>95,4 %</b> innerhalb von μ ± 2σ und <b>99,7 %</b> innerhalb von μ ± 3σ.</p>
-<div class="merk"><b>Zum Rechnen</b>z-Wert, IQ und Prozentrang übst du in Kapitel 16. Dort steht 68,26 % statt 68,3 %; das ist derselbe Wert, nur anders gerundet.</div>
+<div class="merk"><b>Zum Rechnen</b>z-Wert, IQ und Prozentrang übst du im Kapitel „Normwerte und Standardisierung“. Dort steht 68,26 % statt 68,3 %; das ist derselbe Wert, nur anders gerundet.</div>
 <p class="small muted">Folien 7–9 (Sitzung 10)</p>`,
 check:[
  {q:"Was war an Binets Test revolutionär?", o:["Der Vergleich mit einer Normalverteilung","Das Konzept des mentalen Alters","Die Trennung von fluider und kristalliner Intelligenz","Sprachfreie Aufgaben für alle Altersgruppen"], a:1, ex:"Mentales Alter: Intelligenz wird über typische Leistungen je Altersstufe erfasst.", w:["Das ist Wechslers Abweichungs-IQ.",null,"Die Trennung stammt von Cattell.","Binet nutzte altersspezifische Aufgaben."]},

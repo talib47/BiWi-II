@@ -20,7 +20,7 @@ check:[
  {q:"Welches Merkmal gehört laut Folie zum dysexekutiven Syndrom (F07.2)?", o:["Hang zur Perseveration","Verbesserte Leistung beim Dual-Tasking","Starre, übergenaue Regelbefolgung","Verlust des Langzeitgedächtnisses"], a:0, ex:"Mangelnde kognitive Flexibilität zeigt sich als Hang zur Perseveration.", w:[null,"Umgekehrt: Die Fehleranfälligkeit beim Dual-Tasking steigt.","Umgekehrt: Typisch ist die Unfähigkeit, Regeln zu beachten.","Ein Gedächtnisverlust steht nicht in der Liste; betroffen ist die Steuerung."]}
 ]},
 {id:"6-2", t:"Zentrale Exekutive und „Unity and Diversity“", html:`
-<p>Ein erstes explizites Modell exekutiver Kontrolle ist die <b>zentrale Exekutive</b> im Arbeitsgedächtnismodell von <b>Baddeley & Hitch (1974)</b> (siehe Kapitel 2). Sie ist ein <b>unitäres</b> System, das den untergeordneten Systemen Verarbeitungsressourcen zuordnet, vor allem für</p>
+<p>Ein erstes explizites Modell exekutiver Kontrolle ist die <b>zentrale Exekutive</b> im Arbeitsgedächtnismodell von <b>Baddeley & Hitch (1974)</b> (siehe Kapitel „Gedächtnis“). Sie ist ein <b>unitäres</b> System, das den untergeordneten Systemen Verarbeitungsressourcen zuordnet, vor allem für</p>
 <ul><li>Fokussierung und Teilung von Aufmerksamkeit,</li><li>die Verbindung zum Langzeitgedächtnis.</li></ul>
 <p><b>Baddeley (1996)</b> nennt vier konkrete Aufgaben der zentralen Exekutive:</p>
 <ol><li>Koordination unter <b>Dual-Task</b>-Bedingungen,</li><li>flexibles <b>Wechseln</b> zwischen Strategien,</li><li><b>Aufmerksamkeitsfokussierung</b> und Inhibition,</li><li>selektive Aktivierung, Aufrechterhaltung und Manipulation von Information aus dem <b>LZG</b>.</li></ol>

@@ -154,6 +154,8 @@ nav button[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
 .chap .bar{grid-column:2/-1}
 .chap.off .no,.chap.off .t{color:var(--muted)}
 .chap:disabled{cursor:default}
+.chap .d.src{color:var(--accent);font-weight:600}
+.takeaway{margin-top:12px}.takeaway .btn{flex:1 1 9rem}
 .modes{display:flex;flex-direction:column}
 .mode{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
 .mode:first-child{border-top:0}
@@ -998,7 +1000,7 @@ function judge(step,raw){
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-24", "a": "BiWi II", "w": "Update Sitzung 9 und 10: Kapitel 4 Emotion neu in `src/content9.js` (6 Lektionen, 35 Karten, 17 Verständnisfragen, 14 Kreuzaufgaben, 2 offene Aufgaben), Kapitel 8 Intelligenz neu in `src/content10.js` (9 Lektionen, 45 Karten, 22 Verständnisfragen, 20 Kreuzaufgaben, 4 offene Aufgaben), Wahr-Anteil 48 %; erstmals Grafikaufgaben zum Beschriften (`GRAPHS`: Circumplex wie Klausur 24/25, Plomin wie Klausur 22/23, Interaktionstypen, fluide/kristallin); vier Zuordnen-Sätze (Emotionstheorie, Ansatz der Regulation, Genotyp-Umwelt-Interaktion, Intelligenzmodell); echte Klausuraufgaben x5-16, x8-01, k4-1, k8-1, k8-2; Kapitel 8 von Klausurteil 1 nach 3 verschoben; Abkürzungen in SVG-Grafiken werden nicht mehr markiert (`svg` in `abbrMark`, sonst verschwindet das Kürzel aus der Grafik)", "y": "Talib hat die Folien hochgeladen; Heine führt Intelligenz unter Diagnostik, und in der Klausur 24/25 stand es in Teil 3"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Update Sitzung 7 und 8: Kapitel 5 Motivation neu in `src/content8.js` (7 Lektionen, 44 Karten, 17 Verständnisfragen, 15 Kreuzaufgaben mit Wahr-Anteil 51 %, 2 offene Aufgaben: Attribution nach Misserfolg und Selbstbestimmung statt Punktesystem, 2 Zuordnen-Sätze „Welche Regulation?“ (SDT-Kontinuum) und „Welche Ursache nach Weiner?“ in `src/who.js`); Bild- und Grafikfolien (INVO, Maslow, Equity-Formeln, Atkinson-Kurven, Eccles, Kontinuum, Skinner et al., Elliot-Matrix, Weiner-Tabelle, McCrea et al.) gedeutet, Deutungen als Ergänzung; Sitzung 7 Input 1–3 wiederholt Sitzung 6 und war schon in Kap. 6; Kap. 5 am Ende von `FRESH_ORDER`", "y": "Talib hat die Folien von Sitzung 7 und 8 geschickt"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Muster „Lernen im Spiel“, wartet auf Freigabe: neue Karten zeigen sich zuerst zum Kennenlernen (Etikett „neu", "y": "kennenlernen“, umdrehen, Antwort lesen, Weiter bzw. Wischen in beide Richtungen ohne Bewertung und ohne Farbe, zählt nicht als Fehler), danach am Ende der Runde als „Abfrage x von y“ mit normaler Bewertung; auf der Rückseite „Mehr dazu in der Lektion“, öffnet die passende Lektion (Wortabgleich mit Karte) als Blatt über der Karte; neue Karten kommen jetzt auch ohne gelesene Lektion, in Vorlesungsreihenfolge (Kap. 1, 9, 10, 11, 12, 2, 3, 6); Lernprinzip 4 ergänzt · Talib liest die Lektionen kaum und geht direkt ins „Spiel“, dadurch sah er Karten zu unbekanntem Stoff und „nicht gewusst“ häufte sich"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Muster „Runde gedeckelt“, wartet auf Freigabe: nicht sichere Karten kommen je Karte höchstens zweimal (statt dreimal) wieder, insgesamt höchstens halb so viele Wiederholungen wie die Runde Karten hatte (12 Karten → höchstens 18 statt bis zu 48); Zähler bleibt bei „Karte x von 12“, danach eigener Abschnitt „Nochmal x von y“ (auch in der Leiste oben); Lernprinzip 3 angepasst", "y": "Talib: In Schritt 1 wurde aus „1 von 12“ oft 54, dadurch kamen Fragen, offene Aufgaben und Neu lernen zu kurz; was nicht sitzt, ist morgen ohnehin wieder fällig"}, {"d": "2026-11-28", "a": "BiWi II", "w": "Rechenaufgaben im Stil der Karten (Muster): eigene Zahlentastatur unten (7–9, 4–6, 1–3, 0, ⌫, −, Komma, Prüfen bzw. Abgeben; auf Touch am unteren Rand angeheftet, am Laptop nur Tastatur und Knopf), Schmierzettel entfernt, aktueller Schritt als Karte („Schritt x von y“, Formel hinter der Glühbirne, Antwortfeld groß, „Noch nicht.“ auf der Karte mit Kopfschütteln und „Schritt zeigen“), erledigte Schritte als Liste mit Häkchen, Stufe als volle Leiste, „← Liste“ weg (oben gibt es Schließen); Stufe Frei mit antippbaren Feldern und Urteil je Feld; Probeklausur-Felder mit normaler Tastatur statt Zahlenfeld", "y": "Talib: am Handy und iPad ließ sich kein Minus eingeben, Schmierzettel unnötig, Design hielt die Qualität der übrigen Schritte nicht"}, {"d": "2026-11-23", "a": "BiWi II", "w": "Lernstand bei Karten und Verständnisfragen als fünf kleine Punkte neben „Karte x von y“ (gefüllt = wie gut sie sitzt, `lvlDots` in `views.js`) statt Text „Stufe x von 5“; neue Karten mit kleinem Etikett „neu“", "y": "Talib: „Stufe 1“ war unverständlich und unschön"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-25", "a": "BiWi II", "w": "Kapitel im Lernpfad jetzt in der Reihenfolge der Vorlesung und lückenlos 1–12 nummeriert (`no`, `kapNo` in `content.js`; `n` bleibt interner Schlüssel, Lernstand unberührt), je Kapitel Sitzung und Klausurteil sichtbar, 11 Themen ohne Folien ohne Nummer unter „Kommt noch“, „Neu lernen“ folgt derselben Reihenfolge; neu „Theorie mitnehmen“ je Kapitel: PDF und Text kopieren (Muster, wartet auf Freigabe)", "y": "Talib: Die Nummern liefen kreuz und quer (nach Klausurteil sortiert, 8 hinter 14, Lücken durch leere Kapitel); er will die Theorie in NotebookLM geben und ausdrucken"}, {"d": "2026-12-24", "a": "BiWi II", "w": "Update Sitzung 9 und 10: Kapitel 4 Emotion neu in `src/content9.js` (6 Lektionen, 35 Karten, 17 Verständnisfragen, 14 Kreuzaufgaben, 2 offene Aufgaben), Kapitel 8 Intelligenz neu in `src/content10.js` (9 Lektionen, 45 Karten, 22 Verständnisfragen, 20 Kreuzaufgaben, 4 offene Aufgaben), Wahr-Anteil 48 %; erstmals Grafikaufgaben zum Beschriften (`GRAPHS`: Circumplex wie Klausur 24/25, Plomin wie Klausur 22/23, Interaktionstypen, fluide/kristallin); vier Zuordnen-Sätze (Emotionstheorie, Ansatz der Regulation, Genotyp-Umwelt-Interaktion, Intelligenzmodell); echte Klausuraufgaben x5-16, x8-01, k4-1, k8-1, k8-2; Kapitel 8 von Klausurteil 1 nach 3 verschoben; Abkürzungen in SVG-Grafiken werden nicht mehr markiert (`svg` in `abbrMark`, sonst verschwindet das Kürzel aus der Grafik)", "y": "Talib hat die Folien hochgeladen; Heine führt Intelligenz unter Diagnostik, und in der Klausur 24/25 stand es in Teil 3"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Update Sitzung 7 und 8: Kapitel 5 Motivation neu in `src/content8.js` (7 Lektionen, 44 Karten, 17 Verständnisfragen, 15 Kreuzaufgaben mit Wahr-Anteil 51 %, 2 offene Aufgaben: Attribution nach Misserfolg und Selbstbestimmung statt Punktesystem, 2 Zuordnen-Sätze „Welche Regulation?“ (SDT-Kontinuum) und „Welche Ursache nach Weiner?“ in `src/who.js`); Bild- und Grafikfolien (INVO, Maslow, Equity-Formeln, Atkinson-Kurven, Eccles, Kontinuum, Skinner et al., Elliot-Matrix, Weiner-Tabelle, McCrea et al.) gedeutet, Deutungen als Ergänzung; Sitzung 7 Input 1–3 wiederholt Sitzung 6 und war schon in Kap. 6; Kap. 5 am Ende von `FRESH_ORDER`", "y": "Talib hat die Folien von Sitzung 7 und 8 geschickt"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Muster „Lernen im Spiel“, wartet auf Freigabe: neue Karten zeigen sich zuerst zum Kennenlernen (Etikett „neu", "y": "kennenlernen“, umdrehen, Antwort lesen, Weiter bzw. Wischen in beide Richtungen ohne Bewertung und ohne Farbe, zählt nicht als Fehler), danach am Ende der Runde als „Abfrage x von y“ mit normaler Bewertung; auf der Rückseite „Mehr dazu in der Lektion“, öffnet die passende Lektion (Wortabgleich mit Karte) als Blatt über der Karte; neue Karten kommen jetzt auch ohne gelesene Lektion, in Vorlesungsreihenfolge (Kap. 1, 9, 10, 11, 12, 2, 3, 6); Lernprinzip 4 ergänzt · Talib liest die Lektionen kaum und geht direkt ins „Spiel“, dadurch sah er Karten zu unbekanntem Stoff und „nicht gewusst“ häufte sich"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Muster „Runde gedeckelt“, wartet auf Freigabe: nicht sichere Karten kommen je Karte höchstens zweimal (statt dreimal) wieder, insgesamt höchstens halb so viele Wiederholungen wie die Runde Karten hatte (12 Karten → höchstens 18 statt bis zu 48); Zähler bleibt bei „Karte x von 12“, danach eigener Abschnitt „Nochmal x von y“ (auch in der Leiste oben); Lernprinzip 3 angepasst", "y": "Talib: In Schritt 1 wurde aus „1 von 12“ oft 54, dadurch kamen Fragen, offene Aufgaben und Neu lernen zu kurz; was nicht sitzt, ist morgen ohnehin wieder fällig"}, {"d": "2026-11-28", "a": "BiWi II", "w": "Rechenaufgaben im Stil der Karten (Muster): eigene Zahlentastatur unten (7–9, 4–6, 1–3, 0, ⌫, −, Komma, Prüfen bzw. Abgeben; auf Touch am unteren Rand angeheftet, am Laptop nur Tastatur und Knopf), Schmierzettel entfernt, aktueller Schritt als Karte („Schritt x von y“, Formel hinter der Glühbirne, Antwortfeld groß, „Noch nicht.“ auf der Karte mit Kopfschütteln und „Schritt zeigen“), erledigte Schritte als Liste mit Häkchen, Stufe als volle Leiste, „← Liste“ weg (oben gibt es Schließen); Stufe Frei mit antippbaren Feldern und Urteil je Feld; Probeklausur-Felder mit normaler Tastatur statt Zahlenfeld", "y": "Talib: am Handy und iPad ließ sich kein Minus eingeben, Schmierzettel unnötig, Design hielt die Qualität der übrigen Schritte nicht"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -1127,7 +1129,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-24", "a": "BiWi II", "w": "Update Sitzung 9 und 10: Kapitel 4 Emotion neu in `src/content9.js` (6 Lektionen, 35 Karten, 17 Verständnisfragen, 14 Kreuzaufgaben, 2 offene Aufgaben), Kapitel 8 Intelligenz neu in `src/content10.js` (9 Lektionen, 45 Karten, 22 Verständnisfragen, 20 Kreuzaufgaben, 4 offene Aufgaben), Wahr-Anteil 48 %; erstmals Grafikaufgaben zum Beschriften (`GRAPHS`: Circumplex wie Klausur 24/25, Plomin wie Klausur 22/23, Interaktionstypen, fluide/kristallin); vier Zuordnen-Sätze (Emotionstheorie, Ansatz der Regulation, Genotyp-Umwelt-Interaktion, Intelligenzmodell); echte Klausuraufgaben x5-16, x8-01, k4-1, k8-1, k8-2; Kapitel 8 von Klausurteil 1 nach 3 verschoben; Abkürzungen in SVG-Grafiken werden nicht mehr markiert (`svg` in `abbrMark`, sonst verschwindet das Kürzel aus der Grafik)", "y": "Talib hat die Folien hochgeladen; Heine führt Intelligenz unter Diagnostik, und in der Klausur 24/25 stand es in Teil 3"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Update Sitzung 7 und 8: Kapitel 5 Motivation neu in `src/content8.js` (7 Lektionen, 44 Karten, 17 Verständnisfragen, 15 Kreuzaufgaben mit Wahr-Anteil 51 %, 2 offene Aufgaben: Attribution nach Misserfolg und Selbstbestimmung statt Punktesystem, 2 Zuordnen-Sätze „Welche Regulation?“ (SDT-Kontinuum) und „Welche Ursache nach Weiner?“ in `src/who.js`); Bild- und Grafikfolien (INVO, Maslow, Equity-Formeln, Atkinson-Kurven, Eccles, Kontinuum, Skinner et al., Elliot-Matrix, Weiner-Tabelle, McCrea et al.) gedeutet, Deutungen als Ergänzung; Sitzung 7 Input 1–3 wiederholt Sitzung 6 und war schon in Kap. 6; Kap. 5 am Ende von `FRESH_ORDER`", "y": "Talib hat die Folien von Sitzung 7 und 8 geschickt"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Muster „Lernen im Spiel“, wartet auf Freigabe: neue Karten zeigen sich zuerst zum Kennenlernen (Etikett „neu", "y": "kennenlernen“, umdrehen, Antwort lesen, Weiter bzw. Wischen in beide Richtungen ohne Bewertung und ohne Farbe, zählt nicht als Fehler), danach am Ende der Runde als „Abfrage x von y“ mit normaler Bewertung; auf der Rückseite „Mehr dazu in der Lektion“, öffnet die passende Lektion (Wortabgleich mit Karte) als Blatt über der Karte; neue Karten kommen jetzt auch ohne gelesene Lektion, in Vorlesungsreihenfolge (Kap. 1, 9, 10, 11, 12, 2, 3, 6); Lernprinzip 4 ergänzt · Talib liest die Lektionen kaum und geht direkt ins „Spiel“, dadurch sah er Karten zu unbekanntem Stoff und „nicht gewusst“ häufte sich"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Muster „Runde gedeckelt“, wartet auf Freigabe: nicht sichere Karten kommen je Karte höchstens zweimal (statt dreimal) wieder, insgesamt höchstens halb so viele Wiederholungen wie die Runde Karten hatte (12 Karten → höchstens 18 statt bis zu 48); Zähler bleibt bei „Karte x von 12“, danach eigener Abschnitt „Nochmal x von y“ (auch in der Leiste oben); Lernprinzip 3 angepasst", "y": "Talib: In Schritt 1 wurde aus „1 von 12“ oft 54, dadurch kamen Fragen, offene Aufgaben und Neu lernen zu kurz; was nicht sitzt, ist morgen ohnehin wieder fällig"}, {"d": "2026-11-28", "a": "BiWi II", "w": "Rechenaufgaben im Stil der Karten (Muster): eigene Zahlentastatur unten (7–9, 4–6, 1–3, 0, ⌫, −, Komma, Prüfen bzw. Abgeben; auf Touch am unteren Rand angeheftet, am Laptop nur Tastatur und Knopf), Schmierzettel entfernt, aktueller Schritt als Karte („Schritt x von y“, Formel hinter der Glühbirne, Antwortfeld groß, „Noch nicht.“ auf der Karte mit Kopfschütteln und „Schritt zeigen“), erledigte Schritte als Liste mit Häkchen, Stufe als volle Leiste, „← Liste“ weg (oben gibt es Schließen); Stufe Frei mit antippbaren Feldern und Urteil je Feld; Probeklausur-Felder mit normaler Tastatur statt Zahlenfeld", "y": "Talib: am Handy und iPad ließ sich kein Minus eingeben, Schmierzettel unnötig, Design hielt die Qualität der übrigen Schritte nicht"}, {"d": "2026-11-23", "a": "BiWi II", "w": "Lernstand bei Karten und Verständnisfragen als fünf kleine Punkte neben „Karte x von y“ (gefüllt = wie gut sie sitzt, `lvlDots` in `views.js`) statt Text „Stufe x von 5“; neue Karten mit kleinem Etikett „neu“", "y": "Talib: „Stufe 1“ war unverständlich und unschön"}];
+const BRUECKE=[{"d": "2026-12-25", "a": "BiWi II", "w": "Kapitel im Lernpfad jetzt in der Reihenfolge der Vorlesung und lückenlos 1–12 nummeriert (`no`, `kapNo` in `content.js`; `n` bleibt interner Schlüssel, Lernstand unberührt), je Kapitel Sitzung und Klausurteil sichtbar, 11 Themen ohne Folien ohne Nummer unter „Kommt noch“, „Neu lernen“ folgt derselben Reihenfolge; neu „Theorie mitnehmen“ je Kapitel: PDF und Text kopieren (Muster, wartet auf Freigabe)", "y": "Talib: Die Nummern liefen kreuz und quer (nach Klausurteil sortiert, 8 hinter 14, Lücken durch leere Kapitel); er will die Theorie in NotebookLM geben und ausdrucken"}, {"d": "2026-12-24", "a": "BiWi II", "w": "Update Sitzung 9 und 10: Kapitel 4 Emotion neu in `src/content9.js` (6 Lektionen, 35 Karten, 17 Verständnisfragen, 14 Kreuzaufgaben, 2 offene Aufgaben), Kapitel 8 Intelligenz neu in `src/content10.js` (9 Lektionen, 45 Karten, 22 Verständnisfragen, 20 Kreuzaufgaben, 4 offene Aufgaben), Wahr-Anteil 48 %; erstmals Grafikaufgaben zum Beschriften (`GRAPHS`: Circumplex wie Klausur 24/25, Plomin wie Klausur 22/23, Interaktionstypen, fluide/kristallin); vier Zuordnen-Sätze (Emotionstheorie, Ansatz der Regulation, Genotyp-Umwelt-Interaktion, Intelligenzmodell); echte Klausuraufgaben x5-16, x8-01, k4-1, k8-1, k8-2; Kapitel 8 von Klausurteil 1 nach 3 verschoben; Abkürzungen in SVG-Grafiken werden nicht mehr markiert (`svg` in `abbrMark`, sonst verschwindet das Kürzel aus der Grafik)", "y": "Talib hat die Folien hochgeladen; Heine führt Intelligenz unter Diagnostik, und in der Klausur 24/25 stand es in Teil 3"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Update Sitzung 7 und 8: Kapitel 5 Motivation neu in `src/content8.js` (7 Lektionen, 44 Karten, 17 Verständnisfragen, 15 Kreuzaufgaben mit Wahr-Anteil 51 %, 2 offene Aufgaben: Attribution nach Misserfolg und Selbstbestimmung statt Punktesystem, 2 Zuordnen-Sätze „Welche Regulation?“ (SDT-Kontinuum) und „Welche Ursache nach Weiner?“ in `src/who.js`); Bild- und Grafikfolien (INVO, Maslow, Equity-Formeln, Atkinson-Kurven, Eccles, Kontinuum, Skinner et al., Elliot-Matrix, Weiner-Tabelle, McCrea et al.) gedeutet, Deutungen als Ergänzung; Sitzung 7 Input 1–3 wiederholt Sitzung 6 und war schon in Kap. 6; Kap. 5 am Ende von `FRESH_ORDER`", "y": "Talib hat die Folien von Sitzung 7 und 8 geschickt"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Muster „Lernen im Spiel“, wartet auf Freigabe: neue Karten zeigen sich zuerst zum Kennenlernen (Etikett „neu", "y": "kennenlernen“, umdrehen, Antwort lesen, Weiter bzw. Wischen in beide Richtungen ohne Bewertung und ohne Farbe, zählt nicht als Fehler), danach am Ende der Runde als „Abfrage x von y“ mit normaler Bewertung; auf der Rückseite „Mehr dazu in der Lektion“, öffnet die passende Lektion (Wortabgleich mit Karte) als Blatt über der Karte; neue Karten kommen jetzt auch ohne gelesene Lektion, in Vorlesungsreihenfolge (Kap. 1, 9, 10, 11, 12, 2, 3, 6); Lernprinzip 4 ergänzt · Talib liest die Lektionen kaum und geht direkt ins „Spiel“, dadurch sah er Karten zu unbekanntem Stoff und „nicht gewusst“ häufte sich"}, {"d": "2026-12-03", "a": "BiWi II", "w": "Muster „Runde gedeckelt“, wartet auf Freigabe: nicht sichere Karten kommen je Karte höchstens zweimal (statt dreimal) wieder, insgesamt höchstens halb so viele Wiederholungen wie die Runde Karten hatte (12 Karten → höchstens 18 statt bis zu 48); Zähler bleibt bei „Karte x von 12“, danach eigener Abschnitt „Nochmal x von y“ (auch in der Leiste oben); Lernprinzip 3 angepasst", "y": "Talib: In Schritt 1 wurde aus „1 von 12“ oft 54, dadurch kamen Fragen, offene Aufgaben und Neu lernen zu kurz; was nicht sitzt, ist morgen ohnehin wieder fällig"}, {"d": "2026-11-28", "a": "BiWi II", "w": "Rechenaufgaben im Stil der Karten (Muster): eigene Zahlentastatur unten (7–9, 4–6, 1–3, 0, ⌫, −, Komma, Prüfen bzw. Abgeben; auf Touch am unteren Rand angeheftet, am Laptop nur Tastatur und Knopf), Schmierzettel entfernt, aktueller Schritt als Karte („Schritt x von y“, Formel hinter der Glühbirne, Antwortfeld groß, „Noch nicht.“ auf der Karte mit Kopfschütteln und „Schritt zeigen“), erledigte Schritte als Liste mit Häkchen, Stufe als volle Leiste, „← Liste“ weg (oben gibt es Schließen); Stufe Frei mit antippbaren Feldern und Urteil je Feld; Probeklausur-Felder mit normaler Tastatur statt Zahlenfeld", "y": "Talib: am Handy und iPad ließ sich kein Minus eingeben, Schmierzettel unnötig, Design hielt die Qualität der übrigen Schritte nicht"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -1194,33 +1196,37 @@ function bsp(title,rows){
   const cell=v=>v.split("\n").map(x=>x.startsWith("$")?`<div class="eq">${fx(x.replace(/^\$ ?/,""))}</div>`:`<span class="bl">${inl(x)}</span>`).join("");
   return `<div class="bsp"><p class="bh">${title}</p><div class="dlist">${rows.map(([k,v])=>`<b>${k}</b><span>${cell(v)}</span>`).join("")}</div></div>`; }
 /* Text kopieren, sonst zum Markieren anzeigen */
-async function copyText(text,holder){
-  try{ await navigator.clipboard.writeText(text); toast("Kopiert. In den Claude-Chat einfügen."); return true; }
+async function copyText(text,holder,ok="Kopiert. In den Claude-Chat einfügen."){
+  try{ await navigator.clipboard.writeText(text); toast(ok); return true; }
   catch(x){ const h=$(holder); if(h){ h.innerHTML=`<textarea class="copybox" readonly>${esc(text)}</textarea>`; const t=h.querySelector("textarea"); t.focus(); t.select(); } toast("Text markiert, jetzt kopieren"); return false; }
 }
 
 /* ================= Inhalte =================
    Grundlage: Folien Heine WiSe 26/27 (ab Sitzung 1), Altklausuren (WiSe 17/18, 18/19, 22/23, 24/25), Fragenkatalog „Fragen Heine“.
    Gliederung nach Heines vier Schwerpunkten (Folie Sitzung 1, „Aufschlag Schwerpunktsetzung“). teil = Schwerpunkt = Klausurteil.
-   n ist die Kapitelnummer in der App; Lektions-, Karten- und Aufgaben-IDs bleiben stabil, auch wenn Kapitel umnummeriert werden. */
+   n ist nur der interne Schlüssel (LESSONS[n], CARDS[n] …) und bleibt für immer gleich; er wird nirgends angezeigt.
+   Angezeigt wird no (Funktion kapNo): fortlaufend in der Reihenfolge der Vorlesung. Neues Kapitel: Zeile nach oben zu den
+   fertigen ziehen, nächste freie no und von:"Sitzung …" eintragen. Vergebene no nicht mehr verschieben. */
 const VL={1:"Einführung in die Psychologie", 2:"Lehr-/Lernpsychologie", 3:"Pädagogisch-psychologische Diagnostik", 4:"Inklusion"};
 const CHAPTERS=[
-  {n:1,  teil:1, title:"Psychologie als Wissenschaft", teaser:"Lernziele nach Bloom, Kompetenz nach Weinert, die vier Ziele der Psychologie, Konstrukte und Operationalisierung."},
-  {n:2,  teil:1, title:"Gedächtnis", teaser:"Modales Modell, Gedächtnissysteme, episodisches und prozedurales Gedächtnis, Schlaf, Kurzzeit- und Arbeitsgedächtnis."},
-  {n:3,  teil:1, title:"Vergessen und Abruf", teaser:"Enkodierung, Gedächtnis als Konstruktion, Abruf-Cues, Interferenz, Cue-Overload, abrufinduziertes Vergessen."},
-  {n:4,  teil:1, title:"Emotion", teaser:"Drei Ebenen, Basisemotionen, Circumplex-Modell nach Russell, James-Lange und Schachter & Singer, Emotionsregulation und ihre Entwicklung."},
-  {n:5,  teil:1, title:"Motivation", teaser:"Person as machine vs. scientist, Maslow, Equity, Atkinson und Eccles, Selbstbestimmungstheorie, Zielorientierungen, Attribution nach Weiner."},
-  {n:6,  teil:1, title:"Exekutive Funktionen und Selbststeuerung", teaser:"Frontalhirnsyndrom, Updating, Inhibition, Shifting, Entwicklung und Förderung, Selbstregulation und Selbstkontrolle, Modelle selbstregulierten Lernens."},
-  {n:7,  teil:1, title:"Aufmerksamkeit", teaser:"Selektive und geteilte Aufmerksamkeit, Aufmerksamkeitssteuerung."},
-  {n:9,  teil:2, title:"Lernen und nicht-assoziatives Lernen", teaser:"Was Lernen ist und was nicht, Reflexe, Habituation und Sensitivierung."},
-  {n:10, teil:2, title:"Klassische Konditionierung", teaser:"US, UR, NS, CS, CR, Little Albert, Extinktion, Generalisierung, Konditionierung zweiter Ordnung, Matheangst."},
-  {n:11, teil:2, title:"Operante Konditionierung", teaser:"Die vier Konsequenzen, Verstärkungspläne, Bestrafung, erlernte Hilflosigkeit, Fallbeispiele aus der Klausur."},
-  {n:12, teil:2, title:"Lernen am Modell", teaser:"Soziales Lernen nach Bandura, Arten von Modellen, Abgrenzung, Determinanten, Selbstwirksamkeitserwartung."},
+  /* Fertige Kapitel in der Reihenfolge der Vorlesung. no = angezeigte Nummer, von = Herkunft */
+  {n:1, no:1, von:"Sitzung 1–2", teil:1, title:"Psychologie als Wissenschaft", teaser:"Lernziele nach Bloom, Kompetenz nach Weinert, die vier Ziele der Psychologie, Konstrukte und Operationalisierung."},
+  {n:9, no:2, von:"Sitzung 2", teil:2, title:"Lernen und nicht-assoziatives Lernen", teaser:"Was Lernen ist und was nicht, Reflexe, Habituation und Sensitivierung."},
+  {n:10, no:3, von:"Sitzung 3", teil:2, title:"Klassische Konditionierung", teaser:"US, UR, NS, CS, CR, Little Albert, Extinktion, Generalisierung, Konditionierung zweiter Ordnung, Matheangst."},
+  {n:11, no:4, von:"Sitzung 3–4", teil:2, title:"Operante Konditionierung", teaser:"Die vier Konsequenzen, Verstärkungspläne, Bestrafung, erlernte Hilflosigkeit, Fallbeispiele aus der Klausur."},
+  {n:12, no:5, von:"Sitzung 3–4", teil:2, title:"Lernen am Modell", teaser:"Soziales Lernen nach Bandura, Arten von Modellen, Abgrenzung, Determinanten, Selbstwirksamkeitserwartung."},
+  {n:2, no:6, von:"Sitzung 4–5", teil:1, title:"Gedächtnis", teaser:"Modales Modell, Gedächtnissysteme, episodisches und prozedurales Gedächtnis, Schlaf, Kurzzeit- und Arbeitsgedächtnis."},
+  {n:3, no:7, von:"Sitzung 4–5", teil:1, title:"Vergessen und Abruf", teaser:"Enkodierung, Gedächtnis als Konstruktion, Abruf-Cues, Interferenz, Cue-Overload, abrufinduziertes Vergessen."},
+  {n:6, no:8, von:"Sitzung 6–7", teil:1, title:"Exekutive Funktionen und Selbststeuerung", teaser:"Frontalhirnsyndrom, Updating, Inhibition, Shifting, Entwicklung und Förderung, Selbstregulation und Selbstkontrolle, Modelle selbstregulierten Lernens."},
+  {n:5, no:9, von:"Sitzung 7–9", teil:1, title:"Motivation", teaser:"Person as machine vs. scientist, Maslow, Equity, Atkinson und Eccles, Selbstbestimmungstheorie, Zielorientierungen, Attribution nach Weiner."},
+  {n:4, no:10, von:"Sitzung 9", teil:1, title:"Emotion", teaser:"Drei Ebenen, Basisemotionen, Circumplex-Modell nach Russell, James-Lange und Schachter & Singer, Emotionsregulation und ihre Entwicklung."},
+  {n:8, no:11, von:"Sitzung 10", teil:3, title:"Intelligenz", teaser:"Von Binet bis Wechsler, g-Faktor, fluide und kristalline Intelligenz, Berliner Modell, Gardner, Anlage und Umwelt nach Plomin, Testverfahren."},
+  {n:16, no:12, von:"aus den Altklausuren", teil:3, title:"Normwerte und Standardisierung", teaser:"Normalverteilung, z-Wert, Abweichungs-IQ, T-Wert, Prozentrang und warum man Rohwerte standardisiert."},
+  /* Kommt noch: Themen aus Heines Plan (Sitzung 1, Folie 18), zu denen Folien fehlen. Ohne Nummer. */
+  {n:7, teil:1, title:"Aufmerksamkeit", teaser:"Selektive und geteilte Aufmerksamkeit, Aufmerksamkeitssteuerung."},
   {n:13, teil:2, title:"Wissenserwerb", teaser:"Wie Wissen im Unterricht aufgebaut wird."},
   {n:14, teil:2, title:"Leistungsmessung in der Schule", teaser:"Funktionen schulischer Leistungsbeurteilung, Bezugsnormen, Beurteilungsfehler."},
-  {n:8,  teil:3, title:"Intelligenz", teaser:"Von Binet bis Wechsler, g-Faktor, fluide und kristalline Intelligenz, Berliner Modell, Gardner, Anlage und Umwelt nach Plomin, Testverfahren."},
   {n:15, teil:3, title:"Messen und Skalenniveaus", teaser:"Quantifizierung von Merkmalen, diskrete und stetige Merkmale, Nominal- bis Verhältnisskala."},
-  {n:16, teil:3, title:"Normwerte und Standardisierung", teaser:"Normalverteilung, z-Wert, Abweichungs-IQ, T-Wert, Prozentrang und warum man Rohwerte standardisiert."},
   {n:17, teil:3, title:"Gütekriterien", teaser:"Objektivität, Reliabilität, Validität, Nebengütekriterien und Facettentheorie."},
   {n:18, teil:3, title:"Diagnostische Systeme und Urteilsbildung", teaser:"Messzugänge, ICD-10, klinische und statistische Urteile, Verknüpfungsregeln, Urteilsfehler."},
   {n:19, teil:4, title:"Hochbegabung und Underachievement", teaser:"Kompetenz- und Performanzdefinition, Befunde zur Asynchronität, Probleme der Diagnostik."},
@@ -1229,6 +1235,7 @@ const CHAPTERS=[
   {n:22, teil:4, title:"Aufmerksamkeitsstörungen", teaser:"Kernsymptome, ICD-10 F90, Ätiologie, Komorbidität und multimodale Intervention."},
   {n:23, teil:4, title:"Auffälligkeiten im Erleben und Sozialverhalten", teaser:"Emotionale und Verhaltensauffälligkeiten im schulischen Kontext."}
 ].map(c=>Object.assign(c,{vl:c.teil}));
+const kapNo=n=>(CHAPTERS.find(c=>c.n===n)||{}).no||"";
 const LESSONS={}, CARDS={}, ESSAYS={}, GRAPHS={}, CALC={};
 
 /* ================= Kapitel 16: Normwerte und Standardisierung ================= */
@@ -1540,14 +1547,14 @@ function acc(t){ const h=state.hist[t]; return h&&h.n? h.r/h.n : null; }
 function nextStep(){
   for(const ch of CHAPTERS){ const n=ch.n; if(!LESSONS[n]) continue;
     const L=LESSONS[n], li=L.findIndex(x=>!lessonState(x.id));
-    if(li>=0) return {label:`Kapitel ${n} · Theorie`, title:L[li].t, go:()=>openLesson(n,li)};
-    if((CARDS[n]||[]).some(x=>!isSeen(x.id))) return {label:`Kapitel ${n} · Karten`, title:"Begriffe festigen", go:()=>openCards(n)};
-    if(kreuzOf(n).some(x=>!kzStat(x.id))) return {label:`Kapitel ${n} · Kreuzen`, title:"Kreuzaufgaben wie in der Klausur", go:()=>openKreuz(n)};
+    if(li>=0) return {label:`Kapitel ${kapNo(n)} · Theorie`, title:L[li].t, go:()=>openLesson(n,li)};
+    if((CARDS[n]||[]).some(x=>!isSeen(x.id))) return {label:`Kapitel ${kapNo(n)} · Karten`, title:"Begriffe festigen", go:()=>openCards(n)};
+    if(kreuzOf(n).some(x=>!kzStat(x.id))) return {label:`Kapitel ${kapNo(n)} · Kreuzen`, title:"Kreuzaufgaben wie in der Klausur", go:()=>openKreuz(n)};
     const ct=(CALC[n]||[]).find(t=>lvlOf(t)<3);
-    if(ct) return {label:`Kapitel ${n} · Rechnen`, title:TYPES[ct].name, go:()=>startTask(ct,false)};
+    if(ct) return {label:`Kapitel ${kapNo(n)} · Rechnen`, title:TYPES[ct].name, go:()=>startTask(ct,false)};
     const g=(GRAPHS[n]||[]).findIndex(x=>!(state.graphs||{})[x.id]);
-    if(g>=0) return {label:`Kapitel ${n} · Grafik`, title:GRAPHS[n][g].t, go:()=>openGraph(n,g)};
-    if(kurzOf(n).some(x=>!kurzScore(x.id))) return {label:`Kapitel ${n} · Schreiben`, title:"Offene Klausuraufgaben", go:()=>openKurz(n)};
+    if(g>=0) return {label:`Kapitel ${kapNo(n)} · Grafik`, title:GRAPHS[n][g].t, go:()=>openGraph(n,g)};
+    if(kurzOf(n).some(x=>!kurzScore(x.id))) return {label:`Kapitel ${kapNo(n)} · Schreiben`, title:"Offene Klausuraufgaben", go:()=>openKurz(n)};
   }
   return {label:"Wiederholen", title:"Gemischt üben hält alles frisch", go:()=>openCards(0)};
 }
@@ -1569,10 +1576,11 @@ function bindCrumb(fn){ const b=$("#crumb"); if(b) b.onclick=fn; }
 function renderHome(){
   const nx=nextStep(), days=examDaysLeft();
   const chapRow=ch=>{ const p=chapterProgress(ch.n);
-    return `<button class="chap${p?"":" off"}" data-n="${ch.n}" ${p?"":"disabled"}>
-      <span class="no">${ch.n}</span><span class="t">${ch.title}</span>${p?`<span class="chip ${p.total>=80?"l3":p.total>0?"l2":""}">${p.total} %</span>`:`<span class="chip soon">folgt</span>`}
-      <span class="d">${ch.teaser}</span>${p?`<span class="bar"><i style="width:${p.total}%"></i></span>`:""}
+    return `<button class="chap" data-n="${ch.n}">
+      <span class="no">${ch.no}</span><span class="t">${ch.title}</span><span class="chip ${p.total>=80?"l3":p.total>0?"l2":""}">${p.total} %</span>
+      <span class="d src">${ch.von} · Klausurteil ${ch.teil}</span><span class="d">${ch.teaser}</span><span class="bar"><i style="width:${p.total}%"></i></span>
     </button>`; };
+  const soon=CHAPTERS.filter(c=>!LESSONS[c.n]);
   $("#app").innerHTML=`
     <p class="eyebrow">Bildungswissenschaften II · Psychologie · Heine</p>
     <h1>Lernpfad</h1>
@@ -1585,8 +1593,11 @@ function renderHome(){
       <h2>${nx.title}</h2>
       <button class="btn ghost" id="goNext">Weiter lernen</button>
     </div>
-    ${[1,2,3,4].map(v=>`<p class="sect"><span>${VL[v]}</span><span>Klausurteil ${v}</span></p>
-      <div class="block"><div class="tlist">${CHAPTERS.filter(c=>c.vl===v).map(chapRow).join("")}</div></div>`).join("")}
+    <p class="sect"><span>Kapitel</span><span>Reihenfolge der Vorlesung</span></p>
+    <div class="block"><div class="tlist">${CHAPTERS.filter(c=>LESSONS[c.n]).map(chapRow).join("")}</div></div>
+    ${soon.length?`<details class="block upl"><summary><span class="eyebrow" style="margin:0">Kommt noch</span><span class="upl-last">${soon.length} Themen</span></summary>
+      <p class="small muted">Stehen in Heines Plan aus Sitzung 1, Folien dazu gibt es noch nicht. Eine Nummer bekommen sie, sobald sie eingebaut sind.</p>
+      ${[1,2,3,4].map(v=>{ const T=soon.filter(c=>c.teil===v); return T.length?`<p class="upl-sub">Klausurteil ${v}: ${VL[v]}</p><p class="small">${T.map(c=>c.title).join(" · ")}</p>`:""; }).join("")}</details>`:""}
     <div class="block">
       <h2>So ist die Klausur gebaut</h2>
       <div class="klist">
@@ -1627,7 +1638,7 @@ function renderChapter(){
   const nc=C.filter(t=>lvlOf(t)===3).length, ng=G.filter(x=>(state.graphs||{})[x.id]).length;
   const nx=X.filter(x=>(kzStat(x.id)||{}).best===4).length, nw=W.filter(x=>kurzScore(x.id)).length;
   $("#app").innerHTML=`${backTo("Lernpfad")}
-    <p class="eyebrow">Kapitel ${n} · Klausurteil ${ch.teil} · ${p.total} % geschafft</p>
+    <p class="eyebrow">Kapitel ${kapNo(n)} · Klausurteil ${ch.teil} · ${p.total} % geschafft</p>
     <h1>${ch.title}</h1>
     <div class="block"><div class="modes">
       <button class="mode" id="mL"><span class="t">Theorie</span><span class="n">${nl}/${L.length}</span><span class="d">${L.length} kurze Lektionen mit Verständnisfragen. Hier fängst du an.</span></button>
@@ -1639,10 +1650,13 @@ function renderChapter(){
       ${G.length?`<button class="mode" id="mG"><span class="t">Grafiken</span><span class="n">${ng}/${G.length}</span><span class="d">Mit dem Stift zeichnen, dann die Musterlösung darüberlegen.</span></button>`:""}
       ${W.length?`<button class="mode" id="mW"><span class="t">Schreiben</span><span class="n">${nw}/${W.length}</span><span class="d">Offene Aufgaben: Antwort schreiben, mit dem Erwartungshorizont abhaken, auf Wunsch von Claude bewerten lassen.</span></button>`:""}
     </div></div>
+    ${L.length?`<div class="block"><h3>Theorie mitnehmen</h3><p class="small muted">Alle ${L.length} Lektionen am Stück, ohne die Fragen: für NotebookLM oder zum Ausdrucken.</p>
+      <div class="row takeaway"><button class="btn ghost" id="xPdf">Als PDF</button><button class="btn ghost" id="xTxt">Text kopieren</button></div><div id="xBox"></div></div>`:""}
     <div class="block"><h3>Lektionen</h3><p class="small muted" style="margin:0 0 6px">${tagOf("")} brauchst du für die Klausur. ${tagOf("hg")} einmal lesen genügt.</p><div class="tlist">${L.map((x,i)=>{ const s=lessonState(x.id);
       return `<button class="titem" data-i="${i}"><span class="t">${i+1}. ${x.t} ${tagOf(x.id)}</span>${state.unclear[x.id]?`<span class="chip flag">unklar</span>`:`<span class="chip ${s?(s.ok?"l3":"l2"):""}">${s?(s.ok?"sicher":"gelesen"):"offen"}</span>`}</button>`;}).join("")}</div></div>`;
   bindCrumb(()=>go("home"));
   $("#mL").onclick=()=>openLesson(n,Math.max(0,L.findIndex(x=>!lessonState(x.id))));
+  bindExport(n);
   if($("#mK")) $("#mK").onclick=()=>openCards(n);
   if($("#mC")) $("#mC").onclick=()=>{ cur.calcCh=n; go("calc"); };
   if($("#mG")) $("#mG").onclick=()=>openGraph(n,Math.max(0,G.findIndex(x=>!(state.graphs||{})[x.id])));
@@ -1660,8 +1674,8 @@ function renderLesson(){
   const html=nb(x.html).replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true));
   const allAns=x.check.every((_,j)=>cur.ans[j]!==undefined);
   const inSess=sess&&sess.steps[sess.i]&&sess.steps[sess.i].k==="lesson";
-  $("#app").innerHTML=`${backTo("Kapitel "+n)}
-    <p class="eyebrow">Kapitel ${n} · Lektion ${cur.li+1} von ${L.length} ${tagOf(x.id)}</p>
+  $("#app").innerHTML=`${backTo("Kapitel "+kapNo(n))}
+    <p class="eyebrow">Kapitel ${kapNo(n)} · Lektion ${cur.li+1} von ${L.length} ${tagOf(x.id)}</p>
     <article class="block lesson"><h1>${x.t}</h1>${html}</article>
     ${unclearBox(x)}
     <div class="block"><h3>Kurz prüfen</h3>${x.check.map((c,j)=>qBlock(c,j,cur.ans[j],cur.shown[j],j===0)).join("")}</div>
@@ -1739,7 +1753,7 @@ const isDue=id=>isSeen(id) && ((state.due||{})[id]||0)<=Date.now();
 function dueCards(n){ return allCards(n).filter(x=>isDue(x.id)).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
 function openCards(n,free,deck){ cur.cardCh=n; cur.free=!!free; cur.deck=deck?deck.slice():(free?buildDeck(n):buildDueDeck(n)); cur.ci=0; cur.flip=false; cur.right=0; cur.unsure=0; cur.typed=""; cur.tyOpen=false; cur.hist=[]; cur.requeued={}; cur.n0=cur.deck.length;
   cur.intro={}; cur.introDone={}; if(!cur.free) cur.deck.forEach(c=>{ if(!isSeen(c.id)) cur.intro[c.id]=true; }); go("cards"); }
-const deckLabel=n=>DECK_NAME[n]?"Zeichen":n?"Kapitel "+n:"Üben";
+const deckLabel=n=>DECK_NAME[n]?"Zeichen":n?"Kapitel "+kapNo(n):"Üben";
 const deckBack=n=>DECK_NAME[n]?go("sym"):n?go("chapter"):go("practice");
 let CARD_CH=null;
 function cardChapter(id){ if(!CARD_CH){ CARD_CH={}; CHAPTERS.forEach(ch=>(CARDS[ch.n]||[]).forEach(c=>CARD_CH[c.id]=ch)); } return CARD_CH[id]; }
@@ -1768,7 +1782,7 @@ function lessonFor(c){ const ch=cardChapter(c.id), L=ch&&LESSONS[ch.n]; if(!L||!
   let best=null, bs=1; L.forEach((x,i)=>{ const t=(x.t+" "+x.html).toLowerCase(); const sc=words.filter(w=>t.includes(w)).length; if(sc>bs){ bs=sc; best={n:ch.n,i}; } });
   return best; }
 function showLessonSheet(ref){ const x=LESSONS[ref.n][ref.i]; const el=document.createElement("div"); el.className="sheet"; el.setAttribute("role","dialog"); el.setAttribute("aria-label",x.t);
-  el.innerHTML=`<div class="sheetin lsheet"><div class="row between"><p class="eyebrow">Kapitel ${ref.n} · aus der Lektion</p><button class="btn ghost lclose" aria-label="Schließen">Schließen</button></div><article class="lesson"><h2>${x.t}</h2>${nb(x.html).replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true))}</article></div>`;
+  el.innerHTML=`<div class="sheetin lsheet"><div class="row between"><p class="eyebrow">Kapitel ${kapNo(ref.n)} · aus der Lektion</p><button class="btn ghost lclose" aria-label="Schließen">Schließen</button></div><article class="lesson"><h2>${x.t}</h2>${nb(x.html).replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true))}</article></div>`;
   const close=()=>{ el.remove(); document.removeEventListener("keydown",esc,true); }; const esc=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } };
   el.onclick=e=>{ if(e.target===el||e.target.closest(".lclose")) close(); }; el.onpointerdown=e=>e.stopPropagation();
   document.addEventListener("keydown",esc,true); document.body.appendChild(el); el.querySelector(".lclose").focus(); }
@@ -1877,8 +1891,8 @@ function openGraph(n,i){ cur.ch=n; cur.gi=i; cur.gshow=false; cur.gchecks={}; go
 function renderGraph(){
   const n=cur.ch, G=GRAPHS[n], g=G[cur.gi], st=(state.graphs||{})[g.id];
   gStrokes[g.id]=gStrokes[g.id]||[];
-  $("#app").innerHTML=`${backTo("Kapitel "+n)}
-    <p class="eyebrow">Kapitel ${n} · Grafik ${cur.gi+1} von ${G.length}${g.klausur?" · "+g.klausur:""}</p>
+  $("#app").innerHTML=`${backTo("Kapitel "+kapNo(n))}
+    <p class="eyebrow">Kapitel ${kapNo(n)} · Grafik ${cur.gi+1} von ${G.length}${g.klausur?" · "+g.klausur:""}</p>
     <h1>${g.t}</h1>
     <div class="block"><p style="margin:0"><b>${g.task}</b></p></div>
     <div class="gbox" id="gbox">
@@ -1906,7 +1920,7 @@ function renderGraph(){
 function renderPractice(){
   const ready=CHAPTERS.filter(c=>LESSONS[c.n]).map(c=>c.n);
   $("#app").innerHTML=`<p class="eyebrow">Wiederholen</p><h1>Üben</h1>
-    <p class="muted">Gemischt aus allen fertigen Kapiteln (${ready.join(", ")}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
+    <p class="muted">Gemischt aus allen fertigen Kapiteln (1–${ready.length}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
     <div class="block"><div class="modes">
       <button class="mode" id="pK"><span class="t">Fällige Karten</span><span class="n">${dueCards(0).length} fällig</span><span class="d">Alle Karten, die heute dran sind. Neue Karten lernst du im jeweiligen Kapitel.</span></button>
       <button class="mode" id="pR"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Die Fragen aus den Lektionen kommen mit wachsendem Abstand wieder. Erst selbst überlegen, dann die Auswahl.</span></button>
@@ -1936,8 +1950,8 @@ function recommend(){
 }
 function renderCalc(){
   const n=cur.calcCh||0, T=calcTypes(n);
-  $("#app").innerHTML=`${backTo(n?"Kapitel "+n:"Üben")}
-    <p class="eyebrow">Rechentrainer${n?" · Kapitel "+n:""}</p><h1>Rechnen</h1>
+  $("#app").innerHTML=`${backTo(n?"Kapitel "+kapNo(n):"Üben")}
+    <p class="eyebrow">Rechentrainer${n?" · Kapitel "+kapNo(n):""}</p><h1>Rechnen</h1>
     <p class="muted">Jede Aufgabe läuft in drei Stufen: vorgerechnet, Schritt für Schritt geführt, dann frei wie in der Klausur. Nach zwei fehlerfreien Durchgängen steigst du auf.</p>
     <button class="btn" id="mix" style="width:100%;margin:4px 0 14px">Gemischt üben</button>
     <div class="block"><div class="tlist">${T.map(t=>{ const h=state.hist[t], a=acc(t), l=lvlOf(t);
@@ -1966,7 +1980,7 @@ function renderStats(){
     ${examPlanBlock()}
     ${weakBlock()}
     <div class="block"><h2>Nach Kapitel</h2>${ready.map(c=>{ const p=chapterProgress(c.n);
-      return `<div class="srow ch"><span>${c.n} · ${c.title}</span><span class="small muted">${[["Theorie",p.l,1],["Karten",p.k,(CARDS[c.n]||[]).length],["Kreuzen",p.x,kreuzOf(c.n).length],["Rechnen",p.c,(CALC[c.n]||[]).length]].filter(x=>x[2]).map(x=>x[0]+" "+Math.round(x[1]*100)).join(" · ")}</span><span class="pts">${p.total} %</span></div>`;}).join("")}</div>
+      return `<div class="srow ch"><span>${c.no} · ${c.title}</span><span class="small muted">${[["Theorie",p.l,1],["Karten",p.k,(CARDS[c.n]||[]).length],["Kreuzen",p.x,kreuzOf(c.n).length],["Rechnen",p.c,(CALC[c.n]||[]).length]].filter(x=>x[2]).map(x=>x[0]+" "+Math.round(x[1]*100)).join(" · ")}</span><span class="pts">${p.total} %</span></div>`;}).join("")}</div>
     <div class="block"><h2>Rechenaufgaben</h2>${calcTypes(0).map(t=>{ const h=state.hist[t]; return `<div class="srow"><span>${TYPES[t].short}</span><span class="chip l${lvlOf(t)}">${LVL[lvlOf(t)]}</span><span>${h&&h.n?`${h.r}/${h.n}`:"–"}</span></div>`;}).join("")}</div>
     ${bridgeBlock()}
     ${syncBox()}
@@ -2007,6 +2021,48 @@ function buzz(){ const cd=$("#theCard"); if(!cd||cd.classList.contains("buzz")) 
   /* Nach einem Wisch oder Tipp kein zusätzlicher Klick auf etwas darunter */
   document.addEventListener("click",e=>{ if(window.__noClick&&Date.now()-window.__noClick<400){ e.stopPropagation(); e.preventDefault(); } },true);
 })();
+
+/* ================= Theorie eines Kapitels mitnehmen =================
+   PDF: fertige Dateien in pdf/, erzeugt von tools/pdf.py nach jedem build.py (Name: pdfName). iPad und iPhone öffnen das
+   Teilen-Menü (NotebookLM, Dateien, Drucken), am Laptop wird die Datei heruntergeladen.
+   Text: alle Lektionen als schlichter Text, in NotebookLM als „Kopierter Text“ einfügen. */
+const pdfName=n=>{ const c=CHAPTERS.find(x=>x.n===n);
+  return `BiWi-II_${String(c.no).padStart(2,"0")}_${c.title.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").replace(/ß/g,"ss").replace(/[^A-Za-z0-9]+/g,"-")}.pdf`; };
+const lessonHTML=x=>nb(x.html).replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true));
+function chapterText(n){
+  const c=CHAPTERS.find(x=>x.n===n), out=[`Kapitel ${c.no}: ${c.title}`,`BiWi II, Psychologie im Lehramt (Heine), ${c.von}, Klausurteil ${c.teil}: ${VL[c.teil]}`,""];
+  const flat=el=>el.textContent.replace(/\s+/g," ").trim();
+  const BLOCK="p,div,ul,ol,table,h2,h3,h4";
+  const walk=(el,lines)=>{ for(const k of el.childNodes){
+    if(k.nodeType===3){ const t=k.textContent.replace(/\s+/g," ").trim(); if(t) lines.push(t); continue; }
+    if(k.nodeType!==1||k.tagName.toLowerCase()==="svg") continue;
+    const tag=k.tagName.toLowerCase();
+    if(tag==="table"){ for(const r of k.rows) lines.push([...r.cells].map(flat).join(" | ")); }
+    else if(tag==="ul"||tag==="ol") [...k.children].forEach((li,i)=>lines.push((tag==="ol"?(i+1)+". ":"- ")+flat(li)));
+    else if(k.querySelector(BLOCK)) walk(k,lines);
+    else { const h=k.tagName==="DIV"&&k.firstElementChild&&k.firstElementChild===k.firstChild&&k.firstElementChild.tagName==="B"&&/merk|box/.test(k.className)?flat(k.firstElementChild):"";
+      const t=flat(k); if(t) lines.push(h?h+": "+t.slice(h.length).trim():t); }
+  } };
+  LESSONS[n].forEach((x,i)=>{ const d=document.createElement("template"); d.innerHTML=lessonHTML(x).replace(/([^\s<>])((?:<\/\w+>)*)\s*<br\s*\/?>/g,(_,z,t)=>z+(/[.:;,!?]/.test(z)?"":";")+t+" "); const L=[]; walk(d.content,L); out.push(`${c.no}.${i+1} ${x.t}`,"",...L,""); });
+  return out.join("\n").trim()+"\n";
+}
+function bindExport(n){
+  const b=$("#xPdf"), t=$("#xTxt"); if(!b) return;
+  const name=pdfName(n), url="pdf/"+name, touch=matchMedia("(pointer:coarse)").matches;
+  /* Datei schon beim Öffnen des Kapitels holen: Das Teilen-Menü braucht sie sofort beim Tippen */
+  let file=null; const load=fetch(url).then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(x=>file=new File([x],name,{type:"application/pdf"}));
+  load.catch(()=>{});
+  b.onclick=async()=>{
+    try{ if(!file) await load; }catch(e){ toast("PDF nicht erreichbar. Bist du online?"); return; }
+    if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file]}); return; }
+      catch(e){ if(e.name==="AbortError") return; }
+    }
+    const a=document.createElement("a"), u=URL.createObjectURL(file); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),6e4);
+    toast("PDF gespeichert");
+  };
+  t.onclick=()=>copyText(chapterText(n),"#xBox","Text kopiert");
+}
 
 /* ================= Diktieren in Textfeldern (Muster 23.11., BiWi II) =================
    Mikrofon-Knopf unten rechts im Textfeld. Spracherkennung des Geräts (Web Speech API, de-DE):
@@ -2206,7 +2262,7 @@ function kzNext(){ const K=cur.kr; if(!(K.j in K.ans)) return;
   if(K.j<2){ K.j++; } else { K.i++; K.j=0; K.ans={}; K.prev=null; }
   renderKreuz(); window.scrollTo(0,0); }
 function renderKreuz(){
-  const K=cur.kr, back=K.n?"Kapitel "+K.n:"Üben", backFn=()=>{ if(K.n){ cur.ch=K.n; go("chapter"); } else go("practice"); };
+  const K=cur.kr, back=K.n?"Kapitel "+kapNo(K.n):"Üben", backFn=()=>{ if(K.n){ cur.ch=K.n; go("chapter"); } else go("practice"); };
   if(K.j===undefined) K.j=0;
   if(!K.items.length){ $("#app").innerHTML=`${backTo(back)}<h1>Noch keine Kreuzaufgaben</h1><p class="muted">Für diesen Bereich gibt es noch keine Aufgaben.</p>`; bindCrumb(backFn); return; }
   if(K.i>=K.items.length&&cur.mx) return mixNext(null,K.pts.reduce((a,b)=>a+b,0));
@@ -2224,7 +2280,7 @@ function renderKreuz(){
   const dots=[0,1,2].map(k=>{ const d=k in K.ans, r=d&&K.ans[k]===item.s[k][1], q=d&&K.ans[k]===null;
     return `<i class="${q?"idk":d?(r?"ok":"no"):k===j?"now":""}" aria-label="Aussage ${KZ_DOT[k]}${q?" nicht gewusst":d?(r?" richtig":" falsch"):""}">${q?"?":d?(r?"✓":"✕"):KZ_DOT[k]}</i>`; }).join("");
   qcRender({
-    eye:`${cur.mx?"Kreuzaufgabe":`Aufgabe ${K.i+1} von ${K.items.length}`} · Kap. ${item.ch} ${ch.title}${item.klausur?" · Klausur "+item.klausur:""}`,
+    eye:`${cur.mx?"Kreuzaufgabe":`Aufgabe ${K.i+1} von ${K.items.length}`} · Kap. ${kapNo(item.ch)} ${ch.title}${item.klausur?" · Klausur "+item.klausur:""}`,
     right:`<span class="kzdots">${dots}</span>`, stem:item.stem, erg:item.erg,
     ctx:`Aussage ${KZ_DOT[j]})${K.prev&&j===0&&!done?` · zuletzt ${K.prev.p} von 4 Punkten`:""}`,
     front:inl(st[0]), phase:done?"done":"open", binary:true, idk:true,
@@ -2285,7 +2341,7 @@ function pickKurz(n){ const L=kurzOf(n); const w=L.map(x=>{ const s=kurzScore(x.
 function openKurz(n){ n=n||0; cur.kzn=n; cur.kz=pickKurz(n); cur.kzph="schreiben"; cur.kzc={}; cur.kzt=""; go("kurz"); }
 function renderKurz(){
   const x=cur.kz, n=cur.kzn, L=kurzOf(n), done=L.filter(y=>kurzScore(y.id)).length;
-  const back=n?"Kapitel "+n:"Üben", backFn=()=>{ if(n){ cur.ch=n; go("chapter"); } else go("practice"); };
+  const back=n?"Kapitel "+kapNo(n):"Üben", backFn=()=>{ if(n){ cur.ch=n; go("chapter"); } else go("practice"); };
   if(!x){ $("#app").innerHTML=`${backTo(back)}<h1>Noch keine Aufgaben</h1><p class="muted">Für diesen Bereich gibt es noch keine offenen Aufgaben.</p>`; bindCrumb(backFn); return; }
   const per=x.pts/x.k.length, pts=()=>Math.round(x.k.filter((_,j)=>cur.kzc[j]).length*per*2)/2;
   $("#app").innerHTML=`${backTo(back)}
@@ -3613,7 +3669,7 @@ check:[
  {q:"Welches Merkmal gehört laut Folie zum dysexekutiven Syndrom (F07.2)?", o:["Hang zur Perseveration","Verbesserte Leistung beim Dual-Tasking","Starre, übergenaue Regelbefolgung","Verlust des Langzeitgedächtnisses"], a:0, ex:"Mangelnde kognitive Flexibilität zeigt sich als Hang zur Perseveration.", w:[null,"Umgekehrt: Die Fehleranfälligkeit beim Dual-Tasking steigt.","Umgekehrt: Typisch ist die Unfähigkeit, Regeln zu beachten.","Ein Gedächtnisverlust steht nicht in der Liste; betroffen ist die Steuerung."]}
 ]},
 {id:"6-2", t:"Zentrale Exekutive und „Unity and Diversity“", html:`
-<p>Ein erstes explizites Modell exekutiver Kontrolle ist die <b>zentrale Exekutive</b> im Arbeitsgedächtnismodell von <b>Baddeley & Hitch (1974)</b> (siehe Kapitel 2). Sie ist ein <b>unitäres</b> System, das den untergeordneten Systemen Verarbeitungsressourcen zuordnet, vor allem für</p>
+<p>Ein erstes explizites Modell exekutiver Kontrolle ist die <b>zentrale Exekutive</b> im Arbeitsgedächtnismodell von <b>Baddeley & Hitch (1974)</b> (siehe Kapitel „Gedächtnis“). Sie ist ein <b>unitäres</b> System, das den untergeordneten Systemen Verarbeitungsressourcen zuordnet, vor allem für</p>
 <ul><li>Fokussierung und Teilung von Aufmerksamkeit,</li><li>die Verbindung zum Langzeitgedächtnis.</li></ul>
 <p><b>Baddeley (1996)</b> nennt vier konkrete Aufgaben der zentralen Exekutive:</p>
 <ol><li>Koordination unter <b>Dual-Task</b>-Bedingungen,</li><li>flexibles <b>Wechseln</b> zwischen Strategien,</li><li><b>Aufmerksamkeitsfokussierung</b> und Inhibition,</li><li>selektive Aktivierung, Aufrechterhaltung und Manipulation von Information aus dem <b>LZG</b>.</li></ol>
@@ -3865,7 +3921,7 @@ LESSONS[5]=[
 <li>Warum <b>variiert</b> seine <b>Intensität</b>?</li></ul>
 <p><b>Zur Relevanz:</b> <b>Viteles (1953)</b>, „Mobilizing the Will-to-Work“, verbindet Motivation mit Leistung:</p>
 <div class="merk"><b>(Motivation × Fähigkeit) − situative Einschränkungen = Leistung</b>Da steht ein <b>Multiplikationszeichen</b>: Ist die Motivation null, spielen die Fähigkeiten keine Rolle. Und schon geringe positive Veränderungen der Fähigkeiten können durch Motivation „aufgebläht“ werden.</div>
-<p><b>Overte Manifestationen</b> (woran man Motivation sieht) kennst du schon aus Kapitel 1: Aufmerksamkeit (on-task-Fokus), Anstrengung, Latenz, Persistenz, Wahl, Verhaltenswahrscheinlichkeit und Affekt.</p>
+<p><b>Overte Manifestationen</b> (woran man Motivation sieht) kennst du schon aus dem Kapitel „Psychologie als Wissenschaft“: Aufmerksamkeit (on-task-Fokus), Anstrengung, Latenz, Persistenz, Wahl, Verhaltenswahrscheinlichkeit und Affekt.</p>
 <div class="ergbox"><p><span class="erg">Ergänzung</span> Im <b>INVO-Modell</b> von Hasselhorn & Gold (2013), einem Bild aus Zahnrädern um „erfolgreiches Lernen“, hebt Heine das Rad <b>„Motivation und Selbstkonzept“</b> hervor. Es gehört zur <b>motivational-volitionalen</b> Seite, zusammen mit „Volition und lernbegleitende Emotionen“. Auf der kognitiven Seite stehen selektive Aufmerksamkeit und Arbeitsgedächtnis, Strategien und metakognitive Regulation sowie Vorwissen.</p></div>
 <p class="small muted">Folien 23–26 (Sitzung 7), 5–8 (Sitzung 8)</p>`,
 check:[
@@ -3883,7 +3939,7 @@ check:[
 <li><b>Pull- oder Anreiztheorien</b> betrachten v. a. <b>externale Faktoren</b> („pulled by environmental stimuli“, die Person reagiert auf äußere Reize und Verstärkung), also
 <ul><li><b>primäre</b> (lernunabhängige) und</li>
 <li><b>sekundäre</b> (lernabhängige) <b>Verstärker</b>.</li></ul></li></ul>
-<div class="merk"><b>Merksatz</b>Push: Es treibt von innen (Trieb, Bedürfnis). Pull: Es zieht von außen (Anreiz, Verstärker). Die Verstärker kennst du aus der operanten Konditionierung (Kapitel 11).</div>
+<div class="merk"><b>Merksatz</b>Push: Es treibt von innen (Trieb, Bedürfnis). Pull: Es zieht von außen (Anreiz, Verstärker). Die Verstärker kennst du aus der operanten Konditionierung.</div>
 <p class="small muted">Folien 27–28 (Sitzung 7), 9–10 (Sitzung 8)</p>`,
 check:[
  {q:"Was unterscheidet Push- von Pull-Theorien?", o:["Push: internale Antriebe; Pull: externale Anreize","Push: Verstärker; Pull: Triebe und Bedürfnisse","Push: bewusste Ziele; Pull: unbewusste Triebe","Push: Person as scientist; Pull: Person as machine"], a:0, ex:"Push-Theorien betonen internale Antriebsfaktoren (Triebe, Bedürfnisse), Pull-Theorien externale Faktoren (primäre und sekundäre Verstärker).", w:[null,"Genau vertauscht.","Bewusste Ziele gehören zu Person as scientist; beide Traditionen sind Person as machine.","Beide gehören zu Person as machine."]},
@@ -3934,7 +3990,7 @@ check:[
 check:[
  {q:"Bei welchen Aufgaben ist die resultierende Motivation nach Atkinson am höchsten?", o:["Bei extrem leichten Aufgaben","Bei mittelschweren Aufgaben","Bei extrem schweren Aufgaben","Bei allen gleich, nur der Anreiz ändert sich"], a:1, ex:"Erfolgswahrscheinlichkeit sinkt, Anreiz steigt mit der Schwierigkeit. Das Produkt ist in der Mitte am größten.", w:["Hier ist zwar der Erfolg wahrscheinlich, aber der Anreiz minimal.",null,"Hier ist der Anreiz hoch, aber die Erfolgswahrscheinlichkeit minimal.","Die resultierende Motivation folgt einer umgekehrten U-Form."]},
  {q:"Was beschreibt Selbstwirksamkeit („agent-means relation“) nach Bandura?", o:["Was eine Handlung grundsätzlich bewirken kann","Wie wichtig mir das Ergebnis einer Handlung ist","Ob ich selbst die Handlung schaffe","Wie stark ein Verstärker auf mein Verhalten wirkt"], a:2, ex:"Kompetenzannahme: subjektive Erwartung bzgl. der eigenen Kapazität, eine Handlung erfolgreich umzusetzen.", w:["Das sind die Kontrollannahmen (outcome expectations).","Das wäre der Wert, nicht die Erwartung.",null,"Verstärker gehören zu Pull-Theorien, nicht zu Banduras Erwartungsbegriff."]},
- {q:"Was ergänzt Vroom (1964) gegenüber Atkinson?", o:["Die Instrumentalität","Die Selbstwirksamkeit","Den Gratifikationsaufschub","Die Kosten einer Handlung"], a:0, ex:"Instrumentalität: angenommener Zusammenhang zwischen bestimmtem Verhalten und Zielerreichung.", w:[null,"Selbstwirksamkeit stammt von Bandura.","Gratifikationsaufschub gehört zu Mischel (Kapitel 6).","Kosten (relative cost) stehen im Modell von Eccles."]}
+ {q:"Was ergänzt Vroom (1964) gegenüber Atkinson?", o:["Die Instrumentalität","Die Selbstwirksamkeit","Den Gratifikationsaufschub","Die Kosten einer Handlung"], a:0, ex:"Instrumentalität: angenommener Zusammenhang zwischen bestimmtem Verhalten und Zielerreichung.", w:[null,"Selbstwirksamkeit stammt von Bandura.","Gratifikationsaufschub gehört zu Mischel (Kapitel Selbststeuerung).","Kosten (relative cost) stehen im Modell von Eccles."]}
 ]},
 {id:"5-5", t:"Selbstbestimmungstheorie", html:`
 <p><b>Deci & Ryan (1985)</b>: Ausgangspunkt sind drei <b>angeborene</b> (primäre) psychologische Bedürfnisse:</p>
@@ -3958,7 +4014,7 @@ check:[
 check:[
  {q:"Welche drei Bedürfnisse nimmt die Selbstbestimmungstheorie an?", o:["Sicherheit, Zugehörigkeit und Liebe, Selbstwert, Selbstverwirklichung","Autonomie, Kompetenzerleben, soziale Eingebundenheit","Leistungsmotiv, Anschlussmotiv und Machtmotiv","Anreiz, Erwartung, Wert"], a:1, ex:"Deci & Ryan (1985): Autonomie, Kompetenzerleben, soziale Eingebundenheit, alle angeboren.", w:["Das sind Stufen der Maslow-Pyramide.",null,"Das sind die drei großen Motive aus dem Lehrbuch, nicht die SDT-Bedürfnisse.","Das sind Bausteine bei Atkinson."]},
  {q:"„Ich lerne Vokabeln, sonst habe ich ein schlechtes Gewissen.“ Welche Regulation ist das?", o:["Externale Regulation","Introjizierte Regulation","Identifizierte Regulation","Integrierte Regulation"], a:1, ex:"Innere Belohnung und Strafe („ich sollte es tun“): introjiziert, also noch fremdbestimmt extrinsisch.", w:["External wäre eine Belohnung oder Strafe von außen.",null,"Identifiziert hieße: Das Ergebnis ist mir persönlich wichtig.","Integriert hieße: Es passt zu meinen Werten und meinem Selbst."]},
- {q:"Was sagt das Self-System-Modell von Skinner et al. (2008)?", o:["Wie Lehrkräfte über die Bedürfnisse Engagement fördern","Wie Selbststeuerung im Gehirn reift","Wie Schüler Erfolg und Misserfolg erklären","Wie sich die Erfolgswahrscheinlichkeit berechnen lässt"], a:0, ex:"Kontext (Lehrkraft) → Selbst (Eingebundenheit, Kompetenz, Autonomie) → Handlung (Engagement) → Ergebnis (Lernen, Leistung).", w:[null,"Reifung des präfrontalen Kortex steht in Kapitel 6.","Das ist die Attributionstheorie.","Das gehört zum Atkinson-Modell."]}
+ {q:"Was sagt das Self-System-Modell von Skinner et al. (2008)?", o:["Wie Lehrkräfte über die Bedürfnisse Engagement fördern","Wie Selbststeuerung im Gehirn reift","Wie Schüler Erfolg und Misserfolg erklären","Wie sich die Erfolgswahrscheinlichkeit berechnen lässt"], a:0, ex:"Kontext (Lehrkraft) → Selbst (Eingebundenheit, Kompetenz, Autonomie) → Handlung (Engagement) → Ergebnis (Lernen, Leistung).", w:[null,"Reifung des präfrontalen Kortex gehört zu den exekutiven Funktionen.","Das ist die Attributionstheorie.","Das gehört zum Atkinson-Modell."]}
 ]},
 {id:"5-6", t:"Zieltheorien und Zielorientierungen", html:`
 <p>Bei den <b>Zieltheorien</b> unterscheidet Heine zwei Stränge.</p>
@@ -4208,7 +4264,7 @@ check:[
 <div class="ergbox"><p><span class="erg">Ergänzung</span> Lage im Bild der Folie: <b>Überraschung</b> oben (hohes Arousal), <b>Furcht, Ärger, Ekel</b> links oben, <b>Trauer</b> links knapp unter der Mitte, <b>Freude</b> rechts leicht über der Mitte, <b>Ruhe und Entspannung</b> rechts unten. Orthogonal heißt: Kennt man die Valenz, weiß man noch nichts über das Arousal.</p></div>
 <p class="small muted">Folien 20–21 (Sitzung 9)</p>`,
 check:[
- {q:"Welche beiden Dimensionen hat das Circumplex-Modell?", o:["Intensität und Dauer","Annäherung und Vermeidung","Lokation und Stabilität","Arousal und Valenz"], a:3, ex:"Arousal: Intensität der körperlichen Reaktion. Valenz: positive oder negative Qualität.", w:["Dauer ist keine Dimension des Modells.","Das sind Handlungsrichtungen, keine Dimensionen des Modells.","Das sind Dimensionen der Attribution nach Weiner (Kapitel 5).",null]},
+ {q:"Welche beiden Dimensionen hat das Circumplex-Modell?", o:["Intensität und Dauer","Annäherung und Vermeidung","Lokation und Stabilität","Arousal und Valenz"], a:3, ex:"Arousal: Intensität der körperlichen Reaktion. Valenz: positive oder negative Qualität.", w:["Dauer ist keine Dimension des Modells.","Das sind Handlungsrichtungen, keine Dimensionen des Modells.","Das sind Dimensionen der Attribution nach Weiner (Kapitel Motivation).",null]},
  {q:"Welche Emotion hat eine negative Valenz und ein hohes Arousal?", o:["Gelassenheit","Wut","Traurigkeit","Begeisterung"], a:1, ex:"Wut ist unangenehm und mit starker Erregung verbunden: linkes oberes Viertel.", w:["Positive Valenz, niedriges Arousal.",null,"Negative Valenz, aber eher niedriges Arousal.","Hohes Arousal, aber positive Valenz."]},
  {q:"Welche Emotion gehört nicht zu Ekmans sechs Basisemotionen?", o:["Scham","Ekel","Überraschung","Trauer"], a:0, ex:"Ekman (1982): Ekel, Freude, Furcht, Trauer, Überraschung, Wut.", w:[null,"Ekel gehört dazu.","Überraschung gehört dazu.","Trauer gehört dazu."]}
 ]},
@@ -4447,7 +4503,7 @@ check:[
 <table class="kvq"><tr><th>Klassischer IQ (Stern, 1912)</th><td>Intelligenzalter / Lebensalter × 100</td></tr>
 <tr><th>Abweichungs-IQ (Wechsler, 1939)</th><td><b>keine altersspezifischen Aufgaben</b>, sondern Items für alle Altersgruppen mit breitem Schwierigkeitsbereich; beschreibt die Person im Verhältnis zu einer <b>repräsentativen Gruppe</b></td></tr></table>
 <p>Unabhängig von der Bezugsgruppe wird deren Mittelwert immer auf <b>IQ 100</b> festgelegt (SD = 15). In der Standardverteilung liegen <b>68,3 %</b> innerhalb von μ ± 1σ, <b>95,4 %</b> innerhalb von μ ± 2σ und <b>99,7 %</b> innerhalb von μ ± 3σ.</p>
-<div class="merk"><b>Zum Rechnen</b>z-Wert, IQ und Prozentrang übst du in Kapitel 16. Dort steht 68,26 % statt 68,3 %; das ist derselbe Wert, nur anders gerundet.</div>
+<div class="merk"><b>Zum Rechnen</b>z-Wert, IQ und Prozentrang übst du im Kapitel „Normwerte und Standardisierung“. Dort steht 68,26 % statt 68,3 %; das ist derselbe Wert, nur anders gerundet.</div>
 <p class="small muted">Folien 7–9 (Sitzung 10)</p>`,
 check:[
  {q:"Was war an Binets Test revolutionär?", o:["Der Vergleich mit einer Normalverteilung","Das Konzept des mentalen Alters","Die Trennung von fluider und kristalliner Intelligenz","Sprachfreie Aufgaben für alle Altersgruppen"], a:1, ex:"Mentales Alter: Intelligenz wird über typische Leistungen je Altersstufe erfasst.", w:["Das ist Wechslers Abweichungs-IQ.",null,"Die Trennung stammt von Cattell.","Binet nutzte altersspezifische Aufgaben."]},
@@ -5149,10 +5205,10 @@ let sess=null;
 const dayIndex=()=>Math.floor(dayStart()/864e5);
 /* Neue Karten (03.12.): erst aus Kapiteln mit gelesener Lektion, sonst in der Reihenfolge der Vorlesung (Sitzung 1–10),
    dann die übrigen Kapitel. Neue Karten zeigen sich zuerst zum Kennenlernen (views.js), Lesen vorher ist nicht nötig. */
-const FRESH_ORDER=[1,9,10,11,12,2,3,6,5,4,8];
+const FRESH_ORDER=CHAPTERS.map(c=>c.n);   /* CHAPTERS steht seit 25.12. selbst in Vorlesungsreihenfolge */
 function freshChapter(){ const has=n=>(CARDS[n]||[]).some(x=>!isSeen(x.id));
   for(const ch of CHAPTERS){ const L=LESSONS[ch.n]||[]; if(L.some(x=>lessonState(x.id)) && has(ch.n)) return ch.n; }
-  for(const n of FRESH_ORDER.concat(CHAPTERS.map(c=>c.n))) if(has(n)) return n; return 0; }
+  for(const n of FRESH_ORDER) if(has(n)) return n; return 0; }
 /* Höchstens vier Schritte (23.11.): 1 Karten (fällige und neue zusammen), 2 Fragen (Verständnisfragen,
    Kreuzaufgaben und Zuordnen gemischt, alle als Auswahlkarten), 3 abwechselnd offene Aufgabe oder Rechenaufgabe,
    4 Neu lernen, wenn eine Lektion ansteht. */
@@ -5311,7 +5367,7 @@ const APP={
  halves:false,
  chap:n=>CHAPTERS.find(c=>c.n===n),
  unit:()=>"Sitzung",
- unitNo:c=>c.n,
+ unitNo:c=>c.no||"",
  examTs:()=>examDateTs(),
  focus:{                                        /* Lernmodus ohne Ablenkung (status.js) */
   views:["cards","recall","who","kreuz","kurz","task","graph","exam"],
@@ -5615,7 +5671,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="d5b88f42126c", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="9c7434249d82", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }

@@ -34,14 +34,14 @@ function acc(t){ const h=state.hist[t]; return h&&h.n? h.r/h.n : null; }
 function nextStep(){
   for(const ch of CHAPTERS){ const n=ch.n; if(!LESSONS[n]) continue;
     const L=LESSONS[n], li=L.findIndex(x=>!lessonState(x.id));
-    if(li>=0) return {label:`Kapitel ${n} · Theorie`, title:L[li].t, go:()=>openLesson(n,li)};
-    if((CARDS[n]||[]).some(x=>!isSeen(x.id))) return {label:`Kapitel ${n} · Karten`, title:"Begriffe festigen", go:()=>openCards(n)};
-    if(kreuzOf(n).some(x=>!kzStat(x.id))) return {label:`Kapitel ${n} · Kreuzen`, title:"Kreuzaufgaben wie in der Klausur", go:()=>openKreuz(n)};
+    if(li>=0) return {label:`Kapitel ${kapNo(n)} · Theorie`, title:L[li].t, go:()=>openLesson(n,li)};
+    if((CARDS[n]||[]).some(x=>!isSeen(x.id))) return {label:`Kapitel ${kapNo(n)} · Karten`, title:"Begriffe festigen", go:()=>openCards(n)};
+    if(kreuzOf(n).some(x=>!kzStat(x.id))) return {label:`Kapitel ${kapNo(n)} · Kreuzen`, title:"Kreuzaufgaben wie in der Klausur", go:()=>openKreuz(n)};
     const ct=(CALC[n]||[]).find(t=>lvlOf(t)<3);
-    if(ct) return {label:`Kapitel ${n} · Rechnen`, title:TYPES[ct].name, go:()=>startTask(ct,false)};
+    if(ct) return {label:`Kapitel ${kapNo(n)} · Rechnen`, title:TYPES[ct].name, go:()=>startTask(ct,false)};
     const g=(GRAPHS[n]||[]).findIndex(x=>!(state.graphs||{})[x.id]);
-    if(g>=0) return {label:`Kapitel ${n} · Grafik`, title:GRAPHS[n][g].t, go:()=>openGraph(n,g)};
-    if(kurzOf(n).some(x=>!kurzScore(x.id))) return {label:`Kapitel ${n} · Schreiben`, title:"Offene Klausuraufgaben", go:()=>openKurz(n)};
+    if(g>=0) return {label:`Kapitel ${kapNo(n)} · Grafik`, title:GRAPHS[n][g].t, go:()=>openGraph(n,g)};
+    if(kurzOf(n).some(x=>!kurzScore(x.id))) return {label:`Kapitel ${kapNo(n)} · Schreiben`, title:"Offene Klausuraufgaben", go:()=>openKurz(n)};
   }
   return {label:"Wiederholen", title:"Gemischt üben hält alles frisch", go:()=>openCards(0)};
 }
@@ -63,10 +63,11 @@ function bindCrumb(fn){ const b=$("#crumb"); if(b) b.onclick=fn; }
 function renderHome(){
   const nx=nextStep(), days=examDaysLeft();
   const chapRow=ch=>{ const p=chapterProgress(ch.n);
-    return `<button class="chap${p?"":" off"}" data-n="${ch.n}" ${p?"":"disabled"}>
-      <span class="no">${ch.n}</span><span class="t">${ch.title}</span>${p?`<span class="chip ${p.total>=80?"l3":p.total>0?"l2":""}">${p.total} %</span>`:`<span class="chip soon">folgt</span>`}
-      <span class="d">${ch.teaser}</span>${p?`<span class="bar"><i style="width:${p.total}%"></i></span>`:""}
+    return `<button class="chap" data-n="${ch.n}">
+      <span class="no">${ch.no}</span><span class="t">${ch.title}</span><span class="chip ${p.total>=80?"l3":p.total>0?"l2":""}">${p.total} %</span>
+      <span class="d src">${ch.von} · Klausurteil ${ch.teil}</span><span class="d">${ch.teaser}</span><span class="bar"><i style="width:${p.total}%"></i></span>
     </button>`; };
+  const soon=CHAPTERS.filter(c=>!LESSONS[c.n]);
   $("#app").innerHTML=`
     <p class="eyebrow">Bildungswissenschaften II · Psychologie · Heine</p>
     <h1>Lernpfad</h1>
@@ -79,8 +80,11 @@ function renderHome(){
       <h2>${nx.title}</h2>
       <button class="btn ghost" id="goNext">Weiter lernen</button>
     </div>
-    ${[1,2,3,4].map(v=>`<p class="sect"><span>${VL[v]}</span><span>Klausurteil ${v}</span></p>
-      <div class="block"><div class="tlist">${CHAPTERS.filter(c=>c.vl===v).map(chapRow).join("")}</div></div>`).join("")}
+    <p class="sect"><span>Kapitel</span><span>Reihenfolge der Vorlesung</span></p>
+    <div class="block"><div class="tlist">${CHAPTERS.filter(c=>LESSONS[c.n]).map(chapRow).join("")}</div></div>
+    ${soon.length?`<details class="block upl"><summary><span class="eyebrow" style="margin:0">Kommt noch</span><span class="upl-last">${soon.length} Themen</span></summary>
+      <p class="small muted">Stehen in Heines Plan aus Sitzung 1, Folien dazu gibt es noch nicht. Eine Nummer bekommen sie, sobald sie eingebaut sind.</p>
+      ${[1,2,3,4].map(v=>{ const T=soon.filter(c=>c.teil===v); return T.length?`<p class="upl-sub">Klausurteil ${v}: ${VL[v]}</p><p class="small">${T.map(c=>c.title).join(" · ")}</p>`:""; }).join("")}</details>`:""}
     <div class="block">
       <h2>So ist die Klausur gebaut</h2>
       <div class="klist">
@@ -121,7 +125,7 @@ function renderChapter(){
   const nc=C.filter(t=>lvlOf(t)===3).length, ng=G.filter(x=>(state.graphs||{})[x.id]).length;
   const nx=X.filter(x=>(kzStat(x.id)||{}).best===4).length, nw=W.filter(x=>kurzScore(x.id)).length;
   $("#app").innerHTML=`${backTo("Lernpfad")}
-    <p class="eyebrow">Kapitel ${n} · Klausurteil ${ch.teil} · ${p.total} % geschafft</p>
+    <p class="eyebrow">Kapitel ${kapNo(n)} · Klausurteil ${ch.teil} · ${p.total} % geschafft</p>
     <h1>${ch.title}</h1>
     <div class="block"><div class="modes">
       <button class="mode" id="mL"><span class="t">Theorie</span><span class="n">${nl}/${L.length}</span><span class="d">${L.length} kurze Lektionen mit Verständnisfragen. Hier fängst du an.</span></button>
@@ -133,10 +137,13 @@ function renderChapter(){
       ${G.length?`<button class="mode" id="mG"><span class="t">Grafiken</span><span class="n">${ng}/${G.length}</span><span class="d">Mit dem Stift zeichnen, dann die Musterlösung darüberlegen.</span></button>`:""}
       ${W.length?`<button class="mode" id="mW"><span class="t">Schreiben</span><span class="n">${nw}/${W.length}</span><span class="d">Offene Aufgaben: Antwort schreiben, mit dem Erwartungshorizont abhaken, auf Wunsch von Claude bewerten lassen.</span></button>`:""}
     </div></div>
+    ${L.length?`<div class="block"><h3>Theorie mitnehmen</h3><p class="small muted">Alle ${L.length} Lektionen am Stück, ohne die Fragen: für NotebookLM oder zum Ausdrucken.</p>
+      <div class="row takeaway"><button class="btn ghost" id="xPdf">Als PDF</button><button class="btn ghost" id="xTxt">Text kopieren</button></div><div id="xBox"></div></div>`:""}
     <div class="block"><h3>Lektionen</h3><p class="small muted" style="margin:0 0 6px">${tagOf("")} brauchst du für die Klausur. ${tagOf("hg")} einmal lesen genügt.</p><div class="tlist">${L.map((x,i)=>{ const s=lessonState(x.id);
       return `<button class="titem" data-i="${i}"><span class="t">${i+1}. ${x.t} ${tagOf(x.id)}</span>${state.unclear[x.id]?`<span class="chip flag">unklar</span>`:`<span class="chip ${s?(s.ok?"l3":"l2"):""}">${s?(s.ok?"sicher":"gelesen"):"offen"}</span>`}</button>`;}).join("")}</div></div>`;
   bindCrumb(()=>go("home"));
   $("#mL").onclick=()=>openLesson(n,Math.max(0,L.findIndex(x=>!lessonState(x.id))));
+  bindExport(n);
   if($("#mK")) $("#mK").onclick=()=>openCards(n);
   if($("#mC")) $("#mC").onclick=()=>{ cur.calcCh=n; go("calc"); };
   if($("#mG")) $("#mG").onclick=()=>openGraph(n,Math.max(0,G.findIndex(x=>!(state.graphs||{})[x.id])));
@@ -154,8 +161,8 @@ function renderLesson(){
   const html=nb(x.html).replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true));
   const allAns=x.check.every((_,j)=>cur.ans[j]!==undefined);
   const inSess=sess&&sess.steps[sess.i]&&sess.steps[sess.i].k==="lesson";
-  $("#app").innerHTML=`${backTo("Kapitel "+n)}
-    <p class="eyebrow">Kapitel ${n} · Lektion ${cur.li+1} von ${L.length} ${tagOf(x.id)}</p>
+  $("#app").innerHTML=`${backTo("Kapitel "+kapNo(n))}
+    <p class="eyebrow">Kapitel ${kapNo(n)} · Lektion ${cur.li+1} von ${L.length} ${tagOf(x.id)}</p>
     <article class="block lesson"><h1>${x.t}</h1>${html}</article>
     ${unclearBox(x)}
     <div class="block"><h3>Kurz prüfen</h3>${x.check.map((c,j)=>qBlock(c,j,cur.ans[j],cur.shown[j],j===0)).join("")}</div>
@@ -233,7 +240,7 @@ const isDue=id=>isSeen(id) && ((state.due||{})[id]||0)<=Date.now();
 function dueCards(n){ return allCards(n).filter(x=>isDue(x.id)).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
 function openCards(n,free,deck){ cur.cardCh=n; cur.free=!!free; cur.deck=deck?deck.slice():(free?buildDeck(n):buildDueDeck(n)); cur.ci=0; cur.flip=false; cur.right=0; cur.unsure=0; cur.typed=""; cur.tyOpen=false; cur.hist=[]; cur.requeued={}; cur.n0=cur.deck.length;
   cur.intro={}; cur.introDone={}; if(!cur.free) cur.deck.forEach(c=>{ if(!isSeen(c.id)) cur.intro[c.id]=true; }); go("cards"); }
-const deckLabel=n=>DECK_NAME[n]?"Zeichen":n?"Kapitel "+n:"Üben";
+const deckLabel=n=>DECK_NAME[n]?"Zeichen":n?"Kapitel "+kapNo(n):"Üben";
 const deckBack=n=>DECK_NAME[n]?go("sym"):n?go("chapter"):go("practice");
 let CARD_CH=null;
 function cardChapter(id){ if(!CARD_CH){ CARD_CH={}; CHAPTERS.forEach(ch=>(CARDS[ch.n]||[]).forEach(c=>CARD_CH[c.id]=ch)); } return CARD_CH[id]; }
@@ -262,7 +269,7 @@ function lessonFor(c){ const ch=cardChapter(c.id), L=ch&&LESSONS[ch.n]; if(!L||!
   let best=null, bs=1; L.forEach((x,i)=>{ const t=(x.t+" "+x.html).toLowerCase(); const sc=words.filter(w=>t.includes(w)).length; if(sc>bs){ bs=sc; best={n:ch.n,i}; } });
   return best; }
 function showLessonSheet(ref){ const x=LESSONS[ref.n][ref.i]; const el=document.createElement("div"); el.className="sheet"; el.setAttribute("role","dialog"); el.setAttribute("aria-label",x.t);
-  el.innerHTML=`<div class="sheetin lsheet"><div class="row between"><p class="eyebrow">Kapitel ${ref.n} · aus der Lektion</p><button class="btn ghost lclose" aria-label="Schließen">Schließen</button></div><article class="lesson"><h2>${x.t}</h2>${nb(x.html).replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true))}</article></div>`;
+  el.innerHTML=`<div class="sheetin lsheet"><div class="row between"><p class="eyebrow">Kapitel ${kapNo(ref.n)} · aus der Lektion</p><button class="btn ghost lclose" aria-label="Schließen">Schließen</button></div><article class="lesson"><h2>${x.t}</h2>${nb(x.html).replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true))}</article></div>`;
   const close=()=>{ el.remove(); document.removeEventListener("keydown",esc,true); }; const esc=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } };
   el.onclick=e=>{ if(e.target===el||e.target.closest(".lclose")) close(); }; el.onpointerdown=e=>e.stopPropagation();
   document.addEventListener("keydown",esc,true); document.body.appendChild(el); el.querySelector(".lclose").focus(); }
@@ -371,8 +378,8 @@ function openGraph(n,i){ cur.ch=n; cur.gi=i; cur.gshow=false; cur.gchecks={}; go
 function renderGraph(){
   const n=cur.ch, G=GRAPHS[n], g=G[cur.gi], st=(state.graphs||{})[g.id];
   gStrokes[g.id]=gStrokes[g.id]||[];
-  $("#app").innerHTML=`${backTo("Kapitel "+n)}
-    <p class="eyebrow">Kapitel ${n} · Grafik ${cur.gi+1} von ${G.length}${g.klausur?" · "+g.klausur:""}</p>
+  $("#app").innerHTML=`${backTo("Kapitel "+kapNo(n))}
+    <p class="eyebrow">Kapitel ${kapNo(n)} · Grafik ${cur.gi+1} von ${G.length}${g.klausur?" · "+g.klausur:""}</p>
     <h1>${g.t}</h1>
     <div class="block"><p style="margin:0"><b>${g.task}</b></p></div>
     <div class="gbox" id="gbox">
@@ -400,7 +407,7 @@ function renderGraph(){
 function renderPractice(){
   const ready=CHAPTERS.filter(c=>LESSONS[c.n]).map(c=>c.n);
   $("#app").innerHTML=`<p class="eyebrow">Wiederholen</p><h1>Üben</h1>
-    <p class="muted">Gemischt aus allen fertigen Kapiteln (${ready.join(", ")}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
+    <p class="muted">Gemischt aus allen fertigen Kapiteln (1–${ready.length}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
     <div class="block"><div class="modes">
       <button class="mode" id="pK"><span class="t">Fällige Karten</span><span class="n">${dueCards(0).length} fällig</span><span class="d">Alle Karten, die heute dran sind. Neue Karten lernst du im jeweiligen Kapitel.</span></button>
       <button class="mode" id="pR"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Die Fragen aus den Lektionen kommen mit wachsendem Abstand wieder. Erst selbst überlegen, dann die Auswahl.</span></button>
@@ -430,8 +437,8 @@ function recommend(){
 }
 function renderCalc(){
   const n=cur.calcCh||0, T=calcTypes(n);
-  $("#app").innerHTML=`${backTo(n?"Kapitel "+n:"Üben")}
-    <p class="eyebrow">Rechentrainer${n?" · Kapitel "+n:""}</p><h1>Rechnen</h1>
+  $("#app").innerHTML=`${backTo(n?"Kapitel "+kapNo(n):"Üben")}
+    <p class="eyebrow">Rechentrainer${n?" · Kapitel "+kapNo(n):""}</p><h1>Rechnen</h1>
     <p class="muted">Jede Aufgabe läuft in drei Stufen: vorgerechnet, Schritt für Schritt geführt, dann frei wie in der Klausur. Nach zwei fehlerfreien Durchgängen steigst du auf.</p>
     <button class="btn" id="mix" style="width:100%;margin:4px 0 14px">Gemischt üben</button>
     <div class="block"><div class="tlist">${T.map(t=>{ const h=state.hist[t], a=acc(t), l=lvlOf(t);
@@ -460,7 +467,7 @@ function renderStats(){
     ${examPlanBlock()}
     ${weakBlock()}
     <div class="block"><h2>Nach Kapitel</h2>${ready.map(c=>{ const p=chapterProgress(c.n);
-      return `<div class="srow ch"><span>${c.n} · ${c.title}</span><span class="small muted">${[["Theorie",p.l,1],["Karten",p.k,(CARDS[c.n]||[]).length],["Kreuzen",p.x,kreuzOf(c.n).length],["Rechnen",p.c,(CALC[c.n]||[]).length]].filter(x=>x[2]).map(x=>x[0]+" "+Math.round(x[1]*100)).join(" · ")}</span><span class="pts">${p.total} %</span></div>`;}).join("")}</div>
+      return `<div class="srow ch"><span>${c.no} · ${c.title}</span><span class="small muted">${[["Theorie",p.l,1],["Karten",p.k,(CARDS[c.n]||[]).length],["Kreuzen",p.x,kreuzOf(c.n).length],["Rechnen",p.c,(CALC[c.n]||[]).length]].filter(x=>x[2]).map(x=>x[0]+" "+Math.round(x[1]*100)).join(" · ")}</span><span class="pts">${p.total} %</span></div>`;}).join("")}</div>
     <div class="block"><h2>Rechenaufgaben</h2>${calcTypes(0).map(t=>{ const h=state.hist[t]; return `<div class="srow"><span>${TYPES[t].short}</span><span class="chip l${lvlOf(t)}">${LVL[lvlOf(t)]}</span><span>${h&&h.n?`${h.r}/${h.n}`:"–"}</span></div>`;}).join("")}</div>
     ${bridgeBlock()}
     ${syncBox()}

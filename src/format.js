@@ -41,7 +41,7 @@ function bsp(title,rows){
   const cell=v=>v.split("\n").map(x=>x.startsWith("$")?`<div class="eq">${fx(x.replace(/^\$ ?/,""))}</div>`:`<span class="bl">${inl(x)}</span>`).join("");
   return `<div class="bsp"><p class="bh">${title}</p><div class="dlist">${rows.map(([k,v])=>`<b>${k}</b><span>${cell(v)}</span>`).join("")}</div></div>`; }
 /* Text kopieren, sonst zum Markieren anzeigen */
-async function copyText(text,holder){
-  try{ await navigator.clipboard.writeText(text); toast("Kopiert. In den Claude-Chat einfügen."); return true; }
+async function copyText(text,holder,ok="Kopiert. In den Claude-Chat einfügen."){
+  try{ await navigator.clipboard.writeText(text); toast(ok); return true; }
   catch(x){ const h=$(holder); if(h){ h.innerHTML=`<textarea class="copybox" readonly>${esc(text)}</textarea>`; const t=h.querySelector("textarea"); t.focus(); t.select(); } toast("Text markiert, jetzt kopieren"); return false; }
 }

@@ -147,7 +147,7 @@ function kzNext(){ const K=cur.kr; if(!(K.j in K.ans)) return;
   if(K.j<2){ K.j++; } else { K.i++; K.j=0; K.ans={}; K.prev=null; }
   renderKreuz(); window.scrollTo(0,0); }
 function renderKreuz(){
-  const K=cur.kr, back=K.n?"Kapitel "+K.n:"Üben", backFn=()=>{ if(K.n){ cur.ch=K.n; go("chapter"); } else go("practice"); };
+  const K=cur.kr, back=K.n?"Kapitel "+kapNo(K.n):"Üben", backFn=()=>{ if(K.n){ cur.ch=K.n; go("chapter"); } else go("practice"); };
   if(K.j===undefined) K.j=0;
   if(!K.items.length){ $("#app").innerHTML=`${backTo(back)}<h1>Noch keine Kreuzaufgaben</h1><p class="muted">Für diesen Bereich gibt es noch keine Aufgaben.</p>`; bindCrumb(backFn); return; }
   if(K.i>=K.items.length&&cur.mx) return mixNext(null,K.pts.reduce((a,b)=>a+b,0));
@@ -165,7 +165,7 @@ function renderKreuz(){
   const dots=[0,1,2].map(k=>{ const d=k in K.ans, r=d&&K.ans[k]===item.s[k][1], q=d&&K.ans[k]===null;
     return `<i class="${q?"idk":d?(r?"ok":"no"):k===j?"now":""}" aria-label="Aussage ${KZ_DOT[k]}${q?" nicht gewusst":d?(r?" richtig":" falsch"):""}">${q?"?":d?(r?"✓":"✕"):KZ_DOT[k]}</i>`; }).join("");
   qcRender({
-    eye:`${cur.mx?"Kreuzaufgabe":`Aufgabe ${K.i+1} von ${K.items.length}`} · Kap. ${item.ch} ${ch.title}${item.klausur?" · Klausur "+item.klausur:""}`,
+    eye:`${cur.mx?"Kreuzaufgabe":`Aufgabe ${K.i+1} von ${K.items.length}`} · Kap. ${kapNo(item.ch)} ${ch.title}${item.klausur?" · Klausur "+item.klausur:""}`,
     right:`<span class="kzdots">${dots}</span>`, stem:item.stem, erg:item.erg,
     ctx:`Aussage ${KZ_DOT[j]})${K.prev&&j===0&&!done?` · zuletzt ${K.prev.p} von 4 Punkten`:""}`,
     front:inl(st[0]), phase:done?"done":"open", binary:true, idk:true,

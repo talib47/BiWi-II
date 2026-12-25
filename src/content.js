@@ -1,25 +1,29 @@
 /* ================= Inhalte =================
    Grundlage: Folien Heine WiSe 26/27 (ab Sitzung 1), Altklausuren (WiSe 17/18, 18/19, 22/23, 24/25), Fragenkatalog „Fragen Heine“.
    Gliederung nach Heines vier Schwerpunkten (Folie Sitzung 1, „Aufschlag Schwerpunktsetzung“). teil = Schwerpunkt = Klausurteil.
-   n ist die Kapitelnummer in der App; Lektions-, Karten- und Aufgaben-IDs bleiben stabil, auch wenn Kapitel umnummeriert werden. */
+   n ist nur der interne Schlüssel (LESSONS[n], CARDS[n] …) und bleibt für immer gleich; er wird nirgends angezeigt.
+   Angezeigt wird no (Funktion kapNo): fortlaufend in der Reihenfolge der Vorlesung. Neues Kapitel: Zeile nach oben zu den
+   fertigen ziehen, nächste freie no und von:"Sitzung …" eintragen. Vergebene no nicht mehr verschieben. */
 const VL={1:"Einführung in die Psychologie", 2:"Lehr-/Lernpsychologie", 3:"Pädagogisch-psychologische Diagnostik", 4:"Inklusion"};
 const CHAPTERS=[
-  {n:1,  teil:1, title:"Psychologie als Wissenschaft", teaser:"Lernziele nach Bloom, Kompetenz nach Weinert, die vier Ziele der Psychologie, Konstrukte und Operationalisierung."},
-  {n:2,  teil:1, title:"Gedächtnis", teaser:"Modales Modell, Gedächtnissysteme, episodisches und prozedurales Gedächtnis, Schlaf, Kurzzeit- und Arbeitsgedächtnis."},
-  {n:3,  teil:1, title:"Vergessen und Abruf", teaser:"Enkodierung, Gedächtnis als Konstruktion, Abruf-Cues, Interferenz, Cue-Overload, abrufinduziertes Vergessen."},
-  {n:4,  teil:1, title:"Emotion", teaser:"Drei Ebenen, Basisemotionen, Circumplex-Modell nach Russell, James-Lange und Schachter & Singer, Emotionsregulation und ihre Entwicklung."},
-  {n:5,  teil:1, title:"Motivation", teaser:"Person as machine vs. scientist, Maslow, Equity, Atkinson und Eccles, Selbstbestimmungstheorie, Zielorientierungen, Attribution nach Weiner."},
-  {n:6,  teil:1, title:"Exekutive Funktionen und Selbststeuerung", teaser:"Frontalhirnsyndrom, Updating, Inhibition, Shifting, Entwicklung und Förderung, Selbstregulation und Selbstkontrolle, Modelle selbstregulierten Lernens."},
-  {n:7,  teil:1, title:"Aufmerksamkeit", teaser:"Selektive und geteilte Aufmerksamkeit, Aufmerksamkeitssteuerung."},
-  {n:9,  teil:2, title:"Lernen und nicht-assoziatives Lernen", teaser:"Was Lernen ist und was nicht, Reflexe, Habituation und Sensitivierung."},
-  {n:10, teil:2, title:"Klassische Konditionierung", teaser:"US, UR, NS, CS, CR, Little Albert, Extinktion, Generalisierung, Konditionierung zweiter Ordnung, Matheangst."},
-  {n:11, teil:2, title:"Operante Konditionierung", teaser:"Die vier Konsequenzen, Verstärkungspläne, Bestrafung, erlernte Hilflosigkeit, Fallbeispiele aus der Klausur."},
-  {n:12, teil:2, title:"Lernen am Modell", teaser:"Soziales Lernen nach Bandura, Arten von Modellen, Abgrenzung, Determinanten, Selbstwirksamkeitserwartung."},
+  /* Fertige Kapitel in der Reihenfolge der Vorlesung. no = angezeigte Nummer, von = Herkunft */
+  {n:1, no:1, von:"Sitzung 1–2", teil:1, title:"Psychologie als Wissenschaft", teaser:"Lernziele nach Bloom, Kompetenz nach Weinert, die vier Ziele der Psychologie, Konstrukte und Operationalisierung."},
+  {n:9, no:2, von:"Sitzung 2", teil:2, title:"Lernen und nicht-assoziatives Lernen", teaser:"Was Lernen ist und was nicht, Reflexe, Habituation und Sensitivierung."},
+  {n:10, no:3, von:"Sitzung 3", teil:2, title:"Klassische Konditionierung", teaser:"US, UR, NS, CS, CR, Little Albert, Extinktion, Generalisierung, Konditionierung zweiter Ordnung, Matheangst."},
+  {n:11, no:4, von:"Sitzung 3–4", teil:2, title:"Operante Konditionierung", teaser:"Die vier Konsequenzen, Verstärkungspläne, Bestrafung, erlernte Hilflosigkeit, Fallbeispiele aus der Klausur."},
+  {n:12, no:5, von:"Sitzung 3–4", teil:2, title:"Lernen am Modell", teaser:"Soziales Lernen nach Bandura, Arten von Modellen, Abgrenzung, Determinanten, Selbstwirksamkeitserwartung."},
+  {n:2, no:6, von:"Sitzung 4–5", teil:1, title:"Gedächtnis", teaser:"Modales Modell, Gedächtnissysteme, episodisches und prozedurales Gedächtnis, Schlaf, Kurzzeit- und Arbeitsgedächtnis."},
+  {n:3, no:7, von:"Sitzung 4–5", teil:1, title:"Vergessen und Abruf", teaser:"Enkodierung, Gedächtnis als Konstruktion, Abruf-Cues, Interferenz, Cue-Overload, abrufinduziertes Vergessen."},
+  {n:6, no:8, von:"Sitzung 6–7", teil:1, title:"Exekutive Funktionen und Selbststeuerung", teaser:"Frontalhirnsyndrom, Updating, Inhibition, Shifting, Entwicklung und Förderung, Selbstregulation und Selbstkontrolle, Modelle selbstregulierten Lernens."},
+  {n:5, no:9, von:"Sitzung 7–9", teil:1, title:"Motivation", teaser:"Person as machine vs. scientist, Maslow, Equity, Atkinson und Eccles, Selbstbestimmungstheorie, Zielorientierungen, Attribution nach Weiner."},
+  {n:4, no:10, von:"Sitzung 9", teil:1, title:"Emotion", teaser:"Drei Ebenen, Basisemotionen, Circumplex-Modell nach Russell, James-Lange und Schachter & Singer, Emotionsregulation und ihre Entwicklung."},
+  {n:8, no:11, von:"Sitzung 10", teil:3, title:"Intelligenz", teaser:"Von Binet bis Wechsler, g-Faktor, fluide und kristalline Intelligenz, Berliner Modell, Gardner, Anlage und Umwelt nach Plomin, Testverfahren."},
+  {n:16, no:12, von:"aus den Altklausuren", teil:3, title:"Normwerte und Standardisierung", teaser:"Normalverteilung, z-Wert, Abweichungs-IQ, T-Wert, Prozentrang und warum man Rohwerte standardisiert."},
+  /* Kommt noch: Themen aus Heines Plan (Sitzung 1, Folie 18), zu denen Folien fehlen. Ohne Nummer. */
+  {n:7, teil:1, title:"Aufmerksamkeit", teaser:"Selektive und geteilte Aufmerksamkeit, Aufmerksamkeitssteuerung."},
   {n:13, teil:2, title:"Wissenserwerb", teaser:"Wie Wissen im Unterricht aufgebaut wird."},
   {n:14, teil:2, title:"Leistungsmessung in der Schule", teaser:"Funktionen schulischer Leistungsbeurteilung, Bezugsnormen, Beurteilungsfehler."},
-  {n:8,  teil:3, title:"Intelligenz", teaser:"Von Binet bis Wechsler, g-Faktor, fluide und kristalline Intelligenz, Berliner Modell, Gardner, Anlage und Umwelt nach Plomin, Testverfahren."},
   {n:15, teil:3, title:"Messen und Skalenniveaus", teaser:"Quantifizierung von Merkmalen, diskrete und stetige Merkmale, Nominal- bis Verhältnisskala."},
-  {n:16, teil:3, title:"Normwerte und Standardisierung", teaser:"Normalverteilung, z-Wert, Abweichungs-IQ, T-Wert, Prozentrang und warum man Rohwerte standardisiert."},
   {n:17, teil:3, title:"Gütekriterien", teaser:"Objektivität, Reliabilität, Validität, Nebengütekriterien und Facettentheorie."},
   {n:18, teil:3, title:"Diagnostische Systeme und Urteilsbildung", teaser:"Messzugänge, ICD-10, klinische und statistische Urteile, Verknüpfungsregeln, Urteilsfehler."},
   {n:19, teil:4, title:"Hochbegabung und Underachievement", teaser:"Kompetenz- und Performanzdefinition, Befunde zur Asynchronität, Probleme der Diagnostik."},
@@ -28,6 +32,7 @@ const CHAPTERS=[
   {n:22, teil:4, title:"Aufmerksamkeitsstörungen", teaser:"Kernsymptome, ICD-10 F90, Ätiologie, Komorbidität und multimodale Intervention."},
   {n:23, teil:4, title:"Auffälligkeiten im Erleben und Sozialverhalten", teaser:"Emotionale und Verhaltensauffälligkeiten im schulischen Kontext."}
 ].map(c=>Object.assign(c,{vl:c.teil}));
+const kapNo=n=>(CHAPTERS.find(c=>c.n===n)||{}).no||"";
 const LESSONS={}, CARDS={}, ESSAYS={}, GRAPHS={}, CALC={};
 
 /* ================= Kapitel 16: Normwerte und Standardisierung ================= */

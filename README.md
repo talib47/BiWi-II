@@ -11,6 +11,7 @@ Eine Datei (`index.html`, Vanilla-JS, kein Framework), gebaut aus den Modulen in
 
 ```
 python3 build.py      # erzeugt index.html neu
+python3 tools/pdf.py  # danach: Theorie je Kapitel als PDF in pdf/ (nur geänderte)
 ```
 
 ## Klausurformat (Altklausur WiSe 24/25)
@@ -39,6 +40,7 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 | `diag.js` | Rechentrainer Diagnostik: z-Wert, Abweichungs-IQ, Normskalen, Normalverteilung, Prozentrang, Testvergleich |
 | `gfx.js` | SVG-Grafiken (Normalverteilung) |
 | `views.js` | Lernpfad, Kapitel, Lektionen mit „Verstehe ich nicht“, Karten mit Wiederholungsplan (Antwort tippen, wischen: links nicht sicher, rechts sicher, eine Karte zurück), Grafiken, Üben, Statistik |
+| `export.js` | „Theorie mitnehmen“ auf der Kapitelseite: PDF (aus `pdf/`, erzeugt von `tools/pdf.py`) und Text kopieren |
 | `kreuz.js` | Kreuzaufgaben im Klausurformat, mit Wiederholungsplan, Rückmeldung je Aussage und Markierung „geraten“ (zählt nicht als gewusst) |
 | `symbols.js` | Zeichen der Diagnostik-Statistik: Karten in beide Richtungen und Lexikon |
 | `recall.js` | Verständnisfragen: erst abrufen, dann Auswahl; Rückmeldung je falscher Option (`w`); eigener Wiederholungsplan (`state.qbox`) |
@@ -57,7 +59,8 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 ## Stand der Inhalte
 
 Grundlage: Folien Heine WiSe 26/27, Lehrbuch Urhahne/Dresel/Fischer (2019, im Projekt), Altklausuren (WiSe 17/18, 18/19, 22/23, 24/25), Fragenkatalog „Fragen Heine“. Studentische Unterlagen nur nach Prüfung.
-Fertig: Kapitel 1 und 9 (Sitzungen 1–2), Kapitel 2, 3, 10, 11 und 12 (Sitzungen 3–5), Kapitel 6 (Sitzung 6), Kapitel 5 (Sitzungen 7–9), Kapitel 4 (Sitzung 9), Kapitel 8 (Sitzung 10) sowie Kapitel 16 (Normwerte). Übrige Kapitel stehen im Lernpfad als „folgt“.
+Die Kapitelnummern in dieser Datei und in `CLAUDE.md` sind die internen Schlüssel `n`. Die App zeigt `no` (1–12, Reihenfolge der Vorlesung, siehe `CHAPTERS` in `content.js`).
+Fertig: Kapitel 1 und 9 (Sitzungen 1–2), Kapitel 2, 3, 10, 11 und 12 (Sitzungen 3–5), Kapitel 6 (Sitzung 6), Kapitel 5 (Sitzungen 7–9), Kapitel 4 (Sitzung 9), Kapitel 8 (Sitzung 10) sowie Kapitel 16 (Normwerte). Übrige Themen stehen im Lernpfad ohne Nummer unter „Kommt noch“.
 
 ## Updates
 
