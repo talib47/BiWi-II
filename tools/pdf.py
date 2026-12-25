@@ -4,7 +4,12 @@ Mit --alle wird alles neu erzeugt. Braucht Playwright mit Chromium."""
 import base64, hashlib, json, os, re, sys
 from playwright.sync_api import sync_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT=os.path.join(ROOT,'pdf')
-font=lambda f:'data:font/woff2;base64,'+base64.b64encode(open(os.path.join(ROOT,'fonts',f),'rb').read()).decode()
+SCH=os.path.join(ROOT,'tools','schrift')
+# Feste TrueType-Schnitte statt System- oder variabler Schrift, sonst entsteht im PDF Type 3 (wirkt unscharf). Siehe tools/schrift/erzeugen.py
+face=lambda fam,f,w,st='normal':'@font-face{font-family:"%s";font-weight:%s;font-style:%s;src:url(data:font/ttf;base64,%s)}'%(fam,w,st,base64.b64encode(open(os.path.join(SCH,f+'.ttf'),'rb').read()).decode())
+SCHRIFT=''.join([face('Inter PDF','Inter-Regular','100 500'),face('Inter PDF','Inter-Italic','100 500','italic'),face('Inter PDF','Inter-SemiBold',600),face('Inter PDF','Inter-SemiBoldItalic',600,'italic'),
+ face('Inter PDF','Inter-Bold','700 900'),face('Inter PDF','Inter-BoldItalic','700 900','italic'),face('Newsreader','Newsreader-500','200 500'),face('Newsreader','Newsreader-600',600),face('Newsreader','Newsreader-700','700 900')])+\
+ ':root{--sans:"Inter PDF",sans-serif;--mono:"Inter PDF",sans-serif;--serif:Newsreader,serif}*{font-synthesis:none;font-variant-numeric:normal!important}body{text-rendering:geometricPrecision!important;letter-spacing:0!important}'
 CSS='''
 @page{size:A4;margin:18mm 18mm 20mm}
 html{font-size:11pt!important;background:#fff!important}
@@ -69,11 +74,10 @@ def main():
     old={} if '--alle' in sys.argv or not os.path.exists(sp) else json.load(open(sp,encoding='utf-8'))
     head=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
     css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',head,re.S))
-    css=re.sub(r'url\([^)]*newsreader-latin-ext\.woff2[^)]*\)',lambda m:'url('+font('newsreader-latin-ext.woff2')+')',css)
-    css=re.sub(r'url\([^)]*newsreader-latin\.woff2[^)]*\)',lambda m:'url('+font('newsreader-latin.woff2')+')',css)
+    css=re.sub(r'@font-face\s*\{.*?\}','',css,flags=re.S)+SCHRIFT
     new={}
     with sync_playwright() as p:
-        b=p.chromium.launch(); pg=b.new_page()
+        b=p.chromium.launch(args=['--font-render-hinting=none']); pg=b.new_page()
         pg.route('**/*',lambda r:r.fulfill(status=200,content_type='text/html',body=head) if r.request.url=='https://app.test/' else r.abort())
         pg.goto('https://app.test/')
         chs=pg.evaluate('''()=>CHAPTERS.filter(c=>LESSONS[c.n]).map(c=>({no:c.no,t:c.title,von:c.von,teil:c.teil,tt:VL[c.teil],file:pdfName(c.n),P:PAUK[c.n]?{file:paukName(c.n),g:PAUK[c.n].map(([t,R])=>[t,R.map(r=>({...r,c:inl(r.c),a:Array.isArray(r.a)?r.a.map(inl):inl(r.a)}))])}:null,L:LESSONS[c.n].map(x=>({t:x.t,h:lessonHTML(x)}))}))''')
@@ -83,11 +87,11 @@ def main():
 <ol class="inhalt">{''.join(f"<li>{c['no']}.{i} {x['t']}</li>" for i,x in enumerate(c['L'],1))}</ol>{'<p>Als „Ergänzung“ oder „Lehrbuch“ Markiertes steht nicht so auf Heines Folien.</p>' if erg else ''}</div>'''
             body+=''.join(f'''<article class="lesson"><h2><span>{c['no']}.{i}</span>{x['t']}</h2>{x['h']}</article>''' for i,x in enumerate(c['L'],1))
             doc=f'<!DOCTYPE html><html lang="de" data-theme="light"><head><meta charset="utf-8"><title>{c["no"]}. {c["t"]} (BiWi II)</title><style>{css}</style><style>{CSS}</style></head><body>{body}</body></html>'
-            h=hashlib.sha1((CSS+body).encode()).hexdigest()[:12]; new[c['file']]=h; f=os.path.join(OUT,c['file'])
+            h=hashlib.sha1((SCHRIFT+CSS+body).encode()).hexdigest()[:12]; new[c['file']]=h; f=os.path.join(OUT,c['file'])
             if old.get(c['file'])==h and os.path.exists(f): continue
             pg.set_content(doc); pg.evaluate('document.fonts.ready')
             pg.pdf(path=f,format='A4',prefer_css_page_size=True,print_background=True,display_header_footer=True,header_template='<span></span>',
-              footer_template=f'<div style="font:8pt sans-serif;color:#777;width:100%;padding:0 18mm;display:flex;justify-content:space-between"><span>BiWi II · {c["no"]}. {c["t"]}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
+              footer_template=f'<div style="font:8pt Liberation Sans,Arial,sans-serif;color:#777;width:100%;padding:0 18mm;display:flex;justify-content:space-between"><span>BiWi II · {c["no"]}. {c["t"]}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
             print('neu:',c['file'],os.path.getsize(f)//1024,'KB')
         # Paukzettel: genau eine Seite, links Stichwort, rechts Kern (rechts abdecken und abfragen)
         for c in chs:
@@ -98,7 +102,7 @@ def main():
             cue=lambda c:re.sub(r'\[\[(.+?)\]\],?',r'<span class="nm">\1</span>',c).replace('↔','<span class="ar">↔</span>')
             body=f'''<h1>{c['t']}</h1><p class="sub">BiWi II, Kapitel {c['no']}{' &nbsp;·&nbsp; <i class="st" style="margin-left:0"></i>&nbsp; kam in einer Altklausur vor' if any(r.get('k') or ' *' in str(r['a']) for _,R in P['g'] for r in R) else ''}</p>'''
             body+=''.join(f'<section style="--f:{ROSE if t=="Nicht verwechseln" else FARBEN[i%len(FARBEN)]}"><h2>{t}</h2><div class="rs">'+''.join(f'<div class="r"><div class="c">{cue(r["c"])}{dot if r.get("k") else ""}{hint(r)}</div>{antwort(r).replace(" *",dot)}</div>' for r in R)+'</div></section>' for i,(t,R) in enumerate(P['g']))
-            h=hashlib.sha1((PCSS+body).encode()).hexdigest()[:12]; new[P['file']]=h; f=os.path.join(OUT,P['file'])
+            h=hashlib.sha1((SCHRIFT+PCSS+body).encode()).hexdigest()[:12]; new[P['file']]=h; f=os.path.join(OUT,P['file'])
             if old.get(P['file'])==h and os.path.exists(f): continue
             pg.set_content(f'<!DOCTYPE html><html lang="de" data-theme="light"><head><meta charset="utf-8"><title>{c["no"]}. {c["t"]}: Paukzettel</title><style>{css}</style><style>{PCSS}</style></head><body>{body}</body></html>')
             pg.evaluate('document.fonts.ready'); pg.pdf(path=f,format='A4',prefer_css_page_size=True,print_background=True)
@@ -106,6 +110,8 @@ def main():
             if n!=1: sys.exit(f"{P['file']}: {n} Seiten, muss auf eine passen. Text kürzen.")
             print('neu:',P['file'])
         b.close()
+    for f in new:
+        if b'/Type3' in open(os.path.join(OUT,f),'rb').read(): print('Achtung, Type-3-Schrift in',f)
     for f in os.listdir(OUT):
         if f.endswith('.pdf') and f not in new: os.remove(os.path.join(OUT,f)); print('entfernt:',f)
     json.dump(new,open(sp,'w',encoding='utf-8'),ensure_ascii=False,indent=1); print(len(new),'Dateien')
