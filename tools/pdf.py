@@ -25,6 +25,21 @@ body{background:#fff!important;color:#1b1820;margin:0;padding:0;max-width:none;f
 table{font-size:10pt!important;break-inside:avoid} .lesson p:has(+ul),.lesson p:has(+ol),.lesson p:has(+table){break-after:avoid} thead{display:table-header-group}
 svg.fig{display:block;max-width:115mm;margin:8pt auto;background:#fff;border-color:#ddd}
 '''
+PCSS='''
+@page{size:A4;margin:14mm 16mm 16mm}
+html{font-size:11pt!important;background:#fff!important}
+body{background:#fff!important;color:#1b1820;margin:0;padding:0;max-width:none;font-size:11pt;line-height:1.35}
+h1{font-size:21pt;line-height:1.1;margin:0;color:#5E3F73}
+.sub{margin:3pt 0 8pt;font-size:9.5pt;color:#5d5766}
+table{width:100%;border-collapse:collapse}
+td{padding:4.2pt 0;border-top:.5pt solid #d9d3df;vertical-align:top}
+td:first-child{width:62mm;padding-right:9pt;font-weight:650} .k td+td{border-left:1.5pt dashed #b9a8c6;padding-left:10pt}
+.g td{border:0!important;padding:9pt 0 2pt!important;color:#5E3F73;font:600 13pt Newsreader,serif}
+.g+tr td{border-top-color:#5E3F73}
+.st{color:#a07a2c}
+h2{font:600 13pt Newsreader,serif;color:#5E3F73;margin:12pt 0 3pt}
+.x{background:#f5f1f8} .x td{padding:4pt 9pt;border-color:#fff;width:50%!important;font-weight:400}
+'''
 def main():
     os.makedirs(OUT,exist_ok=True); sp=os.path.join(OUT,'stand.json')
     old={} if '--alle' in sys.argv or not os.path.exists(sp) else json.load(open(sp,encoding='utf-8'))
@@ -37,7 +52,7 @@ def main():
         b=p.chromium.launch(); pg=b.new_page()
         pg.route('**/*',lambda r:r.fulfill(status=200,content_type='text/html',body=head) if r.request.url=='https://app.test/' else r.abort())
         pg.goto('https://app.test/')
-        chs=pg.evaluate('''()=>CHAPTERS.filter(c=>LESSONS[c.n]).map(c=>({no:c.no,t:c.title,von:c.von,teil:c.teil,tt:VL[c.teil],file:pdfName(c.n),L:LESSONS[c.n].map(x=>({t:x.t,h:lessonHTML(x)}))}))''')
+        chs=pg.evaluate('''()=>CHAPTERS.filter(c=>LESSONS[c.n]).map(c=>({no:c.no,t:c.title,von:c.von,teil:c.teil,tt:VL[c.teil],file:pdfName(c.n),P:PAUK[c.n]?{file:paukName(c.n),g:PAUK[c.n].g.map(([t,r])=>[t,r.map(([a,b,k])=>[inl(a),inl(b),k])]),x:PAUK[c.n].x.map(([a,b,k])=>[inl(a),inl(b),k])}:null,L:LESSONS[c.n].map(x=>({t:x.t,h:lessonHTML(x)}))}))''')
         for c in chs:
             erg=any(re.search(r'class="(erg|lit)',x['h']) for x in c['L'])
             body=f'''<div class="kopf"><p>BiWi II · Psychologie im Lehramt (Heine) · {c['von']} · Klausurteil {c['teil']}: {c['tt']}</p><h1>{c['no']}. {c['t']}</h1>
@@ -50,8 +65,24 @@ def main():
             pg.pdf(path=f,format='A4',prefer_css_page_size=True,print_background=True,display_header_footer=True,header_template='<span></span>',
               footer_template=f'<div style="font:8pt sans-serif;color:#777;width:100%;padding:0 18mm;display:flex;justify-content:space-between"><span>BiWi II · {c["no"]}. {c["t"]}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
             print('neu:',c['file'],os.path.getsize(f)//1024,'KB')
+        # Paukzettel: genau eine Seite, links Stichwort, rechts Kern (rechts abdecken und abfragen)
+        for c in chs:
+            P=c['P']
+            if not P: continue
+            star=any(r[2] for _,R in P['g'] for r in R)
+            body=f'''<h1>{c['no']}. {c['t']}</h1><p class="sub">Paukzettel BiWi II · rechte Spalte abdecken und abfragen{' · <span class="st">★</span> kam in einer Altklausur vor' if star else ''}</p><table class="k">'''
+            for t,R in P['g']:
+                body+=f'<tr class="g"><td colspan="2">{t}</td></tr>'+''.join(f'<tr><td>{a}{" <span class=st>★</span>" if k else ""}</td><td>{b_}</td></tr>' for a,b_,k in R)
+            body+='</table><h2>Nicht verwechseln</h2><table class="x">'+''.join(f'<tr><td>{a}{" <span class=st>★</span>" if k else ""}</td><td>{b_}</td></tr>' for a,b_,k in P['x'])+'</table>'
+            h=hashlib.sha1((PCSS+body).encode()).hexdigest()[:12]; new[P['file']]=h; f=os.path.join(OUT,P['file'])
+            if old.get(P['file'])==h and os.path.exists(f): continue
+            pg.set_content(f'<!DOCTYPE html><html lang="de" data-theme="light"><head><meta charset="utf-8"><title>{c["no"]}. {c["t"]}: Paukzettel</title><style>{css}</style><style>{PCSS}</style></head><body>{body}</body></html>')
+            pg.evaluate('document.fonts.ready'); pg.pdf(path=f,format='A4',prefer_css_page_size=True,print_background=True)
+            n=len(re.findall(rb'/Type\s*/Page\b',open(f,'rb').read()))
+            if n!=1: sys.exit(f"{P['file']}: {n} Seiten, muss auf eine passen. Text kürzen.")
+            print('neu:',P['file'])
         b.close()
     for f in os.listdir(OUT):
         if f.endswith('.pdf') and f not in new: os.remove(os.path.join(OUT,f)); print('entfernt:',f)
-    json.dump(new,open(sp,'w',encoding='utf-8'),ensure_ascii=False,indent=1); print(len(new),'Kapitel')
+    json.dump(new,open(sp,'w',encoding='utf-8'),ensure_ascii=False,indent=1); print(len(new),'Dateien')
 main()

@@ -22,14 +22,13 @@ function chapterText(n){
   LESSONS[n].forEach((x,i)=>{ const d=document.createElement("template"); d.innerHTML=lessonHTML(x).replace(/([^\s<>])((?:<\/\w+>)*)\s*<br\s*\/?>/g,(_,z,t)=>z+(/[.:;,!?]/.test(z)?"":";")+t+" "); const L=[]; walk(d.content,L); out.push(`${c.no}.${i+1} ${x.t}`,"",...L,""); });
   return out.join("\n").trim()+"\n";
 }
-function bindExport(n){
-  const b=$("#xPdf"), t=$("#xTxt"); if(!b) return;
-  const name=pdfName(n), url="pdf/"+name, touch=matchMedia("(pointer:coarse)").matches;
+function bindPdf(b,name){
+  if(!b) return; const touch=matchMedia("(pointer:coarse)").matches;
   /* Datei schon beim Öffnen des Kapitels holen: Das Teilen-Menü braucht sie sofort beim Tippen */
-  let file=null; const load=fetch(url).then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(x=>file=new File([x],name,{type:"application/pdf"}));
-  load.catch(()=>{});
+  let file=null; const load=()=>fetch("pdf/"+name).then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(x=>file=new File([x],name,{type:"application/pdf"}));
+  load().catch(()=>{});
   b.onclick=async()=>{
-    try{ if(!file) await load; }catch(e){ toast("PDF nicht erreichbar. Bist du online?"); return; }
+    try{ if(!file) await load(); }catch(e){ toast("PDF nicht erreichbar. Bist du online?"); return; }
     if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
       try{ await navigator.share({files:[file]}); return; }
       catch(e){ if(e.name==="AbortError") return; }
@@ -37,5 +36,9 @@ function bindExport(n){
     const a=document.createElement("a"), u=URL.createObjectURL(file); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),6e4);
     toast("PDF gespeichert");
   };
-  t.onclick=()=>copyText(chapterText(n),"#xBox","Text kopiert");
+}
+function bindExport(n){
+  if(!$("#xPdf")) return;
+  bindPdf($("#xPdf"),pdfName(n)); bindPdf($("#xPauk"),paukName(n));
+  $("#xTxt").onclick=()=>copyText(chapterText(n),"#xBox","Text kopiert");
 }

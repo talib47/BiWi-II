@@ -41,6 +41,7 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 | `gfx.js` | SVG-Grafiken (Normalverteilung) |
 | `views.js` | Lernpfad, Kapitel, Lektionen mit „Verstehe ich nicht“, Karten mit Wiederholungsplan (Antwort tippen, wischen: links nicht sicher, rechts sicher, eine Karte zurück), Grafiken, Üben, Statistik |
 | `export.js` | „Theorie mitnehmen“ auf der Kapitelseite: PDF (aus `pdf/`, erzeugt von `tools/pdf.py`) und Text kopieren |
+| `pauk.js` | Paukzettel je Kapitel (`PAUK[n]`): das Nötigste auf einer A4-Seite, bisher nur Kapitel 1 als Muster |
 | `kreuz.js` | Kreuzaufgaben im Klausurformat, mit Wiederholungsplan, Rückmeldung je Aussage und Markierung „geraten“ (zählt nicht als gewusst) |
 | `symbols.js` | Zeichen der Diagnostik-Statistik: Karten in beide Richtungen und Lexikon |
 | `recall.js` | Verständnisfragen: erst abrufen, dann Auswahl; Rückmeldung je falscher Option (`w`); eigener Wiederholungsplan (`state.qbox`) |
