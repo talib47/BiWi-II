@@ -48,13 +48,15 @@ b{font-weight:600;color:var(--d)}
 .h{margin-top:4pt;max-width:42mm;line-height:1.35} .an{color:#6f6976;font-size:9.5pt}
 .set{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;column-gap:8pt} .set b,.set .an{display:block}
 .seq{display:grid;grid-template-columns:6mm 26mm 24mm 1fr;row-gap:2pt;align-items:baseline}
-.two{grid-template-columns:6mm 26mm 1fr}
+.two{grid-template-columns:6mm minmax(26mm,max-content) 1fr} .two .an{padding-left:3mm}
+.tab{display:grid;grid-template-columns:max-content 1fr;column-gap:4mm;row-gap:2pt;align-items:baseline} .tab.drei{grid-template-columns:max-content max-content 1fr}
+.list{display:grid;grid-template-columns:1fr 1fr;row-gap:2pt} .list span::before{content:'';display:inline-block;width:3.5pt;height:3.5pt;border-radius:50%;background:var(--f);margin-right:6pt;vertical-align:middle;position:relative;top:-.6pt}
 .no{font:600 11.5pt/1 Newsreader,serif;color:var(--f);font-variant-numeric:lining-nums}
 .stair{display:grid;row-gap:2pt} .stair>div{display:flex;align-items:baseline;gap:7pt} .stair .no{width:3mm}
 .dir{display:grid;grid-template-columns:1.2fr 1fr;row-gap:2pt} .dir i{font-style:normal;font-weight:600;color:var(--f);margin-right:5pt}
 .dir .aus{grid-column:1/-1;margin-top:4pt}
 .pair{display:grid;grid-template-columns:1fr 1fr;column-gap:8pt} .ar{color:var(--f);padding:0}
-.r:has(.pair) .c{white-space:nowrap;padding:0;letter-spacing:-.01em} .rs:has(.pair){row-gap:9pt;padding:8pt 0}
+.r:has(.pair) .c{white-space:nowrap;padding:0;letter-spacing:-.01em} .rs:has(.pair){row-gap:9pt;padding:8pt 0;min-height:34mm}
 .st{display:inline-block;width:4pt;height:4pt;border-radius:50%;background:#d09a1f;margin-left:4pt;vertical-align:middle;position:relative;top:-.6pt}
 '''
 FARBEN=['#7a4f97','#1f7f7c','#2f69ad','#b3622b','#5f7d2b','#8a6d1f']; ROSE='#b5445f'
@@ -66,6 +68,10 @@ def antwort(r):
     if t=='seq':
         d=any(P(x)[2] for x in a)
         return f'<div class="seq{"" if d else " two"}">'+''.join(f'<span class="no">{i}</span><b>{P(x)[0]}</b>'+(f'<span class="an">{P(x)[1]}</span><span>{P(x)[2]}</span>' if d else f'<span class="an">{P(x)[1]}</span>') for i,x in enumerate(a,1))+'</div>'
+    if t=='tab':
+        d=any(P(x)[2] for x in a)
+        return f'<div class="tab{" drei" if d else ""}">'+''.join(f'<b>{P(x)[0]}</b>'+(f'<span class="an">{P(x)[1]}</span><span>{P(x)[2]}</span>' if d else f'<span>{P(x)[1]}</span>') for x in a)+'</div>'
+    if t=='list': return '<div class="list">'+''.join(f'<span>{x}</span>' for x in a)+'</div>'
     if t=='dir': return '<div class="dir">'+''.join(f'<div class="{"aus" if x[0]=="↓" else ""}"><i>{x[0]}</i>{"<b>" if x[0]=="↓" else ""}{P(x[1:])[0].strip()}{"</b>" if x[0]=="↓" else ""} {an(P(x)[1])}</div>' for x in a)+'</div>'
     if t=='pair': return f'<div class="pair"><span>{a[0]}</span><span>{a[1]}</span></div>'
     sys.exit('Unbekanntes Muster: '+t)
@@ -106,21 +112,31 @@ def main():
               footer_template='<div style="font:8pt Liberation Sans,Arial,sans-serif;color:#777;width:100%;padding:0 18mm;display:flex;justify-content:space-between"><span>BiWi II · Alle Kapitel</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
             print('neu:',pg_alle,os.path.getsize(f)//1024,'KB')
         # Paukzettel: genau eine Seite, links Stichwort, rechts Kern (rechts abdecken und abfragen)
+        zettel=[]; lang=[]
         for c in chs:
             P=c['P']
             if not P: continue
             dot='&nbsp;<i class="st"></i>'
+            nam=lambda x:re.sub(r'\[\[(.+?)\]\]',r'<b>\1</b>',x)
             hint=lambda r:f'<div class="an h">{r["h"]}</div>' if r.get('h') else ''
             cue=lambda c:re.sub(r'\[\[(.+?)\]\],?',r'<span class="nm">\1</span>',c).replace('↔','<span class="ar">↔</span>')
             body=f'''<h1>{c['t']}</h1><p class="sub">BiWi II, Kapitel {c['no']}{' &nbsp;·&nbsp; <i class="st" style="margin-left:0"></i>&nbsp; kam in einer Altklausur vor' if any(r.get('k') or ' *' in str(r['a']) for _,R in P['g'] for r in R) else ''}</p>'''
-            body+=''.join(f'<section style="--f:{ROSE if t=="Nicht verwechseln" else FARBEN[i%len(FARBEN)]}"><h2>{t}</h2><div class="rs">'+''.join(f'<div class="r"><div class="c">{cue(r["c"])}{dot if r.get("k") else ""}{hint(r)}</div>{antwort(r).replace(" *",dot)}</div>' for r in R)+'</div></section>' for i,(t,R) in enumerate(P['g']))
+            body+=''.join(f'<section style="--f:{ROSE if t=="Nicht verwechseln" else FARBEN[i%len(FARBEN)]}"><h2>{t}</h2><div class="rs">'+''.join(f'<div class="r"><div class="c">{cue(r["c"])}{dot if r.get("k") else ""}{hint(r)}</div>{nam(antwort(r)).replace(" *",dot)}</div>' for r in R)+'</div></section>' for i,(t,R) in enumerate(P['g']))
+            zettel.append(body)
             h=hashlib.sha1((SCHRIFT+PCSS+body).encode()).hexdigest()[:12]; new[P['file']]=h; f=os.path.join(OUT,P['file'])
             if old.get(P['file'])==h and os.path.exists(f): continue
             pg.set_content(f'<!DOCTYPE html><html lang="de" data-theme="light"><head><meta charset="utf-8"><title>{c["no"]}. {c["t"]}: Paukzettel</title><style>{css}</style><style>{PCSS}</style></head><body>{body}</body></html>')
             pg.evaluate('document.fonts.ready'); pg.pdf(path=f,format='A4',prefer_css_page_size=True,print_background=True)
             n=len(re.findall(rb'/Type\s*/Page\b',open(f,'rb').read()))
-            if n!=1: sys.exit(f"{P['file']}: {n} Seiten, muss auf eine passen. Text kürzen.")
+            if n!=1: lang.append(f"{P['file']}: {n} Seiten")
             print('neu:',P['file'])
+        if lang: sys.exit('Muss auf eine Seite passen, Text kürzen:\n'+'\n'.join(lang))
+        # Alle Paukzettel in einer Datei zum Drucken
+        n=pg.evaluate('PAUK_ALLE'); body=''.join(f'<div class="blatt">{x}</div>' for x in zettel); X='.blatt+.blatt{break-before:page}'
+        h=hashlib.sha1((SCHRIFT+PCSS+X+body).encode()).hexdigest()[:12]; new[n]=h; f=os.path.join(OUT,n)
+        if old.get(n)!=h or not os.path.exists(f):
+            pg.set_content(f'<!DOCTYPE html><html lang="de" data-theme="light"><head><meta charset="utf-8"><title>BiWi II: Alle Paukzettel</title><style>{css}</style><style>{PCSS}{X}</style></head><body>{body}</body></html>')
+            pg.evaluate('document.fonts.ready'); pg.pdf(path=f,format='A4',prefer_css_page_size=True,print_background=True); print('neu:',n)
         b.close()
     for f in new:
         if b'/Type3' in open(os.path.join(OUT,f),'rb').read(): print('Achtung, Type-3-Schrift in',f)

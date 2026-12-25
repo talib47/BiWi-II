@@ -3,7 +3,7 @@
    Teilen-Menü (NotebookLM, Dateien, Drucken), am Laptop wird die Datei heruntergeladen.
    NotebookLM: eine PDF mit allen Kapiteln (NLM_PDF) als Quelle, dazu ein kurzer Auftrag zum Kopieren (nlmText), unter 500 Zeichen,
    damit er in jedes Anpassen-Feld passt. Je Kapitel derselbe Auftrag mit Schwerpunkt auf diesem Kapitel. */
-const NLM_PDF="BiWi-II_Alle-Kapitel.pdf";
+const NLM_PDF="BiWi-II_Alle-Kapitel.pdf", PAUK_ALLE="BiWi-II_Alle-Paukzettel.pdf";
 const pdfName=n=>{ const c=CHAPTERS.find(x=>x.n===n);
   return `BiWi-II_${String(c.no).padStart(2,"0")}_${c.title.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").replace(/ß/g,"ss").replace(/[^A-Za-z0-9]+/g,"-")}.pdf`; };
 const lessonHTML=x=>nb(x.html).replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true));
@@ -19,14 +19,15 @@ const exportList=n=>`<div class="tlist takeaway">
       ${PAUK[n]?`<button class="titem" id="xPauk"><span class="t">Paukzettel</span><span class="small muted">PDF, 1 Seite</span></button>`:""}
       <button class="titem" id="xPdf"><span class="t">Ausführlich</span><span class="small muted">PDF</span></button>
       <button class="titem" id="xTxt"><span class="t">Auftrag für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>`;
-/* n = Kapitel, 0 = alle Kapitel für NotebookLM */
+/* n = Kapitel, 0 = alle Kapitel */
 const nlmList=()=>`<div class="tlist takeaway">
-      <button class="titem" id="xAll"><span class="t">Alle Kapitel</span><span class="small muted">PDF</span></button>
-      <button class="titem" id="xTxt"><span class="t">Auftrag dazu</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>
-      <p class="small muted">Erst die PDF als Quelle hochladen. Dann den Auftrag einfügen, zum Beispiel bei der Audio-Zusammenfassung unter „Anpassen“.</p>
+      <button class="titem" id="xPaukAll"><span class="t">Alle Paukzettel</span><span class="small muted">PDF, ${Object.keys(PAUK).length} Seiten</span></button>
+      <button class="titem" id="xAll"><span class="t">Alles ausführlich</span><span class="small muted">PDF</span></button>
+      <button class="titem" id="xTxt"><span class="t">Auftrag für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>
+      <p class="small muted">Für NotebookLM: erst „Alles ausführlich“ als Quelle hochladen. Dann den Auftrag einfügen, zum Beispiel bei der Audio-Zusammenfassung unter „Anpassen“.</p>
       <p class="small muted">${esc(nlmText(0))}</p>`;
 function showExportSheet(n){
-  const c=CHAPTERS.find(x=>x.n===n)||{title:"Für NotebookLM"}, from=document.activeElement, el=document.createElement("div"); el.className="sheet"; el.setAttribute("role","dialog"); el.setAttribute("aria-label",n?c.title+" mitnehmen":c.title);
+  const c=CHAPTERS.find(x=>x.n===n)||{title:"Alles herunterladen"}, from=document.activeElement, el=document.createElement("div"); el.className="sheet"; el.setAttribute("role","dialog"); el.setAttribute("aria-label",n?c.title+" mitnehmen":c.title);
   el.innerHTML=`<div class="sheetin"><div class="row between"><p class="eyebrow">${n?`Kapitel ${c.no}`:"Alle Kapitel"} · mitnehmen</p><button class="btn ghost lclose">Schließen</button></div><h2>${c.title}</h2>${n?exportList(n):nlmList()}</div>`;
   const close=()=>{ el.remove(); document.removeEventListener("keydown",esc,true); if(from&&from.isConnected) from.focus({preventScroll:true}); }, esc=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } };
   el.onclick=e=>{ if(e.target===el||e.target.closest(".lclose")) close(); };
@@ -50,6 +51,6 @@ function bindPdf(b,name,done){
 function bindExport(n,done=()=>{}){
   if(!$("#xTxt")) return;
   if(n){ bindPdf($("#xPdf"),pdfName(n),done); bindPdf($("#xPauk"),paukName(n),done); }
-  else { bindPdf($("#xAll"),NLM_PDF,()=>{}); done=()=>{}; }   /* Blatt bleibt offen: erst PDF, dann Auftrag */
+  else { bindPdf($("#xPaukAll"),PAUK_ALLE,()=>{}); bindPdf($("#xAll"),NLM_PDF,()=>{}); done=()=>{}; }   /* Blatt bleibt offen: erst PDF, dann Auftrag */
   $("#xTxt").onclick=()=>copyText(nlmText(n),"#xBox","Auftrag kopiert").then(ok=>{ if(ok) done(); });
 }

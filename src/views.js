@@ -80,7 +80,7 @@ function renderHome(){
       <h2>${nx.title}</h2>
       <button class="btn ghost" id="goNext">Weiter lernen</button>
     </div>
-    <p class="sect"><span>Kapitel</span><button class="allnlm" data-dl="0">Für NotebookLM ${DL_ICON}</button></p>
+    <p class="sect"><span>Kapitel</span><button class="allnlm" data-dl="0" aria-label="Alle Kapitel herunterladen">Alle ${DL_ICON}</button></p>
     <div class="block"><div class="tlist">${CHAPTERS.filter(c=>LESSONS[c.n]).map(chapRow).join("")}</div></div>
     ${soon.length?`<details class="block upl"><summary><span class="eyebrow" style="margin:0">Kommt noch</span><span class="upl-last">${soon.length} Themen</span></summary>
       <p class="small muted">Stehen in Heines Plan aus Sitzung 1, Folien dazu gibt es noch nicht. Eine Nummer bekommen sie, sobald sie eingebaut sind.</p>
