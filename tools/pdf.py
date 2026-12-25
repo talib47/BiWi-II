@@ -26,22 +26,38 @@ table{font-size:10pt!important;break-inside:avoid} .lesson p:has(+ul),.lesson p:
 svg.fig{display:block;max-width:115mm;margin:8pt auto;background:#fff;border-color:#ddd}
 '''
 PCSS='''
-@page{size:A4;margin:19mm 17mm 16mm}
+@page{size:A4;margin:13mm 17mm 11mm}
 html{font-size:11pt!important;background:#fff!important}
-body{background:#fff!important;color:#2b2830;margin:0;padding:0;max-width:none;font-size:11pt;line-height:1.4;font-weight:400}
-b{font-weight:600} .pz{color:#77717f;font-size:9.5pt}
+body{background:#fff!important;color:#2b2830;margin:0;padding:0;max-width:none;font-size:11pt;line-height:1.38;font-weight:400}
+b{font-weight:600} .pz{color:inherit}
 h1{font:500 23pt/1.15 Newsreader,serif;letter-spacing:-.01em;margin:0;color:#2b2830}
-.sub{margin:4pt 0 17pt;font-size:9pt;color:#77717f}
-section{display:grid;grid-template-columns:27mm 1fr;border-top:.5pt solid #ddd8e1;padding:8pt 0 9pt;break-inside:avoid}
-h2{font:italic 500 11.5pt/1.35 Newsreader,serif;color:#76568c;margin:0;padding:2.2pt 8pt 0 0}
-table{width:100%;border-collapse:collapse;table-layout:fixed}
-td{padding:2.4pt 0;border:0;vertical-align:top}
-td:first-child{width:53mm;padding-right:6pt;color:#5f5968}
-td+td{text-wrap:balance}
-.x td:first-child{width:50%}
-.x td{color:#2b2830!important}
+.sub{margin:3pt 0 10pt;font-size:9pt;color:#77717f}
+section{border-top:.5pt solid #ddd8e1;padding:6pt 0 6.5pt;break-inside:avoid}
+h2{font:italic 500 12pt/1.3 Newsreader,serif;color:#77717f;margin:0 0 1.5pt;padding:0}
+.r{display:grid;grid-template-columns:52mm 1fr;padding:3pt 0}
+.c{color:#5f5968;padding-right:8pt} .nm{color:#76568c;font-weight:600}
+.h{margin-top:3pt;max-width:42mm;line-height:1.35} .an{color:#77717f;font-size:9.5pt}
+.set{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;column-gap:10pt} .set b,.set .an{display:block}
+.seq{display:grid;grid-template-columns:5.5mm 28mm 27mm 1fr;row-gap:1.6pt;align-items:baseline}
+.two{grid-template-columns:5.5mm 34mm 1fr}
+.no{font:500 11.5pt/1 Newsreader,serif;color:#76568c;font-variant-numeric:lining-nums}
+.stair>div{display:flex;align-items:baseline;gap:7pt;line-height:1.45} .stair .no{width:3mm}
+.dir{display:grid;grid-template-columns:1fr 1fr;row-gap:1.6pt} .dir i{font-style:normal;color:#76568c;margin-right:5pt}
+.dir .aus{grid-column:1/-1;margin-top:3pt}
+.pair{display:grid;grid-template-columns:1fr 1fr;column-gap:10pt} .r:has(.pair){padding:1.6pt 0} .r:has(.pair) .c{white-space:nowrap;padding:0;letter-spacing:-.01em} .ar{color:#a99db3;padding:0}
 .st{display:inline-block;width:3.6pt;height:3.6pt;border-radius:50%;background:#b08a3c;margin-left:4pt;vertical-align:middle;position:relative;top:-.6pt}
 '''
+def antwort(r):
+    t,a=r.get('t'),r['a']; P=lambda x:(x.split('|')+['',''])[:3]; an=lambda x:f'<span class="an">{x}</span>' if x else ''
+    if not t: return f'<div>{a}</div>'
+    if t=='set': return '<div class="set">'+''.join(f'<div><b>{P(x)[0]}</b>{an(P(x)[1])}</div>' for x in a)+'</div>'
+    if t=='stair': return '<div class="stair">'+''.join(f'<div style="padding-left:{i*5}mm"><span class="no">{i+1}</span><b>{P(x)[0]}</b>{an(P(x)[1])}</div>' for i,x in enumerate(a))+'</div>'
+    if t=='seq':
+        d=any(P(x)[2] for x in a)
+        return f'<div class="seq{"" if d else " two"}">'+''.join(f'<span class="no">{i}</span><b>{P(x)[0]}</b>'+(f'<span class="an">{P(x)[1]}</span><span>{P(x)[2]}</span>' if d else f'<span class="an">{P(x)[1]}</span>') for i,x in enumerate(a,1))+'</div>'
+    if t=='dir': return '<div class="dir">'+''.join(f'<div class="{"aus" if x[0]=="↓" else ""}"><i>{x[0]}</i>{"<b>" if x[0]=="↓" else ""}{P(x[1:])[0].strip()}{"</b>" if x[0]=="↓" else ""} {an(P(x)[1])}</div>' for x in a)+'</div>'
+    if t=='pair': return f'<div class="pair"><span>{a[0]}</span><span>{a[1]}</span></div>'
+    sys.exit('Unbekanntes Muster: '+t)
 def main():
     os.makedirs(OUT,exist_ok=True); sp=os.path.join(OUT,'stand.json')
     old={} if '--alle' in sys.argv or not os.path.exists(sp) else json.load(open(sp,encoding='utf-8'))
@@ -54,7 +70,7 @@ def main():
         b=p.chromium.launch(); pg=b.new_page()
         pg.route('**/*',lambda r:r.fulfill(status=200,content_type='text/html',body=head) if r.request.url=='https://app.test/' else r.abort())
         pg.goto('https://app.test/')
-        chs=pg.evaluate('''()=>CHAPTERS.filter(c=>LESSONS[c.n]).map(c=>({no:c.no,t:c.title,von:c.von,teil:c.teil,tt:VL[c.teil],file:pdfName(c.n),P:PAUK[c.n]?{file:paukName(c.n),g:PAUK[c.n].g.map(([t,r])=>[t,r.map(([a,b,k])=>[inl(a),inl(b),k])]),x:PAUK[c.n].x.map(([a,b,k])=>[inl(a),inl(b),k])}:null,L:LESSONS[c.n].map(x=>({t:x.t,h:lessonHTML(x)}))}))''')
+        chs=pg.evaluate('''()=>CHAPTERS.filter(c=>LESSONS[c.n]).map(c=>({no:c.no,t:c.title,von:c.von,teil:c.teil,tt:VL[c.teil],file:pdfName(c.n),P:PAUK[c.n]?{file:paukName(c.n),g:PAUK[c.n].map(([t,R])=>[t,R.map(r=>({...r,c:inl(r.c),a:Array.isArray(r.a)?r.a.map(inl):inl(r.a)}))])}:null,L:LESSONS[c.n].map(x=>({t:x.t,h:lessonHTML(x)}))}))''')
         for c in chs:
             erg=any(re.search(r'class="(erg|lit)',x['h']) for x in c['L'])
             body=f'''<div class="kopf"><p>BiWi II · Psychologie im Lehramt (Heine) · {c['von']} · Klausurteil {c['teil']}: {c['tt']}</p><h1>{c['no']}. {c['t']}</h1>
@@ -72,11 +88,10 @@ def main():
             P=c['P']
             if not P: continue
             dot='&nbsp;<i class="st"></i>'
-            star=any(r[2] for _,R in P['g'] for r in R) or any(r[2] for r in P['x'])
-            row=lambda a,b_,k: f'<tr><td>{a}{dot if k else ""}</td><td>{b_.replace(" · ","&nbsp;· ").replace(" → ","&nbsp;→ ")}</td></tr>'
-            sec=lambda t,R,c='': f'<section><h2>{t}</h2><table class="{c}">'+''.join(row(*r) for r in R)+'</table></section>'
-            body=f'''<h1>{c['t']}</h1><p class="sub">BiWi II, Kapitel {c['no']}{' &nbsp;·&nbsp; <i class="st" style="margin-left:0"></i>&nbsp; kam in einer Altklausur vor' if star else ''}</p>'''
-            body+=''.join(sec(t,R) for t,R in P['g'])+sec('Nicht verwechseln',P['x'],'x')
+            hint=lambda r:f'<div class="an h">{r["h"]}</div>' if r.get('h') else ''
+            cue=lambda c:re.sub(r'\[\[(.+?)\]\]',r'<span class="nm">\1</span>',c).replace('↔','<span class="ar">↔</span>')
+            body=f'''<h1>{c['t']}</h1><p class="sub">BiWi II, Kapitel {c['no']}{' &nbsp;·&nbsp; <i class="st" style="margin-left:0"></i>&nbsp; kam in einer Altklausur vor' if any(r.get('k') or ' *' in str(r['a']) for _,R in P['g'] for r in R) else ''}</p>'''
+            body+=''.join(f'<section><h2>{t}</h2>'+''.join(f'<div class="r"><div class="c">{cue(r["c"])}{dot if r.get("k") else ""}{hint(r)}</div>{antwort(r).replace(" *",dot)}</div>' for r in R)+'</section>' for t,R in P['g'])
             h=hashlib.sha1((PCSS+body).encode()).hexdigest()[:12]; new[P['file']]=h; f=os.path.join(OUT,P['file'])
             if old.get(P['file'])==h and os.path.exists(f): continue
             pg.set_content(f'<!DOCTYPE html><html lang="de" data-theme="light"><head><meta charset="utf-8"><title>{c["no"]}. {c["t"]}: Paukzettel</title><style>{css}</style><style>{PCSS}</style></head><body>{body}</body></html>')
