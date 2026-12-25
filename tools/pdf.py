@@ -26,27 +26,33 @@ table{font-size:10pt!important;break-inside:avoid} .lesson p:has(+ul),.lesson p:
 svg.fig{display:block;max-width:115mm;margin:8pt auto;background:#fff;border-color:#ddd}
 '''
 PCSS='''
-@page{size:A4;margin:13mm 17mm 11mm}
+@page{size:A4;margin:14mm 14mm 11mm}
 html{font-size:11pt!important;background:#fff!important}
-body{background:#fff!important;color:#2b2830;margin:0;padding:0;max-width:none;font-size:11pt;line-height:1.38;font-weight:400}
-b{font-weight:600} .pz{color:inherit}
+body{background:#fff!important;color:#2b2830;margin:0;padding:0;max-width:none;font-size:11pt;line-height:1.36;font-weight:400}
+.pz{color:inherit}
 h1{font:500 23pt/1.15 Newsreader,serif;letter-spacing:-.01em;margin:0;color:#2b2830}
-.sub{margin:3pt 0 10pt;font-size:9pt;color:#77717f}
-section{border-top:.5pt solid #ddd8e1;padding:6pt 0 6.5pt;break-inside:avoid}
-h2{font:italic 500 12pt/1.3 Newsreader,serif;color:#77717f;margin:0 0 1.5pt;padding:0}
-.r{display:grid;grid-template-columns:52mm 1fr;padding:3pt 0}
-.c{color:#5f5968;padding-right:8pt} .nm{color:#76568c;font-weight:600}
-.h{margin-top:3pt;max-width:42mm;line-height:1.35} .an{color:#77717f;font-size:9.5pt}
-.set{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;column-gap:10pt} .set b,.set .an{display:block}
-.seq{display:grid;grid-template-columns:5.5mm 28mm 27mm 1fr;row-gap:1.6pt;align-items:baseline}
-.two{grid-template-columns:5.5mm 34mm 1fr}
-.no{font:500 11.5pt/1 Newsreader,serif;color:#76568c;font-variant-numeric:lining-nums}
-.stair>div{display:flex;align-items:baseline;gap:7pt;line-height:1.45} .stair .no{width:3mm}
-.dir{display:grid;grid-template-columns:1fr 1fr;row-gap:1.6pt} .dir i{font-style:normal;color:#76568c;margin-right:5pt}
-.dir .aus{grid-column:1/-1;margin-top:3pt}
-.pair{display:grid;grid-template-columns:1fr 1fr;column-gap:10pt} .r:has(.pair){padding:1.6pt 0} .r:has(.pair) .c{white-space:nowrap;padding:0;letter-spacing:-.01em} .ar{color:#a99db3;padding:0}
-.st{display:inline-block;width:3.6pt;height:3.6pt;border-radius:50%;background:#b08a3c;margin-left:4pt;vertical-align:middle;position:relative;top:-.6pt}
+.sub{margin:4pt 0 15pt;font-size:9pt;color:#6f6976}
+/* Jedes Thema eine Farbe (--f), „Nicht verwechseln“ immer Rosenholz. Abstände: 17pt zwischen Themen, 11pt zwischen Zeilen, 2pt in Listen */
+section{--d:color-mix(in srgb,var(--f) 78%,#201c26);--h:color-mix(in srgb,var(--f) 11%,#fff);display:grid;grid-template-columns:8mm 1fr;column-gap:6mm;margin:0 0 17pt;break-inside:avoid}
+section:last-child{margin:0}
+h2{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font:500 11.5pt/8mm Newsreader,serif;color:var(--d);background:var(--h);border-radius:4pt;margin:0;padding:0;white-space:nowrap}
+.rs{display:grid;row-gap:11pt;padding:5pt 0;align-content:center}
+.r{display:grid;grid-template-columns:51mm 1fr}
+.c{color:#4f4957;padding-right:6pt} .nm{color:var(--d);font-weight:600;background:var(--h);border-radius:3pt;padding:.5pt 3.5pt;margin-left:-3.5pt}
+b{font-weight:600;color:var(--d)}
+.h{margin-top:4pt;max-width:42mm;line-height:1.35} .an{color:#6f6976;font-size:9.5pt}
+.set{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;column-gap:8pt} .set b,.set .an{display:block}
+.seq{display:grid;grid-template-columns:6mm 26mm 24mm 1fr;row-gap:2pt;align-items:baseline}
+.two{grid-template-columns:6mm 26mm 1fr}
+.no{font:600 11.5pt/1 Newsreader,serif;color:var(--f);font-variant-numeric:lining-nums}
+.stair{display:grid;row-gap:2pt} .stair>div{display:flex;align-items:baseline;gap:7pt} .stair .no{width:3mm}
+.dir{display:grid;grid-template-columns:1.2fr 1fr;row-gap:2pt} .dir i{font-style:normal;font-weight:600;color:var(--f);margin-right:5pt}
+.dir .aus{grid-column:1/-1;margin-top:4pt}
+.pair{display:grid;grid-template-columns:1fr 1fr;column-gap:8pt} .ar{color:var(--f);padding:0}
+.r:has(.pair) .c{white-space:nowrap;padding:0;letter-spacing:-.01em} .rs:has(.pair){row-gap:9pt;padding:8pt 0}
+.st{display:inline-block;width:4pt;height:4pt;border-radius:50%;background:#d09a1f;margin-left:4pt;vertical-align:middle;position:relative;top:-.6pt}
 '''
+FARBEN=['#7a4f97','#1f7f7c','#2f69ad','#b3622b','#5f7d2b','#8a6d1f']; ROSE='#b5445f'
 def antwort(r):
     t,a=r.get('t'),r['a']; P=lambda x:(x.split('|')+['',''])[:3]; an=lambda x:f'<span class="an">{x}</span>' if x else ''
     if not t: return f'<div>{a}</div>'
@@ -89,9 +95,9 @@ def main():
             if not P: continue
             dot='&nbsp;<i class="st"></i>'
             hint=lambda r:f'<div class="an h">{r["h"]}</div>' if r.get('h') else ''
-            cue=lambda c:re.sub(r'\[\[(.+?)\]\]',r'<span class="nm">\1</span>',c).replace('↔','<span class="ar">↔</span>')
+            cue=lambda c:re.sub(r'\[\[(.+?)\]\],?',r'<span class="nm">\1</span>',c).replace('↔','<span class="ar">↔</span>')
             body=f'''<h1>{c['t']}</h1><p class="sub">BiWi II, Kapitel {c['no']}{' &nbsp;·&nbsp; <i class="st" style="margin-left:0"></i>&nbsp; kam in einer Altklausur vor' if any(r.get('k') or ' *' in str(r['a']) for _,R in P['g'] for r in R) else ''}</p>'''
-            body+=''.join(f'<section><h2>{t}</h2>'+''.join(f'<div class="r"><div class="c">{cue(r["c"])}{dot if r.get("k") else ""}{hint(r)}</div>{antwort(r).replace(" *",dot)}</div>' for r in R)+'</section>' for t,R in P['g'])
+            body+=''.join(f'<section style="--f:{ROSE if t=="Nicht verwechseln" else FARBEN[i%len(FARBEN)]}"><h2>{t}</h2><div class="rs">'+''.join(f'<div class="r"><div class="c">{cue(r["c"])}{dot if r.get("k") else ""}{hint(r)}</div>{antwort(r).replace(" *",dot)}</div>' for r in R)+'</div></section>' for i,(t,R) in enumerate(P['g']))
             h=hashlib.sha1((PCSS+body).encode()).hexdigest()[:12]; new[P['file']]=h; f=os.path.join(OUT,P['file'])
             if old.get(P['file'])==h and os.path.exists(f): continue
             pg.set_content(f'<!DOCTYPE html><html lang="de" data-theme="light"><head><meta charset="utf-8"><title>{c["no"]}. {c["t"]}: Paukzettel</title><style>{css}</style><style>{PCSS}</style></head><body>{body}</body></html>')

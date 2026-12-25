@@ -16,7 +16,7 @@ PAUK[1]=[
   {c:"Gutes Lernziel, 3 Teile", t:"set", a:["Verhalten|was sieht man?","Bedingung|womit, wie lange?","Maßstab|ab wann geschafft?"]},
   {c:"[[Bloom]], 6 Stufen", t:"stair", a:["Wissen|nennen","Verständnis|erklären","Anwendung|berechnen","Analyse|zerlegen","Synthese|entwerfen","Bewertung|beurteilen"], h:"Wer viel arbeitet, analysiert später besser."}]],
  ["Kompetenz",[
-  {c:"[[Weinert]], 3 Bestandteile", t:"set", a:["Wissen|verstehen","Fertigkeiten|können","Motivation, Emotion|wollen"]},
+  {c:"[[Weinert]], 3 Bestandteile", t:"set", a:["Wissen|verstehen","Fertigkeiten|können","Motivation|wollen, Emotion"]},
   {c:"[[KMK]], 4 Kompetenzen", t:"set", a:["Sach-|Fachwissen","Methoden-|Transfer","Sozial-|Perspektive","Selbst-|Verantwortung"]},
   {c:"[[Seidel]], 2 Schritte", t:"seq", a:["Noticing|bemerken","Reasoning|deuten"]}]],
  ["Ziele der Psychologie",[
