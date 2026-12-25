@@ -137,8 +137,10 @@ function renderChapter(){
       ${G.length?`<button class="mode" id="mG"><span class="t">Grafiken</span><span class="n">${ng}/${G.length}</span><span class="d">Mit dem Stift zeichnen, dann die Musterlösung darüberlegen.</span></button>`:""}
       ${W.length?`<button class="mode" id="mW"><span class="t">Schreiben</span><span class="n">${nw}/${W.length}</span><span class="d">Offene Aufgaben: Antwort schreiben, mit dem Erwartungshorizont abhaken, auf Wunsch von Claude bewerten lassen.</span></button>`:""}
     </div></div>
-    ${L.length?`<div class="block"><h3>Theorie mitnehmen</h3><p class="small muted">${PAUK[n]?"<b>Paukzettel:</b> das Nötigste auf einer Seite, zum Wiederholen. ":""}<b>Ausführlich:</b> alle ${L.length} Lektionen am Stück, für NotebookLM oder zum Lesen.</p>
-      <div class="row takeaway">${PAUK[n]?`<button class="btn ghost" id="xPauk">Paukzettel</button>`:""}<button class="btn ghost" id="xPdf">Ausführlich</button><button class="btn ghost" id="xTxt">Text kopieren</button></div><div id="xBox"></div></div>`:""}
+    ${L.length?`<div class="block"><h3>Theorie mitnehmen</h3><div class="tlist takeaway">
+      ${PAUK[n]?`<button class="titem" id="xPauk"><span class="t">Paukzettel</span><span class="small muted">PDF, 1 Seite</span></button>`:""}
+      <button class="titem" id="xPdf"><span class="t">Ausführlich</span><span class="small muted">PDF</span></button>
+      <button class="titem" id="xTxt"><span class="t">Text für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div></div>`:""}
     <div class="block"><h3>Lektionen</h3><p class="small muted" style="margin:0 0 6px">${tagOf("")} brauchst du für die Klausur. ${tagOf("hg")} einmal lesen genügt.</p><div class="tlist">${L.map((x,i)=>{ const s=lessonState(x.id);
       return `<button class="titem" data-i="${i}"><span class="t">${i+1}. ${x.t} ${tagOf(x.id)}</span>${state.unclear[x.id]?`<span class="chip flag">unklar</span>`:`<span class="chip ${s?(s.ok?"l3":"l2"):""}">${s?(s.ok?"sicher":"gelesen"):"offen"}</span>`}</button>`;}).join("")}</div></div>`;
   bindCrumb(()=>go("home"));
@@ -151,7 +153,7 @@ function renderChapter(){
   if($("#mS")) $("#mS").onclick=()=>go("sym");
   if($("#mZ")) $("#mZ").onclick=()=>openWho(8);
   if($("#mW")) $("#mW").onclick=()=>openKurz(n);
-  document.querySelectorAll(".titem").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.i));
+  document.querySelectorAll(".titem[data-i]").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.i));
 }
 
 /* ================= Lektion ================= */

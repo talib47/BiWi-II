@@ -26,19 +26,21 @@ table{font-size:10pt!important;break-inside:avoid} .lesson p:has(+ul),.lesson p:
 svg.fig{display:block;max-width:115mm;margin:8pt auto;background:#fff;border-color:#ddd}
 '''
 PCSS='''
-@page{size:A4;margin:14mm 16mm 16mm}
+@page{size:A4;margin:19mm 17mm 16mm}
 html{font-size:11pt!important;background:#fff!important}
-body{background:#fff!important;color:#1b1820;margin:0;padding:0;max-width:none;font-size:11pt;line-height:1.35}
-h1{font-size:21pt;line-height:1.1;margin:0;color:#5E3F73}
-.sub{margin:3pt 0 8pt;font-size:9.5pt;color:#5d5766}
-table{width:100%;border-collapse:collapse}
-td{padding:4.2pt 0;border-top:.5pt solid #d9d3df;vertical-align:top}
-td:first-child{width:62mm;padding-right:9pt;font-weight:650} .k td+td{border-left:1.5pt dashed #b9a8c6;padding-left:10pt}
-.g td{border:0!important;padding:9pt 0 2pt!important;color:#5E3F73;font:600 13pt Newsreader,serif}
-.g+tr td{border-top-color:#5E3F73}
-.st{color:#a07a2c}
-h2{font:600 13pt Newsreader,serif;color:#5E3F73;margin:12pt 0 3pt}
-.x{background:#f5f1f8} .x td{padding:4pt 9pt;border-color:#fff;width:50%!important;font-weight:400}
+body{background:#fff!important;color:#2b2830;margin:0;padding:0;max-width:none;font-size:11pt;line-height:1.4;font-weight:400}
+b{font-weight:600} .pz{color:#77717f;font-size:9.5pt}
+h1{font:500 23pt/1.15 Newsreader,serif;letter-spacing:-.01em;margin:0;color:#2b2830}
+.sub{margin:4pt 0 17pt;font-size:9pt;color:#77717f}
+section{display:grid;grid-template-columns:27mm 1fr;border-top:.5pt solid #ddd8e1;padding:8pt 0 9pt;break-inside:avoid}
+h2{font:italic 500 11.5pt/1.35 Newsreader,serif;color:#76568c;margin:0;padding:2.2pt 8pt 0 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+td{padding:2.4pt 0;border:0;vertical-align:top}
+td:first-child{width:53mm;padding-right:6pt;color:#5f5968}
+td+td{text-wrap:balance}
+.x td:first-child{width:50%}
+.x td{color:#2b2830!important}
+.st{display:inline-block;width:3.6pt;height:3.6pt;border-radius:50%;background:#b08a3c;margin-left:4pt;vertical-align:middle;position:relative;top:-.6pt}
 '''
 def main():
     os.makedirs(OUT,exist_ok=True); sp=os.path.join(OUT,'stand.json')
@@ -69,11 +71,12 @@ def main():
         for c in chs:
             P=c['P']
             if not P: continue
-            star=any(r[2] for _,R in P['g'] for r in R)
-            body=f'''<h1>{c['no']}. {c['t']}</h1><p class="sub">Paukzettel BiWi II · rechte Spalte abdecken und abfragen{' · <span class="st">★</span> kam in einer Altklausur vor' if star else ''}</p><table class="k">'''
-            for t,R in P['g']:
-                body+=f'<tr class="g"><td colspan="2">{t}</td></tr>'+''.join(f'<tr><td>{a}{" <span class=st>★</span>" if k else ""}</td><td>{b_}</td></tr>' for a,b_,k in R)
-            body+='</table><h2>Nicht verwechseln</h2><table class="x">'+''.join(f'<tr><td>{a}{" <span class=st>★</span>" if k else ""}</td><td>{b_}</td></tr>' for a,b_,k in P['x'])+'</table>'
+            dot='&nbsp;<i class="st"></i>'
+            star=any(r[2] for _,R in P['g'] for r in R) or any(r[2] for r in P['x'])
+            row=lambda a,b_,k: f'<tr><td>{a}{dot if k else ""}</td><td>{b_.replace(" · ","&nbsp;· ").replace(" → ","&nbsp;→ ")}</td></tr>'
+            sec=lambda t,R,c='': f'<section><h2>{t}</h2><table class="{c}">'+''.join(row(*r) for r in R)+'</table></section>'
+            body=f'''<h1>{c['t']}</h1><p class="sub">BiWi II, Kapitel {c['no']}{' &nbsp;·&nbsp; <i class="st" style="margin-left:0"></i>&nbsp; kam in einer Altklausur vor' if star else ''}</p>'''
+            body+=''.join(sec(t,R) for t,R in P['g'])+sec('Nicht verwechseln',P['x'],'x')
             h=hashlib.sha1((PCSS+body).encode()).hexdigest()[:12]; new[P['file']]=h; f=os.path.join(OUT,P['file'])
             if old.get(P['file'])==h and os.path.exists(f): continue
             pg.set_content(f'<!DOCTYPE html><html lang="de" data-theme="light"><head><meta charset="utf-8"><title>{c["no"]}. {c["t"]}: Paukzettel</title><style>{css}</style><style>{PCSS}</style></head><body>{body}</body></html>')
