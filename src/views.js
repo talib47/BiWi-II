@@ -149,7 +149,7 @@ function renderChapter(){
   if($("#mG")) $("#mG").onclick=()=>openGraph(n,Math.max(0,G.findIndex(x=>!(state.graphs||{})[x.id])));
   if($("#mX")) $("#mX").onclick=()=>openKreuz(n);
   if($("#mS")) $("#mS").onclick=()=>go("sym");
-  if($("#mZ")) $("#mZ").onclick=()=>openWho(8);
+  if($("#mZ")) $("#mZ").onclick=()=>openWho(8,n);
   if($("#mW")) $("#mW").onclick=()=>openKurz(n);
   document.querySelectorAll(".titem[data-i]").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.i));
 }
@@ -168,7 +168,7 @@ function renderLesson(){
     <div class="block"><h3>Kurz prüfen</h3>${x.check.map((c,j)=>qBlock(c,j,cur.ans[j],cur.shown[j],j===0)).join("")}</div>
     <div class="lnav">
       ${cur.li>0?`<button class="btn ghost" id="prev">← Vorherige</button>`:"<span></span>"}
-      ${allAns&&inSess?sessBtn():allAns?(cur.li<L.length-1?`<button class="btn" id="next">Nächste Lektion →</button>`:`<button class="btn" id="fin">Kapitel-Übersicht</button>`):`<span class="small muted">Beantworte die Fragen, dann geht es weiter.</span>`}
+      ${allAns&&inSess?`<span class="row">${cur.li<L.length-1?`<button class="btn ghost" id="next">Noch eine Lektion</button>`:""}${sessBtn()}</span>`:allAns?(cur.li<L.length-1?`<button class="btn" id="next">Nächste Lektion →</button>`:`<button class="btn" id="fin">Kapitel-Übersicht</button>`):`<span class="small muted">Beantworte die Fragen, dann geht es weiter.</span>`}
     </div>`;
   bindCrumb(()=>go("chapter"));
   const keep=f=>{ const y=window.scrollY; f(); renderLesson(); window.scrollTo(0,y); };
@@ -237,7 +237,11 @@ const INTERVAL=[0,0,1,3,7,16];   // Tage bis zur nächsten Abfrage je Fach; Fach
 const dayStart=(t=Date.now())=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
 const isSeen=id=>!!(state.box||{})[id];
 const isDue=id=>isSeen(id) && ((state.due||{})[id]||0)<=Date.now();
-function dueCards(n){ return allCards(n).filter(x=>isDue(x.id)).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
+/* Roter Faden (26.12.): Alles Gemischte (Tageseinheit, Üben) nimmt nur begonnene Kapitel. Begonnen heißt: mindestens eine
+   Lektion gelesen oder drei Karten gesehen; das erste Kapitel gilt immer. Einzelne früher gesehene Karten öffnen kein Kapitel. */
+function kapSet(){ return new Set(CHAPTERS.filter((ch,i)=>LESSONS[ch.n]&&(i===0||LESSONS[ch.n].some(x=>lessonState(x.id))||(CARDS[ch.n]||[]).filter(x=>isSeen(x.id)).length>=3)).map(ch=>ch.n)); }
+const kapPos=n=>{ const i=CHAPTERS.findIndex(c=>c.n===n); return i<0?99:i; };
+function dueCards(n){ const S=n?null:kapSet(); return allCards(n).filter(x=>isDue(x.id)&&(!S||!cardChapter(x.id)||S.has(cardChapter(x.id).n))).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
 function openCards(n,free,deck){ cur.cardCh=n; cur.free=!!free; cur.deck=deck?deck.slice():(free?buildDeck(n):buildDueDeck(n)); cur.ci=0; cur.flip=false; cur.right=0; cur.unsure=0; cur.typed=""; cur.tyOpen=false; cur.hist=[]; cur.requeued={}; cur.n0=cur.deck.length;
   cur.intro={}; cur.introDone={}; if(!cur.free) cur.deck.forEach(c=>{ if(!isSeen(c.id)) cur.intro[c.id]=true; }); go("cards"); }
 const deckLabel=n=>DECK_NAME[n]?"Zeichen":n?"Kapitel "+kapNo(n):"Üben";
@@ -294,7 +298,7 @@ function renderCards(){
     bindCrumb(()=>deckBack(n)); if($("#again")) $("#again").onclick=()=>openCards(n); if($("#free")) $("#free").onclick=()=>openCards(n,true); if($("#out")) $("#out").onclick=()=>deckBack(n); return;
   }
   const c=D[cur.ci], b=cardBox(c.id), ch=cardChapter(c.id), sym=/^[sr]-/.test(c.id);
-  const ctx=CARD_CTX[c.id]||(ch?ch.title:"");
+  const ctx=(!n&&ch?`Kapitel ${kapNo(ch.n)} · `:"")+(CARD_CTX[c.id]||(ch?ch.title:""));
   const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
   $("#app").innerHTML=`
     <div class="row between ctop"><p class="eyebrow" style="margin:0">${(k=>`${k.lab} ${k.i+1} von ${k.n}`)(cardCount())}${cur.free?" · freiwillig":isIntro(c)?` <span class="lvnew">neu · kennenlernen</span>`:isSeen(c.id)?lvlDots(b):(cur.introDone||{})[c.id]?"":` <span class="lvnew">neu</span>`}</p><span class="crt">${cur.hist.length?`<button class="cundo" id="cprev" aria-label="Eine Karte zurück" title="Eine Karte zurück"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Zurück</span></button>`:""}</span></div>
@@ -405,24 +409,24 @@ function renderGraph(){
 
 /* ================= Üben (kapitelübergreifend) ================= */
 function renderPractice(){
-  const ready=CHAPTERS.filter(c=>LESSONS[c.n]).map(c=>c.n);
+  const S=kapSet(), ready=CHAPTERS.filter(c=>S.has(c.n)).map(c=>c.n), kr=kreuzOf(0).filter(x=>S.has(x.ch)), kz=kurzOf(0).filter(x=>S.has(x.ch));
   $("#app").innerHTML=`<p class="eyebrow">Wiederholen</p><h1>Üben</h1>
-    <p class="muted">Gemischt aus allen fertigen Kapiteln (1–${ready.length}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
+    <p class="muted">Gemischt aus den Kapiteln, die du schon begonnen hast (${ready.map(kapNo).join(", ")}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
     <div class="block"><div class="modes">
       <button class="mode" id="pK"><span class="t">Fällige Karten</span><span class="n">${dueCards(0).length} fällig</span><span class="d">Alle Karten, die heute dran sind. Neue Karten lernst du im jeweiligen Kapitel.</span></button>
       <button class="mode" id="pR"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Die Fragen aus den Lektionen kommen mit wachsendem Abstand wieder. Erst selbst überlegen, dann die Auswahl.</span></button>
-      <button class="mode" id="pKr"><span class="t">Kreuzaufgaben gemischt</span><span class="n">${kzDue().length} fällig · ${kreuzOf(0).filter(x=>(kzStat(x.id)||{}).best===4).length}/${kreuzOf(0).length} fehlerfrei</span><span class="d">Fünf Aufgaben wie ein Klausurblock, bevorzugt fällige und solche mit Fehlern.</span></button>
-      <button class="mode" id="pW"><span class="t">Zuordnen</span><span class="d">Beispiele aus Schule und Alltag der richtigen Lernform zuordnen. Verwechselte kommen öfter.</span></button>
+      <button class="mode" id="pKr"><span class="t">Kreuzaufgaben gemischt</span><span class="n">${kzDue().length} fällig · ${kr.filter(x=>(kzStat(x.id)||{}).best===4).length}/${kr.length} fehlerfrei</span><span class="d">Fünf Aufgaben wie ein Klausurblock, bevorzugt fällige und solche mit Fehlern.</span></button>
+      ${ready.some(k=>Object.values(WHO_SETS).some(s=>s.kap===k))?`<button class="mode" id="pW"><span class="t">Zuordnen</span><span class="d">Beispiele aus Schule und Alltag der richtigen Lernform zuordnen. Verwechselte kommen öfter.</span></button>`:""}
       <button class="mode" id="pS"><span class="t">Zeichen und Formeln</span><span class="n">${dueCards("sym").length+dueCards("symr").length} fällig</span><span class="d">Was bedeuten z, σ, PR oder cumf? Mit Mini-Beispielen und Lexikon zum Nachschlagen.</span></button>
       <button class="mode" id="pC"><span class="t">Rechnen gemischt</span><span class="d">Wechselnde Aufgabentypen, bevorzugt was dir schwerfällt.</span></button>
       <button class="mode" id="pL"><span class="t">Alle Rechenaufgaben</span><span class="d">Einzelne Typen gezielt üben.</span></button>
-      <button class="mode" id="pKz"><span class="t">Offene Aufgaben schreiben</span><span class="n">${kurzOf(0).filter(x=>kurzScore(x.id)).length}/${kurzOf(0).length}</span><span class="d">Antwort tippen wie am PC in der Klausur, sofort Punkte, Markierungen und Verbesserungen.</span></button>
-      <button class="mode" id="pX"><span class="t">Probeklausur</span><span class="n">${state.examRun?"läuft":(state.exams||[]).length+"×"}</span><span class="d">Im Format der Klausur WiSe 24/25 mit Timer, jedes Mal neu zusammengestellt.</span></button>
+      <button class="mode" id="pKz"><span class="t">Offene Aufgaben schreiben</span><span class="n">${kz.filter(x=>kurzScore(x.id)).length}/${kz.length}</span><span class="d">Antwort tippen wie am PC in der Klausur, sofort Punkte, Markierungen und Verbesserungen.</span></button>
+      <button class="mode" id="pX"><span class="t">Probeklausur</span><span class="n">${state.examRun?"läuft":(state.exams||[]).length+"×"}</span><span class="d">Im Format der Klausur WiSe 24/25 mit Timer, aus allen Kapiteln, jedes Mal neu zusammengestellt.</span></button>
     </div></div>`;
   $("#pK").onclick=()=>openCards(0);
   $("#pR").onclick=()=>openRecall();
   $("#pKr").onclick=()=>openKreuz(0);
-  $("#pW").onclick=()=>openWho(8);
+  if($("#pW")) $("#pW").onclick=()=>openWho(8);
   $("#pS").onclick=()=>go("sym");
   $("#pC").onclick=()=>startTask(recommend(),true);
   $("#pL").onclick=()=>{ cur.calcCh=0; go("calc"); };
@@ -431,7 +435,7 @@ function renderPractice(){
 }
 function calcTypes(n){ return n? (CALC[n]||[]) : [...new Set(Object.values(CALC).flat())]; }
 function recommend(){
-  const T=calcTypes(0), started=T.filter(t=>state.hist[t]&&state.hist[t].n);
+  const S=kapSet(), A=CHAPTERS.filter(c=>S.has(c.n)).flatMap(c=>calcTypes(c.n)), T=A.length?[...new Set(A)]:calcTypes(0), started=T.filter(t=>state.hist[t]&&state.hist[t].n);
   const fresh=T.find(t=>!started.includes(t)), weak=started.filter(t=>acc(t)<.7).sort((a,b)=>acc(a)-acc(b))[0];
   return weak||fresh||T[Math.floor(Math.random()*T.length)];
 }

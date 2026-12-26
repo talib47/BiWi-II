@@ -37,9 +37,9 @@ const kzStat=id=>(state.kreuz||{})[id];
 function kzPoints(item,ans,gs){ const right=item.s.filter((st,j)=>ans[j]===st[1]&&!(gs&&gs[j])).length; return right+(right===3?1:0); }
 /* Wiederholung mit Abstand: 4 Punkte schiebt die Aufgabe weiter nach hinten (1, 3, 7, 16, 35 Tage), sonst morgen wieder */
 function kzDueAt(id){ const s=kzStat(id); if(!s) return null; return s.due||dayStart(s.t)+(s.p===4?3:1)*864e5; }
-const kzDue=()=>kreuzOf(0).filter(x=>{ const d=kzDueAt(x.id); return d!=null&&d<=Date.now(); });
+const kzDue=()=>{ const S=kapSet(); return kreuzOf(0).filter(x=>{ if(!S.has(x.ch)) return false; const d=kzDueAt(x.id); return d!=null&&d<=Date.now(); }); };
 function pickKreuz(n,k){
-  const pool=kreuzOf(n).slice(), out=[], now=Date.now();
+  const S=n?null:kapSet(), pool=kreuzOf(n).filter(x=>!S||S.has(x.ch)), out=[], now=Date.now();
   while(out.length<Math.min(k,pool.length)){
     const w=pool.map(x=>{ const s=kzStat(x.id); if(!s) return 5; const due=kzDueAt(x.id)<=now; return s.p<4?(due?7:3):(due?5:.5); });
     let q=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ q-=w[i]; if(q<=0) break; }

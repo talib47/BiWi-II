@@ -1046,7 +1046,7 @@ function judge(step,raw){
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-26", "a": "BiWi II, Wirtschaft II", "w": "Rechenaufgabe, Stufe Geführt: „Prüfen“ ohne Zahl sagt jetzt „Noch keine Zahl eingegeben“ (am Laptop mit Hinweis, dass man einfach lostippt); roter Rahmen verschwindet beim Tippen (`leer` in `task.js`); Kartenschatten liegt nicht mehr auf dem Knopf", "y": "Talib: roter Rahmen ohne Erklärung, unklar, was falsch ist"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Offene Aufgaben bewerten sich selbst (Muster, wartet auf Freigabe): Punkteprognose, eigener Text grün/orange/rot markiert mit Erklärung beim Antippen, je Punkt „So könnte es stehen“, Hinweis zu Länge und Fachbegriffen, Musterlösung mit hervorgehobenen Lücken, „Antwort überarbeiten“; auch in der Probeklausur; Wertung von Hand änderbar (`src/bewerten.js`, Kriterien für alle 25 Aufgaben, Test `tools/bewerten-test.js`)", "y": "Talib will direktes, faires Feedback, statt den Erwartungshorizont selbst abzuhaken"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Diktieren in Firefox ab Version 160: Firefox erkennt nur mit eigenem Sprachmodell (rund 700 MB, Rückfrage kommt von Firefox); die App prüft das jetzt vorher, lädt über `SpeechRecognition.install()`, startet nicht mehr endlos neu, nennt den Fehler und einen Weg ohne Download (Windows-Taste + H usw.); Wörter werden als Ganzes geglättet, weil Firefox sie einzeln liefert; nur mit nachgebauter Schnittstelle getestet, nicht in echtem Firefox", "y": "Talib: Download schlug fehl, Diktieren ging nicht; Politik I hat noch die alte `dictate.js`"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel für alle 12 Kapitel (je eine A4-Seite, neue Muster `tab` und `list` in `src/pauk.js`), dazu `BiWi-II_Alle-Paukzettel.pdf` zum Drucken; neben der Überschrift „Kapitel“ steht jetzt „Alle“ (Alle Paukzettel, Alles ausführlich, Auftrag für NotebookLM)", "y": "Talib: „pauk zettel“"}, {"d": "2026-12-25", "a": "BiWi II", "w": "NotebookLM: statt langem Kapiteltext eine PDF mit allen Kapiteln (`BiWi-II_Alle-Kapitel.pdf`, von `tools/pdf.py`) und ein kurzer Auftrag zum Kopieren (`nlmText`, unter 500 Zeichen, je Kapitel mit Schwerpunkt); über „Für NotebookLM“ neben der Überschrift „Kapitel“", "y": "Talib: Texte waren zu lang für NotebookLM, er will eine Quelle plus kurzen Text zu Ziel und Klausur"}, {"d": "2026-12-25", "a": "BiWi II", "w": "PDFs schärfer: feste TrueType-Schnitte in `tools/schrift/` statt System- und variabler Schrift (sonst bettet Chromium Type 3 ein), genaue Buchstabenabstände (`--font-render-hinting=none`), Dateien kleiner; `tools/pdf.py` warnt bei Type 3", "y": "Talib: Auflösung wirkte nicht gut"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-26", "a": "BiWi II", "w": "Roter Faden nach Kapiteln (Muster, wartet auf Freigabe; ändert Lernprinzip 4 und 5 für BiWi II): gemischt wird nur noch, was begonnen ist (`kapSet`), neue Karten nur aus begonnenen Kapiteln, das nächste Kapitel kündigt sich als Schritt „Kapitel x beginnt“ an, sobald alle Karten der begonnenen gesehen sind (vorher hing „Neu lernen“ fest, bis alle Kreuz- und offenen Aufgaben des Kapitels bearbeitet waren); Karten und Fragen nach Kapiteln geordnet und beschriftet; neue Karten 5–10, Lektionen 1–3 und Kreuzaufgaben 2–4 je Tag, passend zu den Resttagen (`paceN`, letzte 10 Tage nur Wiederholung); „Zuordnen“ in der Kapitelansicht nur aus diesem Kapitel; `xv-04` von Kapitel 1 nach Gedächtnis verschoben; Beispiele auf c1-05, c1-23, c1-24 ohne Stoff aus späteren Kapiteln; alle 458 Karten, Kreuz- und offenen Aufgaben weiter da (IDs gleich)", "y": "Talib: nach Kapitel 1 kamen am Ende Karten zum nicht-assoziativen Lernen, dazu Fragen aus späteren Kapiteln; er will einen sauberen Faden je Kapitel"}, {"d": "2026-12-26", "a": "BiWi II, Wirtschaft II", "w": "Rechenaufgabe, Stufe Geführt: „Prüfen“ ohne Zahl sagt jetzt „Noch keine Zahl eingegeben“ (am Laptop mit Hinweis, dass man einfach lostippt); roter Rahmen verschwindet beim Tippen (`leer` in `task.js`); Kartenschatten liegt nicht mehr auf dem Knopf", "y": "Talib: roter Rahmen ohne Erklärung, unklar, was falsch ist"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Offene Aufgaben bewerten sich selbst (Muster, wartet auf Freigabe): Punkteprognose, eigener Text grün/orange/rot markiert mit Erklärung beim Antippen, je Punkt „So könnte es stehen“, Hinweis zu Länge und Fachbegriffen, Musterlösung mit hervorgehobenen Lücken, „Antwort überarbeiten“; auch in der Probeklausur; Wertung von Hand änderbar (`src/bewerten.js`, Kriterien für alle 25 Aufgaben, Test `tools/bewerten-test.js`)", "y": "Talib will direktes, faires Feedback, statt den Erwartungshorizont selbst abzuhaken"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Diktieren in Firefox ab Version 160: Firefox erkennt nur mit eigenem Sprachmodell (rund 700 MB, Rückfrage kommt von Firefox); die App prüft das jetzt vorher, lädt über `SpeechRecognition.install()`, startet nicht mehr endlos neu, nennt den Fehler und einen Weg ohne Download (Windows-Taste + H usw.); Wörter werden als Ganzes geglättet, weil Firefox sie einzeln liefert; nur mit nachgebauter Schnittstelle getestet, nicht in echtem Firefox", "y": "Talib: Download schlug fehl, Diktieren ging nicht; Politik I hat noch die alte `dictate.js`"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel für alle 12 Kapitel (je eine A4-Seite, neue Muster `tab` und `list` in `src/pauk.js`), dazu `BiWi-II_Alle-Paukzettel.pdf` zum Drucken; neben der Überschrift „Kapitel“ steht jetzt „Alle“ (Alle Paukzettel, Alles ausführlich, Auftrag für NotebookLM)", "y": "Talib: „pauk zettel“"}, {"d": "2026-12-25", "a": "BiWi II", "w": "NotebookLM: statt langem Kapiteltext eine PDF mit allen Kapiteln (`BiWi-II_Alle-Kapitel.pdf`, von `tools/pdf.py`) und ein kurzer Auftrag zum Kopieren (`nlmText`, unter 500 Zeichen, je Kapitel mit Schwerpunkt); über „Für NotebookLM“ neben der Überschrift „Kapitel“", "y": "Talib: Texte waren zu lang für NotebookLM, er will eine Quelle plus kurzen Text zu Ziel und Klausur"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -1175,7 +1175,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-26", "a": "BiWi II, Wirtschaft II", "w": "Rechenaufgabe, Stufe Geführt: „Prüfen“ ohne Zahl sagt jetzt „Noch keine Zahl eingegeben“ (am Laptop mit Hinweis, dass man einfach lostippt); roter Rahmen verschwindet beim Tippen (`leer` in `task.js`); Kartenschatten liegt nicht mehr auf dem Knopf", "y": "Talib: roter Rahmen ohne Erklärung, unklar, was falsch ist"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Offene Aufgaben bewerten sich selbst (Muster, wartet auf Freigabe): Punkteprognose, eigener Text grün/orange/rot markiert mit Erklärung beim Antippen, je Punkt „So könnte es stehen“, Hinweis zu Länge und Fachbegriffen, Musterlösung mit hervorgehobenen Lücken, „Antwort überarbeiten“; auch in der Probeklausur; Wertung von Hand änderbar (`src/bewerten.js`, Kriterien für alle 25 Aufgaben, Test `tools/bewerten-test.js`)", "y": "Talib will direktes, faires Feedback, statt den Erwartungshorizont selbst abzuhaken"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Diktieren in Firefox ab Version 160: Firefox erkennt nur mit eigenem Sprachmodell (rund 700 MB, Rückfrage kommt von Firefox); die App prüft das jetzt vorher, lädt über `SpeechRecognition.install()`, startet nicht mehr endlos neu, nennt den Fehler und einen Weg ohne Download (Windows-Taste + H usw.); Wörter werden als Ganzes geglättet, weil Firefox sie einzeln liefert; nur mit nachgebauter Schnittstelle getestet, nicht in echtem Firefox", "y": "Talib: Download schlug fehl, Diktieren ging nicht; Politik I hat noch die alte `dictate.js`"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel für alle 12 Kapitel (je eine A4-Seite, neue Muster `tab` und `list` in `src/pauk.js`), dazu `BiWi-II_Alle-Paukzettel.pdf` zum Drucken; neben der Überschrift „Kapitel“ steht jetzt „Alle“ (Alle Paukzettel, Alles ausführlich, Auftrag für NotebookLM)", "y": "Talib: „pauk zettel“"}, {"d": "2026-12-25", "a": "BiWi II", "w": "NotebookLM: statt langem Kapiteltext eine PDF mit allen Kapiteln (`BiWi-II_Alle-Kapitel.pdf`, von `tools/pdf.py`) und ein kurzer Auftrag zum Kopieren (`nlmText`, unter 500 Zeichen, je Kapitel mit Schwerpunkt); über „Für NotebookLM“ neben der Überschrift „Kapitel“", "y": "Talib: Texte waren zu lang für NotebookLM, er will eine Quelle plus kurzen Text zu Ziel und Klausur"}, {"d": "2026-12-25", "a": "BiWi II", "w": "PDFs schärfer: feste TrueType-Schnitte in `tools/schrift/` statt System- und variabler Schrift (sonst bettet Chromium Type 3 ein), genaue Buchstabenabstände (`--font-render-hinting=none`), Dateien kleiner; `tools/pdf.py` warnt bei Type 3", "y": "Talib: Auflösung wirkte nicht gut"}];
+const BRUECKE=[{"d": "2026-12-26", "a": "BiWi II", "w": "Roter Faden nach Kapiteln (Muster, wartet auf Freigabe; ändert Lernprinzip 4 und 5 für BiWi II): gemischt wird nur noch, was begonnen ist (`kapSet`), neue Karten nur aus begonnenen Kapiteln, das nächste Kapitel kündigt sich als Schritt „Kapitel x beginnt“ an, sobald alle Karten der begonnenen gesehen sind (vorher hing „Neu lernen“ fest, bis alle Kreuz- und offenen Aufgaben des Kapitels bearbeitet waren); Karten und Fragen nach Kapiteln geordnet und beschriftet; neue Karten 5–10, Lektionen 1–3 und Kreuzaufgaben 2–4 je Tag, passend zu den Resttagen (`paceN`, letzte 10 Tage nur Wiederholung); „Zuordnen“ in der Kapitelansicht nur aus diesem Kapitel; `xv-04` von Kapitel 1 nach Gedächtnis verschoben; Beispiele auf c1-05, c1-23, c1-24 ohne Stoff aus späteren Kapiteln; alle 458 Karten, Kreuz- und offenen Aufgaben weiter da (IDs gleich)", "y": "Talib: nach Kapitel 1 kamen am Ende Karten zum nicht-assoziativen Lernen, dazu Fragen aus späteren Kapiteln; er will einen sauberen Faden je Kapitel"}, {"d": "2026-12-26", "a": "BiWi II, Wirtschaft II", "w": "Rechenaufgabe, Stufe Geführt: „Prüfen“ ohne Zahl sagt jetzt „Noch keine Zahl eingegeben“ (am Laptop mit Hinweis, dass man einfach lostippt); roter Rahmen verschwindet beim Tippen (`leer` in `task.js`); Kartenschatten liegt nicht mehr auf dem Knopf", "y": "Talib: roter Rahmen ohne Erklärung, unklar, was falsch ist"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Offene Aufgaben bewerten sich selbst (Muster, wartet auf Freigabe): Punkteprognose, eigener Text grün/orange/rot markiert mit Erklärung beim Antippen, je Punkt „So könnte es stehen“, Hinweis zu Länge und Fachbegriffen, Musterlösung mit hervorgehobenen Lücken, „Antwort überarbeiten“; auch in der Probeklausur; Wertung von Hand änderbar (`src/bewerten.js`, Kriterien für alle 25 Aufgaben, Test `tools/bewerten-test.js`)", "y": "Talib will direktes, faires Feedback, statt den Erwartungshorizont selbst abzuhaken"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Diktieren in Firefox ab Version 160: Firefox erkennt nur mit eigenem Sprachmodell (rund 700 MB, Rückfrage kommt von Firefox); die App prüft das jetzt vorher, lädt über `SpeechRecognition.install()`, startet nicht mehr endlos neu, nennt den Fehler und einen Weg ohne Download (Windows-Taste + H usw.); Wörter werden als Ganzes geglättet, weil Firefox sie einzeln liefert; nur mit nachgebauter Schnittstelle getestet, nicht in echtem Firefox", "y": "Talib: Download schlug fehl, Diktieren ging nicht; Politik I hat noch die alte `dictate.js`"}, {"d": "2026-12-25", "a": "BiWi II", "w": "Paukzettel für alle 12 Kapitel (je eine A4-Seite, neue Muster `tab` und `list` in `src/pauk.js`), dazu `BiWi-II_Alle-Paukzettel.pdf` zum Drucken; neben der Überschrift „Kapitel“ steht jetzt „Alle“ (Alle Paukzettel, Alles ausführlich, Auftrag für NotebookLM)", "y": "Talib: „pauk zettel“"}, {"d": "2026-12-25", "a": "BiWi II", "w": "NotebookLM: statt langem Kapiteltext eine PDF mit allen Kapiteln (`BiWi-II_Alle-Kapitel.pdf`, von `tools/pdf.py`) und ein kurzer Auftrag zum Kopieren (`nlmText`, unter 500 Zeichen, je Kapitel mit Schwerpunkt); über „Für NotebookLM“ neben der Überschrift „Kapitel“", "y": "Talib: Texte waren zu lang für NotebookLM, er will eine Quelle plus kurzen Text zu Ziel und Klausur"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -1708,7 +1708,7 @@ function renderChapter(){
   if($("#mG")) $("#mG").onclick=()=>openGraph(n,Math.max(0,G.findIndex(x=>!(state.graphs||{})[x.id])));
   if($("#mX")) $("#mX").onclick=()=>openKreuz(n);
   if($("#mS")) $("#mS").onclick=()=>go("sym");
-  if($("#mZ")) $("#mZ").onclick=()=>openWho(8);
+  if($("#mZ")) $("#mZ").onclick=()=>openWho(8,n);
   if($("#mW")) $("#mW").onclick=()=>openKurz(n);
   document.querySelectorAll(".titem[data-i]").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.i));
 }
@@ -1727,7 +1727,7 @@ function renderLesson(){
     <div class="block"><h3>Kurz prüfen</h3>${x.check.map((c,j)=>qBlock(c,j,cur.ans[j],cur.shown[j],j===0)).join("")}</div>
     <div class="lnav">
       ${cur.li>0?`<button class="btn ghost" id="prev">← Vorherige</button>`:"<span></span>"}
-      ${allAns&&inSess?sessBtn():allAns?(cur.li<L.length-1?`<button class="btn" id="next">Nächste Lektion →</button>`:`<button class="btn" id="fin">Kapitel-Übersicht</button>`):`<span class="small muted">Beantworte die Fragen, dann geht es weiter.</span>`}
+      ${allAns&&inSess?`<span class="row">${cur.li<L.length-1?`<button class="btn ghost" id="next">Noch eine Lektion</button>`:""}${sessBtn()}</span>`:allAns?(cur.li<L.length-1?`<button class="btn" id="next">Nächste Lektion →</button>`:`<button class="btn" id="fin">Kapitel-Übersicht</button>`):`<span class="small muted">Beantworte die Fragen, dann geht es weiter.</span>`}
     </div>`;
   bindCrumb(()=>go("chapter"));
   const keep=f=>{ const y=window.scrollY; f(); renderLesson(); window.scrollTo(0,y); };
@@ -1796,7 +1796,11 @@ const INTERVAL=[0,0,1,3,7,16];   // Tage bis zur nächsten Abfrage je Fach; Fach
 const dayStart=(t=Date.now())=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
 const isSeen=id=>!!(state.box||{})[id];
 const isDue=id=>isSeen(id) && ((state.due||{})[id]||0)<=Date.now();
-function dueCards(n){ return allCards(n).filter(x=>isDue(x.id)).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
+/* Roter Faden (26.12.): Alles Gemischte (Tageseinheit, Üben) nimmt nur begonnene Kapitel. Begonnen heißt: mindestens eine
+   Lektion gelesen oder drei Karten gesehen; das erste Kapitel gilt immer. Einzelne früher gesehene Karten öffnen kein Kapitel. */
+function kapSet(){ return new Set(CHAPTERS.filter((ch,i)=>LESSONS[ch.n]&&(i===0||LESSONS[ch.n].some(x=>lessonState(x.id))||(CARDS[ch.n]||[]).filter(x=>isSeen(x.id)).length>=3)).map(ch=>ch.n)); }
+const kapPos=n=>{ const i=CHAPTERS.findIndex(c=>c.n===n); return i<0?99:i; };
+function dueCards(n){ const S=n?null:kapSet(); return allCards(n).filter(x=>isDue(x.id)&&(!S||!cardChapter(x.id)||S.has(cardChapter(x.id).n))).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
 function openCards(n,free,deck){ cur.cardCh=n; cur.free=!!free; cur.deck=deck?deck.slice():(free?buildDeck(n):buildDueDeck(n)); cur.ci=0; cur.flip=false; cur.right=0; cur.unsure=0; cur.typed=""; cur.tyOpen=false; cur.hist=[]; cur.requeued={}; cur.n0=cur.deck.length;
   cur.intro={}; cur.introDone={}; if(!cur.free) cur.deck.forEach(c=>{ if(!isSeen(c.id)) cur.intro[c.id]=true; }); go("cards"); }
 const deckLabel=n=>DECK_NAME[n]?"Zeichen":n?"Kapitel "+kapNo(n):"Üben";
@@ -1853,7 +1857,7 @@ function renderCards(){
     bindCrumb(()=>deckBack(n)); if($("#again")) $("#again").onclick=()=>openCards(n); if($("#free")) $("#free").onclick=()=>openCards(n,true); if($("#out")) $("#out").onclick=()=>deckBack(n); return;
   }
   const c=D[cur.ci], b=cardBox(c.id), ch=cardChapter(c.id), sym=/^[sr]-/.test(c.id);
-  const ctx=CARD_CTX[c.id]||(ch?ch.title:"");
+  const ctx=(!n&&ch?`Kapitel ${kapNo(ch.n)} · `:"")+(CARD_CTX[c.id]||(ch?ch.title:""));
   const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
   $("#app").innerHTML=`
     <div class="row between ctop"><p class="eyebrow" style="margin:0">${(k=>`${k.lab} ${k.i+1} von ${k.n}`)(cardCount())}${cur.free?" · freiwillig":isIntro(c)?` <span class="lvnew">neu · kennenlernen</span>`:isSeen(c.id)?lvlDots(b):(cur.introDone||{})[c.id]?"":` <span class="lvnew">neu</span>`}</p><span class="crt">${cur.hist.length?`<button class="cundo" id="cprev" aria-label="Eine Karte zurück" title="Eine Karte zurück"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Zurück</span></button>`:""}</span></div>
@@ -1964,24 +1968,24 @@ function renderGraph(){
 
 /* ================= Üben (kapitelübergreifend) ================= */
 function renderPractice(){
-  const ready=CHAPTERS.filter(c=>LESSONS[c.n]).map(c=>c.n);
+  const S=kapSet(), ready=CHAPTERS.filter(c=>S.has(c.n)).map(c=>c.n), kr=kreuzOf(0).filter(x=>S.has(x.ch)), kz=kurzOf(0).filter(x=>S.has(x.ch));
   $("#app").innerHTML=`<p class="eyebrow">Wiederholen</p><h1>Üben</h1>
-    <p class="muted">Gemischt aus allen fertigen Kapiteln (1–${ready.length}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
+    <p class="muted">Gemischt aus den Kapiteln, die du schon begonnen hast (${ready.map(kapNo).join(", ")}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
     <div class="block"><div class="modes">
       <button class="mode" id="pK"><span class="t">Fällige Karten</span><span class="n">${dueCards(0).length} fällig</span><span class="d">Alle Karten, die heute dran sind. Neue Karten lernst du im jeweiligen Kapitel.</span></button>
       <button class="mode" id="pR"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Die Fragen aus den Lektionen kommen mit wachsendem Abstand wieder. Erst selbst überlegen, dann die Auswahl.</span></button>
-      <button class="mode" id="pKr"><span class="t">Kreuzaufgaben gemischt</span><span class="n">${kzDue().length} fällig · ${kreuzOf(0).filter(x=>(kzStat(x.id)||{}).best===4).length}/${kreuzOf(0).length} fehlerfrei</span><span class="d">Fünf Aufgaben wie ein Klausurblock, bevorzugt fällige und solche mit Fehlern.</span></button>
-      <button class="mode" id="pW"><span class="t">Zuordnen</span><span class="d">Beispiele aus Schule und Alltag der richtigen Lernform zuordnen. Verwechselte kommen öfter.</span></button>
+      <button class="mode" id="pKr"><span class="t">Kreuzaufgaben gemischt</span><span class="n">${kzDue().length} fällig · ${kr.filter(x=>(kzStat(x.id)||{}).best===4).length}/${kr.length} fehlerfrei</span><span class="d">Fünf Aufgaben wie ein Klausurblock, bevorzugt fällige und solche mit Fehlern.</span></button>
+      ${ready.some(k=>Object.values(WHO_SETS).some(s=>s.kap===k))?`<button class="mode" id="pW"><span class="t">Zuordnen</span><span class="d">Beispiele aus Schule und Alltag der richtigen Lernform zuordnen. Verwechselte kommen öfter.</span></button>`:""}
       <button class="mode" id="pS"><span class="t">Zeichen und Formeln</span><span class="n">${dueCards("sym").length+dueCards("symr").length} fällig</span><span class="d">Was bedeuten z, σ, PR oder cumf? Mit Mini-Beispielen und Lexikon zum Nachschlagen.</span></button>
       <button class="mode" id="pC"><span class="t">Rechnen gemischt</span><span class="d">Wechselnde Aufgabentypen, bevorzugt was dir schwerfällt.</span></button>
       <button class="mode" id="pL"><span class="t">Alle Rechenaufgaben</span><span class="d">Einzelne Typen gezielt üben.</span></button>
-      <button class="mode" id="pKz"><span class="t">Offene Aufgaben schreiben</span><span class="n">${kurzOf(0).filter(x=>kurzScore(x.id)).length}/${kurzOf(0).length}</span><span class="d">Antwort tippen wie am PC in der Klausur, sofort Punkte, Markierungen und Verbesserungen.</span></button>
-      <button class="mode" id="pX"><span class="t">Probeklausur</span><span class="n">${state.examRun?"läuft":(state.exams||[]).length+"×"}</span><span class="d">Im Format der Klausur WiSe 24/25 mit Timer, jedes Mal neu zusammengestellt.</span></button>
+      <button class="mode" id="pKz"><span class="t">Offene Aufgaben schreiben</span><span class="n">${kz.filter(x=>kurzScore(x.id)).length}/${kz.length}</span><span class="d">Antwort tippen wie am PC in der Klausur, sofort Punkte, Markierungen und Verbesserungen.</span></button>
+      <button class="mode" id="pX"><span class="t">Probeklausur</span><span class="n">${state.examRun?"läuft":(state.exams||[]).length+"×"}</span><span class="d">Im Format der Klausur WiSe 24/25 mit Timer, aus allen Kapiteln, jedes Mal neu zusammengestellt.</span></button>
     </div></div>`;
   $("#pK").onclick=()=>openCards(0);
   $("#pR").onclick=()=>openRecall();
   $("#pKr").onclick=()=>openKreuz(0);
-  $("#pW").onclick=()=>openWho(8);
+  if($("#pW")) $("#pW").onclick=()=>openWho(8);
   $("#pS").onclick=()=>go("sym");
   $("#pC").onclick=()=>startTask(recommend(),true);
   $("#pL").onclick=()=>{ cur.calcCh=0; go("calc"); };
@@ -1990,7 +1994,7 @@ function renderPractice(){
 }
 function calcTypes(n){ return n? (CALC[n]||[]) : [...new Set(Object.values(CALC).flat())]; }
 function recommend(){
-  const T=calcTypes(0), started=T.filter(t=>state.hist[t]&&state.hist[t].n);
+  const S=kapSet(), A=CHAPTERS.filter(c=>S.has(c.n)).flatMap(c=>calcTypes(c.n)), T=A.length?[...new Set(A)]:calcTypes(0), started=T.filter(t=>state.hist[t]&&state.hist[t].n);
   const fresh=T.find(t=>!started.includes(t)), weak=started.filter(t=>acc(t)<.7).sort((a,b)=>acc(a)-acc(b))[0];
   return weak||fresh||T[Math.floor(Math.random()*T.length)];
 }
@@ -2544,9 +2548,9 @@ const kzStat=id=>(state.kreuz||{})[id];
 function kzPoints(item,ans,gs){ const right=item.s.filter((st,j)=>ans[j]===st[1]&&!(gs&&gs[j])).length; return right+(right===3?1:0); }
 /* Wiederholung mit Abstand: 4 Punkte schiebt die Aufgabe weiter nach hinten (1, 3, 7, 16, 35 Tage), sonst morgen wieder */
 function kzDueAt(id){ const s=kzStat(id); if(!s) return null; return s.due||dayStart(s.t)+(s.p===4?3:1)*864e5; }
-const kzDue=()=>kreuzOf(0).filter(x=>{ const d=kzDueAt(x.id); return d!=null&&d<=Date.now(); });
+const kzDue=()=>{ const S=kapSet(); return kreuzOf(0).filter(x=>{ if(!S.has(x.ch)) return false; const d=kzDueAt(x.id); return d!=null&&d<=Date.now(); }); };
 function pickKreuz(n,k){
-  const pool=kreuzOf(n).slice(), out=[], now=Date.now();
+  const S=n?null:kapSet(), pool=kreuzOf(n).filter(x=>!S||S.has(x.ch)), out=[], now=Date.now();
   while(out.length<Math.min(k,pool.length)){
     const w=pool.map(x=>{ const s=kzStat(x.id); if(!s) return 5; const due=kzDueAt(x.id)<=now; return s.p<4?(due?7:3):(due?5:.5); });
     let q=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ q-=w[i]; if(q<=0) break; }
@@ -3076,7 +3080,7 @@ function solHTML(m){
 /* ---------- Schreiben üben ---------- */
 const kurzOf=n=>n? KURZ.filter(x=>x.ch===n) : KURZ.filter(x=>LESSONS[x.ch]);
 function kurzScore(id){ return (state.kurz||{})[id]; }
-function pickKurz(n){ const L=kurzOf(n); const w=L.map(x=>{ const s=kurzScore(x.id); return !s?4:(s.p<s.max?3:1); }); let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<L.length;i++){ r-=w[i]; if(r<=0) break; } return L[Math.min(i,L.length-1)]; }
+function pickKurz(n){ const S=n?null:kapSet(), L=kurzOf(n).filter(x=>!S||S.has(x.ch)); const w=L.map(x=>{ const s=kurzScore(x.id); return !s?4:(s.p<s.max?3:1); }); let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<L.length;i++){ r-=w[i]; if(r<=0) break; } return L[Math.min(i,L.length-1)]; }
 function openKurz(n){ n=n||0; cur.kzn=n; cur.kz=pickKurz(n); cur.kzph="schreiben"; cur.kzt=""; cur.kzB=null; cur.kzV=null; cur.kzAlt=null; go("kurz"); }
 /* Seit 26.12.: Die App bewertet selbst (bewerten.js): Prognose, markierter Text, was fehlt, Musterlösung mit den Lücken.
    cur.kzB = Ergebnis des Bewerters, cur.kzV = Werte je Punkt (0, 0,5, 1), von Hand änderbar. */
@@ -3304,7 +3308,7 @@ CARDS[1]=[
  {id:"c1-02", f:"Drei Bestandteile eines operationalisierten Lernziels", b:"beobachtbare Verhaltensweisen\nBedingungen, unter denen das Verhalten überprüft wird (worauf, in welcher Zeit …)\nBewertungsmaßstab für die Zielerreichung\nBeispiel: „Nennt (Verhalten) ohne Buch in 5 Minuten (Bedingung) mindestens drei der vier Ziele der Psychologie (Maßstab).“"},
  {id:"c1-03", f:"Die sechs Lernzielstufen nach Bloom (1956)", b:"1. Wissen / Erinnerung (Remembering)\n2. Verständnis (Comprehending)\n3. Anwendung (Applying)\n4. Analyse (Analyzing)\n5. Synthese (Synthesizing)\n6. Bewertung (Evaluating)"},
  {id:"c1-04", f:"Kompetenz nach Weinert (2001)", b:"Können: verfügbare oder erlernbare kognitive Fähigkeiten und Fertigkeiten, um Probleme zu lösen\nWollen: motivationale, volitionale (willensbezogene) und soziale Bereitschaft\nWozu: die Lösungen in variablen Situationen erfolgreich und verantwortungsvoll nutzen"},
- {id:"c1-05", f:"Drei Bestandteile von Kompetenz", b:"Wissen (verstehen)\nFertigkeiten (können)\nmotivationale Orientierungen und Emotionen (wollen)\nBeispiel: Du weißt, was Verstärkung ist (Wissen), kannst Lob gezielt einsetzen (Fertigkeit) und willst es im Unterricht auch tun (Wollen)."},
+ {id:"c1-05", f:"Drei Bestandteile von Kompetenz", b:"Wissen (verstehen)\nFertigkeiten (können)\nmotivationale Orientierungen und Emotionen (wollen)\nBeispiel: Du weißt, was ein gutes Lernziel ausmacht (Wissen), kannst eines für deine Stunde formulieren (Fertigkeit) und willst auch damit arbeiten (Wollen)."},
  {id:"c1-06", f:"Kompetenz vs. Performanz", b:"Kompetenz: die Voraussetzung (Disposition) für Handeln.\nPerformanz: das tatsächlich gezeigte Handeln (z. B. die Klausurleistung an einem bestimmten Tag)."},
  {id:"c1-07", f:"Vier Teile der Handlungskompetenz (KMK, 1999)", b:"Sachkompetenz (Fachwissen, Methodenkenntnis)\nMethodenkompetenz (selbstständig arbeiten, Transfer, Wissenslücken erkennen)\nSozialkompetenz (kommunizieren, Perspektivwechsel)\nSelbstkompetenz (Verantwortung, Selbstkritik, Berufsethos)"},
  {id:"c1-08", f:"Noticing und Reasoning (Seidel, 2022)", b:"Noticing: Aufmerksamkeit gezielt auf lernrelevante Ereignisse im Klassenraum richten.\nReasoning: das Wahrgenommene auf Basis von Fachwissen deuten und erklären.\nBeispiel: Ein Schüler schaut ständig aus dem Fenster. Noticing: Du bemerkst es als lernrelevant. Reasoning: Du deutest es mit Fachwissen, etwa als Überforderung."},
@@ -4371,7 +4375,7 @@ KREUZ.push(
   ["Sowohl im KZG als auch im LZG wird Vergessen auch mit Interferenz erklärt.", true, "KZG: Waugh & Norman (1965); LZG: Interferenzphänomene."],
   ["Im KZG gilt nach Waugh & Norman (1965) Spurenzerfall als wahrscheinlichste Ursache des Vergessens.", false, "Waugh & Norman: eher <b>Interferenz</b>. Spurenverlust über die Zeit vertreten Peterson & Peterson (1959)."],
   ["Kontextfluktuation erklärt das Vergessen im sensorischen Gedächtnis.", false, "Kontextfluktuation ist ein Mechanismus im <b>LZG</b>; sensorisch zerfallen nicht beachtete Spuren."]]},
- {id:"xv-04", ch:1, stem:"Für Konstrukte in der Lern- und Gedächtnispsychologie gilt:", s:[
+ {id:"xv-04", ch:2, stem:"Für Konstrukte in der Lern- und Gedächtnispsychologie gilt:", s:[
   ["Die Selbstwirksamkeitserwartung ist ein proximales Merkmal, weil sie direkt beobachtbar ist.", false, "Sie ist ein Konstrukt, also <b>distal</b>; beobachtbar sind nur Indikatoren."],
   ["Auch das Kurzzeitgedächtnis ist ein psychologisches Konstrukt.", true, "Die Folie spricht ausdrücklich vom „Konstrukt: Kurzzeitgedächtnis“."],
   ["Lernen lässt sich direkt beobachten, ein Verhaltenspotenzial dagegen nur erschließen.", false, "Auch Lernen wird nur aus Verhaltensänderungen <b>erschlossen</b>."]]}
@@ -4380,8 +4384,8 @@ KREUZ.push(
 /* Karten zu Bild- und Grafikfolien (Ergänzung) und zu bisher ungeübten Kernaussagen */
 CARDS[1].push(
  {id:"c1-21", erg:true, f:"Seidel (2022): Aus welchen drei Blöcken besteht das Modell?", b:"1. Professionelle Wissensbestände & Dispositionen\n2. Professionelle Unterrichtswahrnehmung (Noticing, Reasoning)\n3. Professionsbezogene Anforderungssituationen (Routine- und Problemsituationen)\nDie Vorlesung will Block 1 und 2 aufbauen (auf der Folie rot umkreist)."},
- {id:"c1-23", erg:true, f:"Seidel (2022): Welche drei Arten von Wissensbeständen & Dispositionen gibt es?", b:"Kognitiv: Fachwissen, fachdidaktisches und pädagogisch-psychologisches Wissen\nMetakognitiv: Selbst-Monitoring, Zeitmanagement\nMotivational-affektiv: Motivation, Selbstwirksamkeit\nBeispiel: Du weißt, wie Verstärkung wirkt (kognitiv), merkst, dass du zu lange erklärst (metakognitiv), und traust dir die schwierige Klasse zu (motivational-affektiv)."},
- {id:"c1-24", erg:true, f:"Seidel (2022): Was bedeuten die Pfeile „bestimmen“ und „formen“?", b:"Bestimmen: Dein Wissen lenkt, was du im Unterricht wahrnimmst und wie du in Situationen handelst.\nFormen: Erfahrungen aus Routine- und Problemsituationen verändern dein Wissen zurück.\nBeispiel: Mit Wissen über operantes Lernen bemerkst du, dass ein Schüler fürs Stören Aufmerksamkeit bekommt (bestimmen). Klappt das Ignorieren, festigt das dein Wissen (formen)."},
+ {id:"c1-23", erg:true, f:"Seidel (2022): Welche drei Arten von Wissensbeständen & Dispositionen gibt es?", b:"Kognitiv: Fachwissen, fachdidaktisches und pädagogisch-psychologisches Wissen\nMetakognitiv: Selbst-Monitoring, Zeitmanagement\nMotivational-affektiv: Motivation, Selbstwirksamkeit\nBeispiel: Du weißt, wie man Lernziele formuliert (kognitiv), merkst, dass du zu lange erklärst (metakognitiv), und traust dir die schwierige Klasse zu (motivational-affektiv)."},
+ {id:"c1-24", erg:true, f:"Seidel (2022): Was bedeuten die Pfeile „bestimmen“ und „formen“?", b:"Bestimmen: Dein Wissen lenkt, was du im Unterricht wahrnimmst und wie du in Situationen handelst.\nFormen: Erfahrungen aus Routine- und Problemsituationen verändern dein Wissen zurück.\nBeispiel: Du kennst den Unterschied zwischen Kompetenz und Performanz und bemerkst, dass ein stiller Schüler mehr kann, als er zeigt (bestimmen). Bestätigt ein Gespräch das, festigt es dein Wissen (formen)."},
  {id:"c1-22", erg:true, f:"Phrenologie-Foto (Sitzung 1 und 2): Wofür steht es?", b:"Ein Mann vermisst mit einem Gerät den Schädel einer Person.\nDie Phrenologie wollte geistige Eigenschaften an Schädelformen ablesen, als säßen sie als Organe im Kopf.\nLehre für die Klausur: Konstrukte sind Erklärungszugänge, keine realen, lokalisierbaren Dinge."}
 );
 CARDS[9].push(
@@ -5739,7 +5743,7 @@ function renderRecall(){
   const q=L[R.i], c=q.c, ch=CHAPTERS.find(x=>x.n===q.n), a=R.ans, done=a!==undefined; if(!done) R.st0=qInfo(q.id); const st=R.st0;
   const ok=done&&a===c.a, why=done&&a>=0&&c.w&&c.w[a];
   qcRender({
-    eye:`${cur.mx?"Verständnisfrage":`Frage ${R.i+1} von ${L.length}`}${st?lvlDots(st.b):` <span class="lvnew">neu</span>`}`,
+    eye:`${cur.mx?`Verständnisfrage · Kap. ${kapNo(q.n)}`:`Frage ${R.i+1} von ${L.length}`}${st?lvlDots(st.b):` <span class="lvnew">neu</span>`}`,
     ctx:`${ch.title} · ${q.lt}`, front:inl(c.q),
     phase:done?"done":R.shown?"open":"front", idk:true,
     opts:c.o.map((l,k)=>({k:String(k),l})),
@@ -5918,26 +5922,27 @@ function whoOptions(x){
   return shuffle([x.s].concat(shuffle(pool).slice(0,3)));
 }
 /* Auswahl: neue Beispiele und verwechselte kommen öfter */
-function whoPick(n){
-  const st=state.who||{}, pool=WHO.filter(x=>LESSONS[WHO_SETS[x.set].kap]), out=[];
+function whoPick(n,kap){
+  const st=state.who||{}, S=kap?new Set([kap]):kapSet(), pool=WHO.filter(x=>S.has(WHO_SETS[x.set].kap)), out=[];
   const w=pool.map(x=>{ const h=st[x.id]; return !h?3 : h.last?1:4; });
   while(out.length<Math.min(n,pool.length)){ let q=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ q-=w[i]; if(q<=0) break; } i=Math.min(i,pool.length-1); out.push(pool.splice(i,1)[0]); w.splice(i,1); }
   return out;
 }
-function openWho(n){ cur.mx=null; cur.wh={list:whoPick(n||8).map(x=>({x,o:whoOptions(x)})), i:0, a:null, right:0}; go("who"); }
+function openWho(n,kap){ cur.mx=null; cur.wh={kap:kap||0, list:whoPick(n||8,kap).map(x=>({x,o:whoOptions(x)})), i:0, a:null, right:0}; go("who"); }
 function renderWho(){
   const W=cur.wh, L=W.list;
   if(W.i>=L.length&&cur.mx) return mixNext(W.right>0);
   if(W.i>=L.length){
-    $("#app").innerHTML=`${backTo("Üben")}<h1>Runde geschafft</h1><div class="block"><p>${W.right} von ${L.length} richtig zugeordnet.</p>
+    const kap=W.kap, out=()=>{ if(kap){ cur.ch=kap; go("chapter"); } else go("practice"); };
+    $("#app").innerHTML=`${backTo(kap?"Kapitel "+kapNo(kap):"Üben")}<h1>Runde geschafft</h1><div class="block"><p>${W.right} von ${L.length} richtig zugeordnet.</p>
       <p class="small muted">Falsch zugeordnete Beispiele kommen in den nächsten Runden häufiger.</p>
       <div class="row">${sess?sessBtn():`<button class="btn" id="wAgain">Neue Runde</button><button class="btn ghost" id="wOut">Fertig</button>`}</div></div>`;
-    bindCrumb(()=>go("practice")); if($("#wAgain")) $("#wAgain").onclick=()=>openWho(8); if($("#wOut")) $("#wOut").onclick=()=>go("practice"); return;
+    bindCrumb(out); if($("#wAgain")) $("#wAgain").onclick=()=>openWho(8,kap); if($("#wOut")) $("#wOut").onclick=out; return;
   }
   /* Zuordnen als Auswahlkarte: Beispiel auf der Karte, Kategorien darunter, Urteil auf der Karte, weiter mit Tippen oder Wischen */
   const {x,o}=L[W.i], S=WHO_SETS[x.set], C=S.cats, done=W.a!==null, ok=done&&W.a===x.s;
   qcRender({
-    eye:`Zuordnen · ${S.t}${cur.mx?"":` · ${W.i+1} von ${L.length}`}`, stem:S.q,
+    eye:`Zuordnen · ${cur.mx?`Kap. ${kapNo(S.kap)} · `:""}${S.t}${cur.mx?"":` · ${W.i+1} von ${L.length}`}`, stem:S.q,
     front:inl(x.t), phase:done?"done":"open",
     opts:o.map(k=>({k,l:C[k]})), hint:S.hint,
     ok:!done?undefined:ok,
@@ -5956,31 +5961,44 @@ function renderWho(){
    Gemischtes Üben (Interleaving) und Abstände (Spacing), ohne dass du selbst planen musst. */
 let sess=null;
 const dayIndex=()=>Math.floor(dayStart()/864e5);
-/* Neue Karten (03.12.): erst aus Kapiteln mit gelesener Lektion, sonst in der Reihenfolge der Vorlesung (Sitzung 1–10),
-   dann die übrigen Kapitel. Neue Karten zeigen sich zuerst zum Kennenlernen (views.js), Lesen vorher ist nicht nötig. */
-const FRESH_ORDER=CHAPTERS.map(c=>c.n);   /* CHAPTERS steht seit 25.12. selbst in Vorlesungsreihenfolge */
-function freshChapter(){ const has=n=>(CARDS[n]||[]).some(x=>!isSeen(x.id));
-  for(const ch of CHAPTERS){ const L=LESSONS[ch.n]||[]; if(L.some(x=>lessonState(x.id)) && has(ch.n)) return ch.n; }
-  for(const n of FRESH_ORDER) if(has(n)) return n; return 0; }
+/* Roter Faden (26.12.): Neue Karten kommen nur aus begonnenen Kapiteln (kapSet in views.js), nie still aus dem nächsten.
+   Ist ein Kapitel durch, beginnt das nächste mit Schritt „Neu lernen“, danach kommen dessen Karten. */
+function freshChapter(){ const S=kapSet(); const c=CHAPTERS.find(ch=>S.has(ch.n)&&(CARDS[ch.n]||[]).some(x=>!isSeen(x.id))); return c?c.n:0; }
+/* Tempo bis zur Klausur: ungesehene Karten bzw. Lektionen auf die Tage verteilen, die letzten 10 Tage bleiben für Wiederholung */
+const paceN=(offen,min,max)=>{ const d=examDaysLeft(); return Math.min(max,Math.max(min,d==null?min:Math.ceil(offen/Math.max(1,d-10)))); };
+const isRead=c=>{ const r=lessonFor(c); return !r||!!lessonState(LESSONS[r.n][r.i].id); };
+/* Nächste Lektion der Reihe nach; ein neues Kapitel erst, wenn alle Karten der begonnenen gesehen sind (oder heute dran sind) */
+function nextLesson(nFresh){ const S=kapSet();
+  for(const ch of CHAPTERS){ const L=LESSONS[ch.n]; if(!L) continue; const i=L.findIndex(x=>!lessonState(x.id)); if(i<0) continue;
+    const neu=!S.has(ch.n)||!L.some(x=>lessonState(x.id));
+    if(neu&&CHAPTERS.slice(0,kapPos(ch.n)).filter(c=>S.has(c.n)).reduce((a,c)=>a+(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length,0)>nFresh) return null;
+    return {n:ch.n, i, neu, t:L[i].t, left:L.length-i}; }
+  return null; }
 /* Höchstens vier Schritte (23.11.): 1 Karten (fällige und neue zusammen), 2 Fragen (Verständnisfragen,
    Kreuzaufgaben und Zuordnen gemischt, alle als Auswahlkarten), 3 abwechselnd offene Aufgabe oder Rechenaufgabe,
    4 Neu lernen, wenn eine Lektion ansteht. */
 function planToday(){
-  const S=[], due=dueCards(0).slice(0,20), n=due.length<25?freshChapter():0, fresh=n?allCards(n).filter(x=>!isSeen(x.id)).slice(0,5):[];
-  if(due.length||fresh.length) S.push({k:"cards", deck:due.concat(fresh), t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round((due.length+fresh.length)*.4))});
-  const mx=mixPlan(); if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen wie in der Klausur gemischt`, min:Math.max(3,Math.round(mx.length*.6))});
-  const rot=dayIndex()%2;
-  if(rot===0&&calcTypes(0).length) S.push({k:"calc", t:"Rechenaufgabe", d:"Diagnostik, bevorzugt was dir schwerfällt", min:5});
-  else if(kurzOf(0).length) S.push({k:"kurz", t:"Offene Aufgabe", d:"tippen wie in der Klausur am PC", min:6});
-  const nx=nextStep(); if(/Theorie/.test(nx.label)) S.push({k:"lesson", t:"Neu lernen", d:nx.title, min:5, go:nx.go});
+  const S=[], due=dueCards(0).slice(0,20), n=freshChapter(), offen=CHAPTERS.reduce((a,c)=>a+(LESSONS[c.n]?(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length:0),0),
+    neu=n?allCards(n).filter(x=>!isSeen(x.id)):[], fresh=neu.filter(isRead).concat(neu.filter(c=>!isRead(c))).slice(0,paceN(offen,5,10));
+  /* Wiederholung nach Kapiteln geordnet, danach die neuen Karten des aktuellen Kapitels */
+  const kp=c=>{ const h=cardChapter(c.id); return h?kapPos(h.n):99; }; due.sort((a,b)=>kp(a)-kp(b));
+  if(due.length||fresh.length) S.push({k:"cards", deck:due.concat(fresh), t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu aus Kapitel ${kapNo(n)}`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round((due.length+fresh.length)*.4))});
+  const mx=mixPlan(); if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen aus ${mxKap(mx)}`, min:Math.max(3,Math.round(mx.length*.6))});
+  const rot=dayIndex()%2, S0=kapSet();
+  if(rot===0&&CHAPTERS.some(c=>S0.has(c.n)&&calcTypes(c.n).length)) S.push({k:"calc", t:"Rechenaufgabe", d:"Diagnostik, bevorzugt was dir schwerfällt", min:5});
+  else if(kurzOf(0).some(x=>S0.has(x.ch))) S.push({k:"kurz", t:"Offene Aufgabe", d:"tippen wie in der Klausur am PC", min:6});
+  const nl=nextLesson(fresh.length); if(nl){ const L0=CHAPTERS.reduce((a,c)=>a+(LESSONS[c.n]||[]).filter(x=>!lessonState(x.id)).length,0), z=Math.min(nl.left,paceN(L0,1,3));
+    S.push({k:"lesson", t:nl.neu?`Kapitel ${kapNo(nl.n)} beginnt`:"Neu lernen", d:`${nl.neu?"":`Kapitel ${kapNo(nl.n)} · `}${nl.t}${z>1?` · am besten ${z} Lektionen`:""}`, min:5*z, go:()=>openLesson(nl.n,nl.i)}); }
   return S;
 }
 /* Fragenmix: fällige Verständnisfragen, Kreuzaufgaben und Zuordnen, verzahnt (Interleaving) */
 function mixPlan(){
-  const q=qDue().slice(0,5).map(x=>({t:"q",q:x})), k=kreuzOf(0).length?pickKreuz(0,2).map(x=>({t:"k",id:x.id})):[], w=whoPick(3).map(x=>({t:"w",x,o:whoOptions(x)}));
+  const q=qDue().slice(0,5).map(x=>({t:"q",q:x})), w=whoPick(3).map(x=>({t:"w",x,o:whoOptions(x)})), nk=paceN(kreuzOf(0).filter(x=>!kzStat(x.id)).length,2,4), k=pickKreuz(0,w.length?nk:Math.max(3,nk)).map(x=>({t:"k",id:x.id}));
   const out=[], parts=[q,k,w]; while(parts.some(p=>p.length)) for(const p of parts) if(p.length) out.push(p.shift());
-  return out;
+  return out.sort((a,b)=>kapPos(mxN(a))-kapPos(mxN(b)));   /* nach Kapiteln geordnet, innerhalb eines Kapitels gemischt */
 }
+const mxN=e=>e.t==="q"?e.q.n:e.t==="k"?KREUZ.find(x=>x.id===e.id).ch:WHO_SETS[e.x.set].kap;
+function mxKap(L){ const K=[...new Set(L.map(mxN))].map(kapNo).sort((a,b)=>a-b); return K.length>1?`den Kapiteln ${K.slice(0,-1).join(", ")} und ${K[K.length-1]}`:`Kapitel ${K[0]}`; }
 function openMix(list){ cur.mx={list, i:0, right:0, n:0}; mixShow(); }
 function mixShow(){ const M=cur.mx, e=M.list[M.i];
   if(!e) return mixDone();
@@ -6428,7 +6446,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="a09a456a83a7", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="d96c2dd0690b", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }

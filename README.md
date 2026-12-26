@@ -46,7 +46,7 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 | `symbols.js` | Zeichen der Diagnostik-Statistik: Karten in beide Richtungen und Lexikon |
 | `recall.js` | Verständnisfragen: erst abrufen, dann Auswahl; Rückmeldung je falscher Option (`w`); eigener Wiederholungsplan (`state.qbox`) |
 | `who.js` | Zuordnen: Beispiele dem richtigen Begriff zuordnen (Lernformen, operante Konsequenzen, Gedächtnissysteme, Vergessen, exekutive Kontrolle, Phasen nach Pintrich) |
-| `session.js` | Tägliche Einheit „Heute“ mit Schrittleiste |
+| `session.js` | Tägliche Einheit „Heute“ mit Schrittleiste; folgt den begonnenen Kapiteln (`kapSet`, `nextLesson`, `paceN`) |
 | `plan.js` | Klausurtermin (Vorgabe 17.02.2027), Probeklausur-Plan, Schwachstellen |
 | `bewerten.js` | Automatische Bewertung der offenen Aufgaben: Kriterien (`RUBRIK`), Punkteprognose, Markierungen |
 | `exam.js` | Offene Aufgaben (Schreiben, Rückmeldung, Überarbeiten) und Probeklausur mit Timer |

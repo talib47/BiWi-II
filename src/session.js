@@ -4,31 +4,44 @@
    Gemischtes Üben (Interleaving) und Abstände (Spacing), ohne dass du selbst planen musst. */
 let sess=null;
 const dayIndex=()=>Math.floor(dayStart()/864e5);
-/* Neue Karten (03.12.): erst aus Kapiteln mit gelesener Lektion, sonst in der Reihenfolge der Vorlesung (Sitzung 1–10),
-   dann die übrigen Kapitel. Neue Karten zeigen sich zuerst zum Kennenlernen (views.js), Lesen vorher ist nicht nötig. */
-const FRESH_ORDER=CHAPTERS.map(c=>c.n);   /* CHAPTERS steht seit 25.12. selbst in Vorlesungsreihenfolge */
-function freshChapter(){ const has=n=>(CARDS[n]||[]).some(x=>!isSeen(x.id));
-  for(const ch of CHAPTERS){ const L=LESSONS[ch.n]||[]; if(L.some(x=>lessonState(x.id)) && has(ch.n)) return ch.n; }
-  for(const n of FRESH_ORDER) if(has(n)) return n; return 0; }
+/* Roter Faden (26.12.): Neue Karten kommen nur aus begonnenen Kapiteln (kapSet in views.js), nie still aus dem nächsten.
+   Ist ein Kapitel durch, beginnt das nächste mit Schritt „Neu lernen“, danach kommen dessen Karten. */
+function freshChapter(){ const S=kapSet(); const c=CHAPTERS.find(ch=>S.has(ch.n)&&(CARDS[ch.n]||[]).some(x=>!isSeen(x.id))); return c?c.n:0; }
+/* Tempo bis zur Klausur: ungesehene Karten bzw. Lektionen auf die Tage verteilen, die letzten 10 Tage bleiben für Wiederholung */
+const paceN=(offen,min,max)=>{ const d=examDaysLeft(); return Math.min(max,Math.max(min,d==null?min:Math.ceil(offen/Math.max(1,d-10)))); };
+const isRead=c=>{ const r=lessonFor(c); return !r||!!lessonState(LESSONS[r.n][r.i].id); };
+/* Nächste Lektion der Reihe nach; ein neues Kapitel erst, wenn alle Karten der begonnenen gesehen sind (oder heute dran sind) */
+function nextLesson(nFresh){ const S=kapSet();
+  for(const ch of CHAPTERS){ const L=LESSONS[ch.n]; if(!L) continue; const i=L.findIndex(x=>!lessonState(x.id)); if(i<0) continue;
+    const neu=!S.has(ch.n)||!L.some(x=>lessonState(x.id));
+    if(neu&&CHAPTERS.slice(0,kapPos(ch.n)).filter(c=>S.has(c.n)).reduce((a,c)=>a+(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length,0)>nFresh) return null;
+    return {n:ch.n, i, neu, t:L[i].t, left:L.length-i}; }
+  return null; }
 /* Höchstens vier Schritte (23.11.): 1 Karten (fällige und neue zusammen), 2 Fragen (Verständnisfragen,
    Kreuzaufgaben und Zuordnen gemischt, alle als Auswahlkarten), 3 abwechselnd offene Aufgabe oder Rechenaufgabe,
    4 Neu lernen, wenn eine Lektion ansteht. */
 function planToday(){
-  const S=[], due=dueCards(0).slice(0,20), n=due.length<25?freshChapter():0, fresh=n?allCards(n).filter(x=>!isSeen(x.id)).slice(0,5):[];
-  if(due.length||fresh.length) S.push({k:"cards", deck:due.concat(fresh), t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round((due.length+fresh.length)*.4))});
-  const mx=mixPlan(); if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen wie in der Klausur gemischt`, min:Math.max(3,Math.round(mx.length*.6))});
-  const rot=dayIndex()%2;
-  if(rot===0&&calcTypes(0).length) S.push({k:"calc", t:"Rechenaufgabe", d:"Diagnostik, bevorzugt was dir schwerfällt", min:5});
-  else if(kurzOf(0).length) S.push({k:"kurz", t:"Offene Aufgabe", d:"tippen wie in der Klausur am PC", min:6});
-  const nx=nextStep(); if(/Theorie/.test(nx.label)) S.push({k:"lesson", t:"Neu lernen", d:nx.title, min:5, go:nx.go});
+  const S=[], due=dueCards(0).slice(0,20), n=freshChapter(), offen=CHAPTERS.reduce((a,c)=>a+(LESSONS[c.n]?(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length:0),0),
+    neu=n?allCards(n).filter(x=>!isSeen(x.id)):[], fresh=neu.filter(isRead).concat(neu.filter(c=>!isRead(c))).slice(0,paceN(offen,5,10));
+  /* Wiederholung nach Kapiteln geordnet, danach die neuen Karten des aktuellen Kapitels */
+  const kp=c=>{ const h=cardChapter(c.id); return h?kapPos(h.n):99; }; due.sort((a,b)=>kp(a)-kp(b));
+  if(due.length||fresh.length) S.push({k:"cards", deck:due.concat(fresh), t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu aus Kapitel ${kapNo(n)}`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round((due.length+fresh.length)*.4))});
+  const mx=mixPlan(); if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen aus ${mxKap(mx)}`, min:Math.max(3,Math.round(mx.length*.6))});
+  const rot=dayIndex()%2, S0=kapSet();
+  if(rot===0&&CHAPTERS.some(c=>S0.has(c.n)&&calcTypes(c.n).length)) S.push({k:"calc", t:"Rechenaufgabe", d:"Diagnostik, bevorzugt was dir schwerfällt", min:5});
+  else if(kurzOf(0).some(x=>S0.has(x.ch))) S.push({k:"kurz", t:"Offene Aufgabe", d:"tippen wie in der Klausur am PC", min:6});
+  const nl=nextLesson(fresh.length); if(nl){ const L0=CHAPTERS.reduce((a,c)=>a+(LESSONS[c.n]||[]).filter(x=>!lessonState(x.id)).length,0), z=Math.min(nl.left,paceN(L0,1,3));
+    S.push({k:"lesson", t:nl.neu?`Kapitel ${kapNo(nl.n)} beginnt`:"Neu lernen", d:`${nl.neu?"":`Kapitel ${kapNo(nl.n)} · `}${nl.t}${z>1?` · am besten ${z} Lektionen`:""}`, min:5*z, go:()=>openLesson(nl.n,nl.i)}); }
   return S;
 }
 /* Fragenmix: fällige Verständnisfragen, Kreuzaufgaben und Zuordnen, verzahnt (Interleaving) */
 function mixPlan(){
-  const q=qDue().slice(0,5).map(x=>({t:"q",q:x})), k=kreuzOf(0).length?pickKreuz(0,2).map(x=>({t:"k",id:x.id})):[], w=whoPick(3).map(x=>({t:"w",x,o:whoOptions(x)}));
+  const q=qDue().slice(0,5).map(x=>({t:"q",q:x})), w=whoPick(3).map(x=>({t:"w",x,o:whoOptions(x)})), nk=paceN(kreuzOf(0).filter(x=>!kzStat(x.id)).length,2,4), k=pickKreuz(0,w.length?nk:Math.max(3,nk)).map(x=>({t:"k",id:x.id}));
   const out=[], parts=[q,k,w]; while(parts.some(p=>p.length)) for(const p of parts) if(p.length) out.push(p.shift());
-  return out;
+  return out.sort((a,b)=>kapPos(mxN(a))-kapPos(mxN(b)));   /* nach Kapiteln geordnet, innerhalb eines Kapitels gemischt */
 }
+const mxN=e=>e.t==="q"?e.q.n:e.t==="k"?KREUZ.find(x=>x.id===e.id).ch:WHO_SETS[e.x.set].kap;
+function mxKap(L){ const K=[...new Set(L.map(mxN))].map(kapNo).sort((a,b)=>a-b); return K.length>1?`den Kapiteln ${K.slice(0,-1).join(", ")} und ${K[K.length-1]}`:`Kapitel ${K[0]}`; }
 function openMix(list){ cur.mx={list, i:0, right:0, n:0}; mixShow(); }
 function mixShow(){ const M=cur.mx, e=M.list[M.i];
   if(!e) return mixDone();

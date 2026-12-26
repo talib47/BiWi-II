@@ -159,26 +159,27 @@ function whoOptions(x){
   return shuffle([x.s].concat(shuffle(pool).slice(0,3)));
 }
 /* Auswahl: neue Beispiele und verwechselte kommen öfter */
-function whoPick(n){
-  const st=state.who||{}, pool=WHO.filter(x=>LESSONS[WHO_SETS[x.set].kap]), out=[];
+function whoPick(n,kap){
+  const st=state.who||{}, S=kap?new Set([kap]):kapSet(), pool=WHO.filter(x=>S.has(WHO_SETS[x.set].kap)), out=[];
   const w=pool.map(x=>{ const h=st[x.id]; return !h?3 : h.last?1:4; });
   while(out.length<Math.min(n,pool.length)){ let q=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ q-=w[i]; if(q<=0) break; } i=Math.min(i,pool.length-1); out.push(pool.splice(i,1)[0]); w.splice(i,1); }
   return out;
 }
-function openWho(n){ cur.mx=null; cur.wh={list:whoPick(n||8).map(x=>({x,o:whoOptions(x)})), i:0, a:null, right:0}; go("who"); }
+function openWho(n,kap){ cur.mx=null; cur.wh={kap:kap||0, list:whoPick(n||8,kap).map(x=>({x,o:whoOptions(x)})), i:0, a:null, right:0}; go("who"); }
 function renderWho(){
   const W=cur.wh, L=W.list;
   if(W.i>=L.length&&cur.mx) return mixNext(W.right>0);
   if(W.i>=L.length){
-    $("#app").innerHTML=`${backTo("Üben")}<h1>Runde geschafft</h1><div class="block"><p>${W.right} von ${L.length} richtig zugeordnet.</p>
+    const kap=W.kap, out=()=>{ if(kap){ cur.ch=kap; go("chapter"); } else go("practice"); };
+    $("#app").innerHTML=`${backTo(kap?"Kapitel "+kapNo(kap):"Üben")}<h1>Runde geschafft</h1><div class="block"><p>${W.right} von ${L.length} richtig zugeordnet.</p>
       <p class="small muted">Falsch zugeordnete Beispiele kommen in den nächsten Runden häufiger.</p>
       <div class="row">${sess?sessBtn():`<button class="btn" id="wAgain">Neue Runde</button><button class="btn ghost" id="wOut">Fertig</button>`}</div></div>`;
-    bindCrumb(()=>go("practice")); if($("#wAgain")) $("#wAgain").onclick=()=>openWho(8); if($("#wOut")) $("#wOut").onclick=()=>go("practice"); return;
+    bindCrumb(out); if($("#wAgain")) $("#wAgain").onclick=()=>openWho(8,kap); if($("#wOut")) $("#wOut").onclick=out; return;
   }
   /* Zuordnen als Auswahlkarte: Beispiel auf der Karte, Kategorien darunter, Urteil auf der Karte, weiter mit Tippen oder Wischen */
   const {x,o}=L[W.i], S=WHO_SETS[x.set], C=S.cats, done=W.a!==null, ok=done&&W.a===x.s;
   qcRender({
-    eye:`Zuordnen · ${S.t}${cur.mx?"":` · ${W.i+1} von ${L.length}`}`, stem:S.q,
+    eye:`Zuordnen · ${cur.mx?`Kap. ${kapNo(S.kap)} · `:""}${S.t}${cur.mx?"":` · ${W.i+1} von ${L.length}`}`, stem:S.q,
     front:inl(x.t), phase:done?"done":"open",
     opts:o.map(k=>({k,l:C[k]})), hint:S.hint,
     ok:!done?undefined:ok,
