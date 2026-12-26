@@ -46,9 +46,10 @@ check:[
 {id:"9-3", t:"Reflexe und Habituation", html:`
 <p>Betrachtet werden die einfachsten Reaktionen auf Reize, die angeborenen <b>Reflexe</b>. Reflexe sind <b>unwillkürlich</b>, <b>invariant</b> (immer gleich ablaufend) und <b>schnell</b>. Drei Arten:</p>
 <table class="kvq"><tr><th>Reflex</th><th>Beispiel</th><th>durch Lernen veränderbar?</th></tr>
-<tr><td>Eigenreflex (Reizort = Effektort)</td><td>Kniesehnenreflex (Patellarreflex)</td><td>nein</td></tr>
-<tr><td>Fremdreflex (Reizort ≠ Effektort)</td><td>Lidschlussreflex</td><td>ja</td></tr>
-<tr><td>koordinierte, komplexe Reflexbewegung</td><td>Schreckreflex</td><td>ja</td></tr></table>
+<tr><td>Eigenreflex (Reizort = Effektort)</td><td>Schlag aufs Knie, das Bein schnellt hoch: Kniesehnenreflex (Patellarreflex)</td><td>nein</td></tr>
+<tr><td>Fremdreflex (Reizort ≠ Effektort)</td><td>Luftstoß ins Auge, das Lid schließt sich: Lidschlussreflex</td><td>ja</td></tr>
+<tr><td>koordinierte, komplexe Reflexbewegung</td><td>Lauter Knall, der ganze Körper zuckt zusammen: Schreckreflex</td><td>ja</td></tr></table>
+<div class="ergbox"><p><span class="erg">Ergänzung</span> <b>Reizort</b> heißt: wo der Reiz ankommt. <b>Effektort</b> heißt: wo der Körper reagiert. Beim <b>Eigenreflex</b> ist das dieselbe Stelle, der eigene Muskel antwortet: Der Schlag dehnt den Schenkelmuskel, und genau dieser zieht sich zusammen. Beim <b>Fremdreflex</b> sind es zwei Stellen: Das Auge spürt den Luftstoß, der Lidmuskel reagiert.</p></div>
 <p><b>Habituation</b> ist die Abschwächung einer Reflexreaktion (Stärke, Häufigkeit) auf einen Reiz, der wiederholt auftritt. Man gewöhnt sich daran, etwa an das Ticken einer Uhr. Habituation ist ein Lernprozess, der die Anpassung an eine bestimmte Umwelt erlaubt.</p>
 <p>Wie schnell und stark habituiert wird, hängt ab von</p>
 <ul><li>der <b>Intensität</b> des Reizes (schwache Reize: leichter),</li><li>der <b>Regelmäßigkeit</b> des Auftretens,</li><li>dem <b>Intervall</b> zwischen den Reizen,</li><li>dem <b>tonischen Zustand</b> des Organismus, also dem allgemeinen Erregungsniveau (<b>Arousal</b>).</li></ul>
@@ -90,7 +91,8 @@ CARDS[9]=[
  {id:"c9-06", f:"Nichtassoziatives vs. assoziatives Lernen", b:"Nichtassoziativ: Stärke oder Art einer Reaktion auf einen Reiz ändert sich durch wiederholte Darbietung (Habituation, Sensitivierung).\nAssoziativ: Lernen von Kontingenzen (gemeinsamem Auftreten) von Ereignissen, S → S (klassisch) oder R → S (operant).\nBeispiel: Man hört die Uhr im Raum irgendwann nicht mehr (nichtassoziativ). Ein Kind meldet sich häufiger, weil es gelobt wird (assoziativ)."},
  {id:"c9-07", f:"Kontingenz", b:"Das zeitliche Zusammenfallen bzw. die regelhafte Verknüpfung von Ereignissen, etwa Verhalten und Konsequenz.\nBeispiel: Jedes Mal, wenn ein Schüler reinruft, wird er drangenommen."},
  {id:"c9-08", f:"Drei Eigenschaften von Reflexen", b:"unwillkürlich\ninvariant (stereotyp, immer gleich)\nschnell"},
- {id:"c9-09", f:"Eigenreflex, Fremdreflex, koordinierter Reflex", b:"Eigenreflex: Reizort = Effektort, z. B. Patellarreflex, nicht lernbar veränderbar\nFremdreflex: Reizort ≠ Effektort, z. B. Lidschlussreflex, veränderbar\nKoordinierte Reflexbewegung: z. B. Schreckreflex, veränderbar"},
+ {id:"c9-09", f:"Drei Arten von Reflexen: Welche kann Lernen verändern?", b:"Eigenreflex: Nein. Schlag aufs Knie, das Bein schnellt hoch (Patellarreflex).\nFremdreflex: Ja. Luftstoß ins Auge, das Lid schließt sich (Lidschlussreflex).\nKoordinierte Reflexbewegung: Ja. Lauter Knall, der ganze Körper zuckt zusammen (Schreckreflex)."},
+ {id:"c9-19", f:"Eigenreflex oder Fremdreflex: Was ist der Unterschied?", b:"Eigenreflex: Reiz und Reaktion an derselben Stelle (Reizort = Effektort)\nFremdreflex: Reiz und Reaktion an verschiedenen Stellen (Reizort ≠ Effektort)\nBeispiel: Beim Schlag aufs Knie wird der Schenkelmuskel gedehnt und zieht sich selbst zusammen. Beim Luftstoß spürt es das Auge, aber der Lidmuskel reagiert."},
  {id:"c9-10", f:"Habituation", b:"Was: Abschwächung einer Reflexreaktion (Stärke, Häufigkeit) bei wiederholter Darbietung eines Reizes\nNutzen: Anpassung an eine bestimmte Umwelt\nBeispiel: Gewöhnung an Straßenlärm."},
  {id:"c9-11", f:"Vier Determinanten des Habituationsverlaufs", b:"Intensität des Reizes\nRegelmäßigkeit des Auftretens\nAuftretensintervall\ntonischer Zustand des Organismus (allgemeines Erregungsniveau, Arousal)"},
  {id:"c9-12", f:"Spontanerholung", b:"Was: nach einer Pause kehrt die habituierte Reaktion teilweise zurück\nDanach: erneute Habituation geht schneller, ein Hinweis, dass gelernt wurde\nBeispiel: Nach den Ferien fällt dir das Ticken der Klassenzimmeruhr wieder auf, du gewöhnst dich aber schneller daran."},
@@ -107,7 +109,8 @@ Object.assign(CARD_INFO,{
  "c9-06":"Assoziation: lateinisch associare, „verbinden“.\nS: Stimulus, Reiz.\nR: Response, Reaktion.",
  "c9-07":"Kontingenz: lateinisch contingere, „berühren, zusammentreffen“.",
  "c9-08":"Invariant: lateinisch „unveränderlich“.\nStereotyp: immer nach demselben Muster.",
- "c9-09":"Patellarreflex: Schlag unter die Kniescheibe (lateinisch patella) lässt das Bein nach vorn schnellen.",
+ "c9-09":"Patella: lateinisch „Kniescheibe“. Der Arzt klopft knapp darunter.",
+ "c9-19":"Reizort: wo der Reiz ankommt.\nEffektort: wo der Körper reagiert.\nMerkhilfe: Eigenreflex heißt, der eigene Muskel antwortet.",
  "c9-10":"Habituation: lateinisch habituari, „sich gewöhnen“.",
  "c9-11":"Tonisch: dauerhaft anhaltend, im Gegensatz zu kurzfristig (phasisch).\nArousal: englisch „Erregung“.",
  "c9-14":"Sensitivierung: von lateinisch sentire, „fühlen“. Man wird empfindlicher.",
@@ -117,7 +120,7 @@ Object.assign(CARD_INFO,{
 Object.assign(CARD_CTX,{
  "c9-01":"Womit die Lehr-Lernpsychologie arbeitet","c9-02":"Drei Blickwinkel auf Lernen","c9-03":"Erster Haken an der Lerndefinition","c9-04":"Zweiter Haken an der Lerndefinition",
  "c9-05":"Dritter Haken an der Lerndefinition","c9-06":"Die zwei Grundtypen des Lernens","c9-07":"Was beim assoziativen Lernen gelernt wird","c9-08":"Die einfachsten Reaktionen auf Reize",
- "c9-09":"Welche Reflexe sich durch Lernen ändern","c9-10":"Erster nichtassoziativer Lernprozess","c9-11":"Wovon Gewöhnung abhängt","c9-12":"Eigenschaft der Habituation",
+ "c9-09":"Welche Reflexe sich durch Lernen ändern","c9-19":"Wo der Reiz ankommt und wo der Körper reagiert","c9-10":"Erster nichtassoziativer Lernprozess","c9-11":"Wovon Gewöhnung abhängt","c9-12":"Eigenschaft der Habituation",
  "c9-13":"Eigenschaft der Habituation","c9-14":"Zweiter nichtassoziativer Lernprozess","c9-15":"Wann Reaktionen stärker statt schwächer werden","c9-16":"Die beiden Prozesse gegenübergestellt","c9-17":"Anwendung auf Schule und Prüfungen"
 });
 
