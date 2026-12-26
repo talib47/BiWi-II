@@ -48,7 +48,8 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 | `who.js` | Zuordnen: Beispiele dem richtigen Begriff zuordnen (Lernformen, operante Konsequenzen, Gedächtnissysteme, Vergessen, exekutive Kontrolle, Phasen nach Pintrich) |
 | `session.js` | Tägliche Einheit „Heute“ mit Schrittleiste |
 | `plan.js` | Klausurtermin (Vorgabe 17.02.2027), Probeklausur-Plan, Schwachstellen |
-| `exam.js` | Offene Aufgaben (Schreiben mit Erwartungshorizont) und Probeklausur mit Timer |
+| `bewerten.js` | Automatische Bewertung der offenen Aufgaben: Kriterien (`RUBRIK`), Punkteprognose, Markierungen |
+| `exam.js` | Offene Aufgaben (Schreiben, Rückmeldung, Überarbeiten) und Probeklausur mit Timer |
 | `task.js`, `start.js` | Aufgabenansicht (vorgerechnet, geführt, frei), Start, Zoom, Token aus dem Link |
 
 ## Geräte-Abgleich

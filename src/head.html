@@ -475,6 +475,48 @@ h1,h2,h3,.card .front{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto
 .dictlive{margin:8px 0 0;font-size:.92rem;color:var(--muted);font-style:italic}
 .dictlive.hint{font-style:normal}
 
+.dictlive p{margin:0 0 8px}.dictlive .row{margin:0 0 10px}
+
+/* Offene Aufgaben automatisch bewertet (Muster 26.12., nur BiWi II): grün zählt, orange teilweise, rot falsch; dazu immer ein Zeichen */
+:root{--mid:#8F5206}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mid:#F0A95B}}
+:root[data-theme="dark"]{--mid:#F0A95B}
+.bwtop h2{margin:2px 0 10px}
+.bwtop p{margin:10px 0 0}
+.bwtop .bwp{margin:0;color:var(--muted);font-variant-numeric:tabular-nums}
+.bwp b{font-size:1.9rem;line-height:1;color:var(--ink);margin-right:2px}
+.bwbar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--muted) 20%,transparent);overflow:hidden}
+.bwbar i{display:block;height:100%;border-radius:4px;background:var(--bad)}
+.bwtop.good .bwbar i{background:var(--good)}.bwtop.mid .bwbar i{background:var(--mid)}
+.bwleg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;font-size:.85rem;font-weight:600}
+.bwleg .good,.bwnote .good{color:var(--good)}.bwleg .mid,.bwnote .mid{color:var(--mid)}.bwleg .bad,.bwnote .bad{color:var(--bad)}
+.bwleg .none{color:var(--muted);text-decoration:underline dashed;text-underline-offset:4px}
+.bwbody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.95}
+.bws{cursor:pointer;border-radius:5px;padding:2px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-tap-highlight-color:transparent}
+.bws.good{background:color-mix(in srgb,var(--good) 13%,transparent)}
+.bws.mid{background:color-mix(in srgb,var(--mid) 14%,transparent)}
+.bws.bad{background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.bws.none{text-decoration:underline dashed var(--muted);text-decoration-thickness:1px;text-underline-offset:5px}
+.bws.on,.bws:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bws sup{font-weight:700;margin-left:2px;line-height:0}
+.bws.good sup{color:var(--good)}.bws.mid sup{color:var(--mid)}.bws.bad sup{color:var(--bad)}
+.bwbody mark{background:none;font-weight:700;color:var(--good)}
+.bwbody mark.w-mid{color:var(--mid)}
+.bwbody mark.w-bad{color:var(--bad);text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:4px}
+.bwnote{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--accent-soft)}
+.bwnote p{margin:0}.bwnote p+p{margin-top:8px}
+.bwtip{margin:10px 0 0}
+.bwr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0}
+.bwr+.bwr{border-top:.5px solid var(--line)}
+.bwr p{margin:0}.bwr p+p{margin-top:4px}
+.bwt{width:44px;height:44px;border-radius:50%;border:0;font-weight:700;font-size:1.05rem;cursor:pointer;color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.bwr.good .bwt{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}
+.bwr.mid .bwt{color:var(--mid);background:color-mix(in srgb,var(--mid) 14%,transparent)}
+.bwex{font-size:.92rem;line-height:1.5}
+.bwex span{color:var(--accent);font-weight:600}
+mark.bwneu{color:inherit;background:color-mix(in srgb,var(--accent) 16%,transparent);border-radius:4px;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+
 /* Abkürzungen zum Antippen (Muster 23.11., nur BiWi II) */
 abbr.ab{text-decoration:underline dotted color-mix(in srgb,var(--accent) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;-webkit-tap-highlight-color:transparent;border-radius:3px}
 abbr.ab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
