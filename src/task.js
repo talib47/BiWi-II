@@ -110,14 +110,18 @@ function renderGuided(){
   if(task.done){ bindFinish(); return; }
   if(cur>0||task.wrong) $("#tstep").scrollIntoView({block:"nearest",behavior:"instant"});
   const field=()=>$(".nfield");
+  /* Prüfen ohne Zahl: sagen, was fehlt. Der rote Rahmen verschwindet, sobald getippt wird. */
+  const leer=an=>{ const c=$("#tstep"); let m=$("#tleer"); if(!an){ c.classList.remove("buzz"); if(m) m.remove(); return; }
+    if(!m){ m=document.createElement("p"); m.id="tleer"; m.className="tleer"; m.setAttribute("role","status"); c.appendChild(m); }
+    m.textContent=matchMedia("(hover:hover) and (pointer:fine)").matches?"Noch keine Zahl eingegeben. Tippe sie einfach auf der Tastatur, das Feld musst du nicht anklicken.":"Noch keine Zahl eingegeben."; };
   const check=()=>{
     const res=judge(s,task.val);
-    if(res===null){ buzzEl($("#tstep")); return; }
+    if(res===null){ buzzEl($("#tstep")); leer(true); return; }
     if(!(cur in task.first)) task.first[cur]=res;
     if(res){ task.cur++; task.val=""; task.wrong=false; task.hint=false; if(task.cur>=S.length){ task.done=true; record(Object.values(task.first).every(Boolean)); } renderGuided(); }
     else{ task.wrong=true; renderGuided(); buzzEl($("#tstep")); }
   };
-  bindPadKeys(k=>{ if(k==="tab") return; if(k==="go") return check(); task.val=editNum(task.val,k); if(task.wrong){ task.wrong=false; renderGuided(); return; } field().innerHTML=showNum(task.val)+'<i class="caret" aria-hidden="true"></i>'; });
+  bindPadKeys(k=>{ if(k==="tab") return; if(k==="go") return check(); task.val=editNum(task.val,k); if(task.wrong){ task.wrong=false; renderGuided(); return; } leer(false); field().innerHTML=showNum(task.val)+'<i class="caret" aria-hidden="true"></i>'; });
   $("#hint").onclick=()=>{ task.hint=!task.hint; renderGuided(); };
   if($("#reveal")) $("#reveal").onclick=()=>{ task.first[cur]=false; task.cur++; task.val=""; task.wrong=false; task.hint=false; if(task.cur>=S.length){ task.done=true; record(false); } renderGuided(); };
 }
