@@ -160,7 +160,7 @@ function whoOptions(x){
 }
 /* Auswahl: neue Beispiele und verwechselte kommen öfter */
 function whoPick(n,kap){
-  const st=state.who||{}, S=kap?new Set([kap]):kapSet(), pool=WHO.filter(x=>S.has(WHO_SETS[x.set].kap)), out=[];
+  const st=state.who||{}, S=kap?new Set([kap]):kapSet(true), pool=WHO.filter(x=>S.has(WHO_SETS[x.set].kap)), out=[];
   const w=pool.map(x=>{ const h=st[x.id]; return !h?3 : h.last?1:4; });
   while(out.length<Math.min(n,pool.length)){ let q=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ q-=w[i]; if(q<=0) break; } i=Math.min(i,pool.length-1); out.push(pool.splice(i,1)[0]); w.splice(i,1); }
   return out;

@@ -6,10 +6,9 @@ let sess=null;
 const dayIndex=()=>Math.floor(dayStart()/864e5);
 /* Roter Faden (26.12.): Neue Karten kommen nur aus begonnenen Kapiteln (kapSet in views.js), nie still aus dem nächsten.
    Ist ein Kapitel durch, beginnt das nächste mit Schritt „Neu lernen“, danach kommen dessen Karten. */
-function freshChapter(){ const S=kapSet(); const c=CHAPTERS.find(ch=>S.has(ch.n)&&(CARDS[ch.n]||[]).some(x=>!isSeen(x.id))); return c?c.n:0; }
+function freshChapter(){ const S=kapSet(); const c=CHAPTERS.find(ch=>S.has(ch.n)&&freshCards(ch.n).length); return c?c.n:0; }
 /* Tempo bis zur Klausur: ungesehene Karten bzw. Lektionen auf die Tage verteilen, die letzten 10 Tage bleiben für Wiederholung */
 const paceN=(offen,min,max)=>{ const d=examDaysLeft(); return Math.min(max,Math.max(min,d==null?min:Math.ceil(offen/Math.max(1,d-10)))); };
-const isRead=c=>{ const r=lessonFor(c); return !r||!!lessonState(LESSONS[r.n][r.i].id); };
 /* Nächste Lektion der Reihe nach; ein neues Kapitel erst, wenn alle Karten der begonnenen gesehen sind (oder heute dran sind) */
 function nextLesson(nFresh){ const S=kapSet();
   for(const ch of CHAPTERS){ const L=LESSONS[ch.n]; if(!L) continue; const i=L.findIndex(x=>!lessonState(x.id)); if(i<0) continue;
@@ -22,12 +21,12 @@ function nextLesson(nFresh){ const S=kapSet();
    4 Neu lernen, wenn eine Lektion ansteht. */
 function planToday(){
   const S=[], due=dueCards(0).slice(0,20), n=freshChapter(), offen=CHAPTERS.reduce((a,c)=>a+(LESSONS[c.n]?(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length:0),0),
-    neu=n?allCards(n).filter(x=>!isSeen(x.id)):[], fresh=neu.filter(isRead).concat(neu.filter(c=>!isRead(c))).slice(0,paceN(offen,5,10));
+    fresh=(n?freshCards(n):[]).slice(0,paceN(offen,5,10));
   /* Wiederholung nach Kapiteln geordnet, danach die neuen Karten des aktuellen Kapitels */
   const kp=c=>{ const h=cardChapter(c.id); return h?kapPos(h.n):99; }; due.sort((a,b)=>kp(a)-kp(b));
   if(due.length||fresh.length) S.push({k:"cards", deck:due.concat(fresh), t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu aus Kapitel ${kapNo(n)}`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round((due.length+fresh.length)*.4))});
   const mx=mixPlan(); if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen aus ${mxKap(mx)}`, min:Math.max(3,Math.round(mx.length*.6))});
-  const rot=dayIndex()%2, S0=kapSet();
+  const rot=dayIndex()%2, S0=kapSet(true);
   if(rot===0&&CHAPTERS.some(c=>S0.has(c.n)&&calcTypes(c.n).length)) S.push({k:"calc", t:"Rechenaufgabe", d:"Diagnostik, bevorzugt was dir schwerfällt", min:5});
   else if(kurzOf(0).some(x=>S0.has(x.ch))) S.push({k:"kurz", t:"Offene Aufgabe", d:"tippen wie in der Klausur am PC", min:6});
   const nl=nextLesson(fresh.length); if(nl){ const L0=CHAPTERS.reduce((a,c)=>a+(LESSONS[c.n]||[]).filter(x=>!lessonState(x.id)).length,0), z=Math.min(nl.left,paceN(L0,1,3));

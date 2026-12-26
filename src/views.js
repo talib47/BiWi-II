@@ -239,7 +239,16 @@ const isSeen=id=>!!(state.box||{})[id];
 const isDue=id=>isSeen(id) && ((state.due||{})[id]||0)<=Date.now();
 /* Roter Faden (26.12.): Alles Gemischte (Tageseinheit, Üben) nimmt nur begonnene Kapitel. Begonnen heißt: mindestens eine
    Lektion gelesen oder drei Karten gesehen; das erste Kapitel gilt immer. Einzelne früher gesehene Karten öffnen kein Kapitel. */
-function kapSet(){ return new Set(CHAPTERS.filter((ch,i)=>LESSONS[ch.n]&&(i===0||LESSONS[ch.n].some(x=>lessonState(x.id))||(CARDS[ch.n]||[]).filter(x=>isSeen(x.id)).length>=3)).map(ch=>ch.n)); }
+/* voll=true (Übungsaufgaben): nur Kapitel ohne offene Lektion, damit nichts abgefragt wird, was noch nicht erklärt ist. Wer ein Kapitel nur
+   über die Karten begonnen hat (keine Lektion gelesen), bekommt alles daraus. */
+const kapHalb=n=>{ const L=LESSONS[n]||[], g=L.filter(x=>lessonState(x.id)).length; return g>0&&g<L.length; };
+/* Karten, deren Antwort mehr voraussetzt als die Lektion, zu der sie gehören: Karte → Index der Lektion */
+const CARD_NACH={"c9-18":3};
+const isRead=c=>{ const r=lessonFor(c), ch=cardChapter(c.id), i=CARD_NACH[c.id]; return i!=null&&ch? !!lessonState(LESSONS[ch.n][i].id) : !r||!!lessonState(LESSONS[r.n][r.i].id); };
+/* Neue Karten eines Kapitels: ist es halb gelesen, nur die zu gelesenen Lektionen */
+const freshCards=n=>{ const F=allCards(n).filter(x=>!isSeen(x.id)); return kapHalb(n)?F.filter(isRead):F; };
+function kapSet(voll){ return new Set([...kapSet0()].filter(n=>!voll||!kapHalb(n))); }
+function kapSet0(){ return new Set(CHAPTERS.filter((ch,i)=>LESSONS[ch.n]&&(i===0||LESSONS[ch.n].some(x=>lessonState(x.id))||(CARDS[ch.n]||[]).filter(x=>isSeen(x.id)).length>=3)).map(ch=>ch.n)); }
 const kapPos=n=>{ const i=CHAPTERS.findIndex(c=>c.n===n); return i<0?99:i; };
 function dueCards(n){ const S=n?null:kapSet(); return allCards(n).filter(x=>isDue(x.id)&&(!S||!cardChapter(x.id)||S.has(cardChapter(x.id).n))).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
 function openCards(n,free,deck){ cur.cardCh=n; cur.free=!!free; cur.deck=deck?deck.slice():(free?buildDeck(n):buildDueDeck(n)); cur.ci=0; cur.flip=false; cur.right=0; cur.unsure=0; cur.typed=""; cur.tyOpen=false; cur.hist=[]; cur.requeued={}; cur.n0=cur.deck.length;
@@ -249,7 +258,7 @@ const deckBack=n=>DECK_NAME[n]?go("sym"):n?go("chapter"):go("practice");
 let CARD_CH=null;
 function cardChapter(id){ if(!CARD_CH){ CARD_CH={}; CHAPTERS.forEach(ch=>(CARDS[ch.n]||[]).forEach(c=>CARD_CH[c.id]=ch)); } return CARD_CH[id]; }
 function buildDueDeck(n){
-  const due=dueCards(n), fresh=n? allCards(n).filter(x=>!isSeen(x.id)) : [];
+  const due=dueCards(n), fr=n?freshCards(n):[], fresh=n&&!fr.length&&!due.length? allCards(n).filter(x=>!isSeen(x.id)) : fr;
   return due.concat(fresh).slice(0,Math.max(10,Math.min(due.length,30)));
 }
 function buildDeck(n){
@@ -409,9 +418,9 @@ function renderGraph(){
 
 /* ================= Üben (kapitelübergreifend) ================= */
 function renderPractice(){
-  const S=kapSet(), ready=CHAPTERS.filter(c=>S.has(c.n)).map(c=>c.n), kr=kreuzOf(0).filter(x=>S.has(x.ch)), kz=kurzOf(0).filter(x=>S.has(x.ch));
+  const S=kapSet(true), ready=CHAPTERS.filter(c=>S.has(c.n)).map(c=>c.n), kr=kreuzOf(0).filter(x=>S.has(x.ch)), kz=kurzOf(0).filter(x=>S.has(x.ch));
   $("#app").innerHTML=`<p class="eyebrow">Wiederholen</p><h1>Üben</h1>
-    <p class="muted">Gemischt aus den Kapiteln, die du schon begonnen hast (${ready.map(kapNo).join(", ")}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
+    <p class="muted">${ready.length?`Gemischt aus den Kapiteln, deren Theorie du durch hast (${ready.map(kapNo).join(", ")}).`:"Gemischte Aufgaben kommen dazu, sobald du die Theorie eines Kapitels durch hast."} Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
     <div class="block"><div class="modes">
       <button class="mode" id="pK"><span class="t">Fällige Karten</span><span class="n">${dueCards(0).length} fällig</span><span class="d">Alle Karten, die heute dran sind. Neue Karten lernst du im jeweiligen Kapitel.</span></button>
       <button class="mode" id="pR"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Die Fragen aus den Lektionen kommen mit wachsendem Abstand wieder. Erst selbst überlegen, dann die Auswahl.</span></button>
@@ -435,7 +444,7 @@ function renderPractice(){
 }
 function calcTypes(n){ return n? (CALC[n]||[]) : [...new Set(Object.values(CALC).flat())]; }
 function recommend(){
-  const S=kapSet(), A=CHAPTERS.filter(c=>S.has(c.n)).flatMap(c=>calcTypes(c.n)), T=A.length?[...new Set(A)]:calcTypes(0), started=T.filter(t=>state.hist[t]&&state.hist[t].n);
+  const S=kapSet(true), A=CHAPTERS.filter(c=>S.has(c.n)).flatMap(c=>calcTypes(c.n)), T=A.length?[...new Set(A)]:calcTypes(0), started=T.filter(t=>state.hist[t]&&state.hist[t].n);
   const fresh=T.find(t=>!started.includes(t)), weak=started.filter(t=>acc(t)<.7).sort((a,b)=>acc(a)-acc(b))[0];
   return weak||fresh||T[Math.floor(Math.random()*T.length)];
 }

@@ -1798,7 +1798,16 @@ const isSeen=id=>!!(state.box||{})[id];
 const isDue=id=>isSeen(id) && ((state.due||{})[id]||0)<=Date.now();
 /* Roter Faden (26.12.): Alles Gemischte (Tageseinheit, Üben) nimmt nur begonnene Kapitel. Begonnen heißt: mindestens eine
    Lektion gelesen oder drei Karten gesehen; das erste Kapitel gilt immer. Einzelne früher gesehene Karten öffnen kein Kapitel. */
-function kapSet(){ return new Set(CHAPTERS.filter((ch,i)=>LESSONS[ch.n]&&(i===0||LESSONS[ch.n].some(x=>lessonState(x.id))||(CARDS[ch.n]||[]).filter(x=>isSeen(x.id)).length>=3)).map(ch=>ch.n)); }
+/* voll=true (Übungsaufgaben): nur Kapitel ohne offene Lektion, damit nichts abgefragt wird, was noch nicht erklärt ist. Wer ein Kapitel nur
+   über die Karten begonnen hat (keine Lektion gelesen), bekommt alles daraus. */
+const kapHalb=n=>{ const L=LESSONS[n]||[], g=L.filter(x=>lessonState(x.id)).length; return g>0&&g<L.length; };
+/* Karten, deren Antwort mehr voraussetzt als die Lektion, zu der sie gehören: Karte → Index der Lektion */
+const CARD_NACH={"c9-18":3};
+const isRead=c=>{ const r=lessonFor(c), ch=cardChapter(c.id), i=CARD_NACH[c.id]; return i!=null&&ch? !!lessonState(LESSONS[ch.n][i].id) : !r||!!lessonState(LESSONS[r.n][r.i].id); };
+/* Neue Karten eines Kapitels: ist es halb gelesen, nur die zu gelesenen Lektionen */
+const freshCards=n=>{ const F=allCards(n).filter(x=>!isSeen(x.id)); return kapHalb(n)?F.filter(isRead):F; };
+function kapSet(voll){ return new Set([...kapSet0()].filter(n=>!voll||!kapHalb(n))); }
+function kapSet0(){ return new Set(CHAPTERS.filter((ch,i)=>LESSONS[ch.n]&&(i===0||LESSONS[ch.n].some(x=>lessonState(x.id))||(CARDS[ch.n]||[]).filter(x=>isSeen(x.id)).length>=3)).map(ch=>ch.n)); }
 const kapPos=n=>{ const i=CHAPTERS.findIndex(c=>c.n===n); return i<0?99:i; };
 function dueCards(n){ const S=n?null:kapSet(); return allCards(n).filter(x=>isDue(x.id)&&(!S||!cardChapter(x.id)||S.has(cardChapter(x.id).n))).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
 function openCards(n,free,deck){ cur.cardCh=n; cur.free=!!free; cur.deck=deck?deck.slice():(free?buildDeck(n):buildDueDeck(n)); cur.ci=0; cur.flip=false; cur.right=0; cur.unsure=0; cur.typed=""; cur.tyOpen=false; cur.hist=[]; cur.requeued={}; cur.n0=cur.deck.length;
@@ -1808,7 +1817,7 @@ const deckBack=n=>DECK_NAME[n]?go("sym"):n?go("chapter"):go("practice");
 let CARD_CH=null;
 function cardChapter(id){ if(!CARD_CH){ CARD_CH={}; CHAPTERS.forEach(ch=>(CARDS[ch.n]||[]).forEach(c=>CARD_CH[c.id]=ch)); } return CARD_CH[id]; }
 function buildDueDeck(n){
-  const due=dueCards(n), fresh=n? allCards(n).filter(x=>!isSeen(x.id)) : [];
+  const due=dueCards(n), fr=n?freshCards(n):[], fresh=n&&!fr.length&&!due.length? allCards(n).filter(x=>!isSeen(x.id)) : fr;
   return due.concat(fresh).slice(0,Math.max(10,Math.min(due.length,30)));
 }
 function buildDeck(n){
@@ -1968,9 +1977,9 @@ function renderGraph(){
 
 /* ================= Üben (kapitelübergreifend) ================= */
 function renderPractice(){
-  const S=kapSet(), ready=CHAPTERS.filter(c=>S.has(c.n)).map(c=>c.n), kr=kreuzOf(0).filter(x=>S.has(x.ch)), kz=kurzOf(0).filter(x=>S.has(x.ch));
+  const S=kapSet(true), ready=CHAPTERS.filter(c=>S.has(c.n)).map(c=>c.n), kr=kreuzOf(0).filter(x=>S.has(x.ch)), kz=kurzOf(0).filter(x=>S.has(x.ch));
   $("#app").innerHTML=`<p class="eyebrow">Wiederholen</p><h1>Üben</h1>
-    <p class="muted">Gemischt aus den Kapiteln, die du schon begonnen hast (${ready.map(kapNo).join(", ")}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
+    <p class="muted">Gemischt aus den Kapiteln, deren Theorie du durch hast (${ready.map(kapNo).join(", ")}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
     <div class="block"><div class="modes">
       <button class="mode" id="pK"><span class="t">Fällige Karten</span><span class="n">${dueCards(0).length} fällig</span><span class="d">Alle Karten, die heute dran sind. Neue Karten lernst du im jeweiligen Kapitel.</span></button>
       <button class="mode" id="pR"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Die Fragen aus den Lektionen kommen mit wachsendem Abstand wieder. Erst selbst überlegen, dann die Auswahl.</span></button>
@@ -1994,7 +2003,7 @@ function renderPractice(){
 }
 function calcTypes(n){ return n? (CALC[n]||[]) : [...new Set(Object.values(CALC).flat())]; }
 function recommend(){
-  const S=kapSet(), A=CHAPTERS.filter(c=>S.has(c.n)).flatMap(c=>calcTypes(c.n)), T=A.length?[...new Set(A)]:calcTypes(0), started=T.filter(t=>state.hist[t]&&state.hist[t].n);
+  const S=kapSet(true), A=CHAPTERS.filter(c=>S.has(c.n)).flatMap(c=>calcTypes(c.n)), T=A.length?[...new Set(A)]:calcTypes(0), started=T.filter(t=>state.hist[t]&&state.hist[t].n);
   const fresh=T.find(t=>!started.includes(t)), weak=started.filter(t=>acc(t)<.7).sort((a,b)=>acc(a)-acc(b))[0];
   return weak||fresh||T[Math.floor(Math.random()*T.length)];
 }
@@ -2548,9 +2557,9 @@ const kzStat=id=>(state.kreuz||{})[id];
 function kzPoints(item,ans,gs){ const right=item.s.filter((st,j)=>ans[j]===st[1]&&!(gs&&gs[j])).length; return right+(right===3?1:0); }
 /* Wiederholung mit Abstand: 4 Punkte schiebt die Aufgabe weiter nach hinten (1, 3, 7, 16, 35 Tage), sonst morgen wieder */
 function kzDueAt(id){ const s=kzStat(id); if(!s) return null; return s.due||dayStart(s.t)+(s.p===4?3:1)*864e5; }
-const kzDue=()=>{ const S=kapSet(); return kreuzOf(0).filter(x=>{ if(!S.has(x.ch)) return false; const d=kzDueAt(x.id); return d!=null&&d<=Date.now(); }); };
+const kzDue=()=>{ const S=kapSet(true); return kreuzOf(0).filter(x=>{ if(!S.has(x.ch)) return false; const d=kzDueAt(x.id); return d!=null&&d<=Date.now(); }); };
 function pickKreuz(n,k){
-  const S=n?null:kapSet(), pool=kreuzOf(n).filter(x=>!S||S.has(x.ch)), out=[], now=Date.now();
+  const S=n?null:kapSet(true), pool=kreuzOf(n).filter(x=>!S||S.has(x.ch)), out=[], now=Date.now();
   while(out.length<Math.min(k,pool.length)){
     const w=pool.map(x=>{ const s=kzStat(x.id); if(!s) return 5; const due=kzDueAt(x.id)<=now; return s.p<4?(due?7:3):(due?5:.5); });
     let q=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ q-=w[i]; if(q<=0) break; }
@@ -3080,7 +3089,7 @@ function solHTML(m){
 /* ---------- Schreiben üben ---------- */
 const kurzOf=n=>n? KURZ.filter(x=>x.ch===n) : KURZ.filter(x=>LESSONS[x.ch]);
 function kurzScore(id){ return (state.kurz||{})[id]; }
-function pickKurz(n){ const S=n?null:kapSet(), L=kurzOf(n).filter(x=>!S||S.has(x.ch)); const w=L.map(x=>{ const s=kurzScore(x.id); return !s?4:(s.p<s.max?3:1); }); let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<L.length;i++){ r-=w[i]; if(r<=0) break; } return L[Math.min(i,L.length-1)]; }
+function pickKurz(n){ const S=n?null:kapSet(true), L=kurzOf(n).filter(x=>!S||S.has(x.ch)); const w=L.map(x=>{ const s=kurzScore(x.id); return !s?4:(s.p<s.max?3:1); }); let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<L.length;i++){ r-=w[i]; if(r<=0) break; } return L[Math.min(i,L.length-1)]; }
 function openKurz(n){ n=n||0; cur.kzn=n; cur.kz=pickKurz(n); cur.kzph="schreiben"; cur.kzt=""; cur.kzB=null; cur.kzV=null; cur.kzAlt=null; go("kurz"); }
 /* Seit 26.12.: Die App bewertet selbst (bewerten.js): Prognose, markierter Text, was fehlt, Musterlösung mit den Lücken.
    cur.kzB = Ergebnis des Bewerters, cur.kzV = Werte je Punkt (0, 0,5, 1), von Hand änderbar. */
@@ -3424,8 +3433,8 @@ LESSONS[9]=[
 <div><span class="ml"><span class="vd f">falsch</span></span><span>„Jede beobachtbare Veränderung des Verhaltens ist das Ergebnis von Lernprozessen.“<br><span class="small muted">Grund: Reifung, Ermüdung</span></span></div>
 <div><span class="ml"><span class="vd t">wahr</span></span><span>„Ein Lernprozess führt nicht unbedingt zu einer unmittelbar beobachtbaren Veränderung des Verhaltens.“<br><span class="small muted">Grund: Verhaltenspotenzial</span></span></div></div></div>`,
 check:[
- {q:"Ein Kind kann nach den Ferien plötzlich höher springen. Warum ist das nicht automatisch Lernen?", o:["Weil Lernen immer eine bewusste Absicht voraussetzt","Weil die Veränderung auch auf Reifung beruhen kann","Weil Lernen nur das Verhaltenspotenzial, nie das Verhalten ändert","Weil die Veränderung nur in einer einzigen Situation auftritt"], a:1, ex:"Nicht jede beobachtbare Verhaltensänderung ist Lernen. Reifung ist nicht erfahrungsbasiert.", w:["Lernen muss nicht bewusst sein (siehe Habituation oder Beobachtungslernen).",null,"Lernen kann Verhalten oder Verhaltenspotenzial ändern.","Das Kind springt allgemein höher; die Frage ist, ob Erfahrung oder Reifung die Ursache ist."]},
- {q:"Eine Schülerin hat eine Rechenstrategie verstanden, wendet sie in der Arbeit aber vor Aufregung nicht an. Was liegt vor?", o:["Kein Lernen, weil sich das Verhalten nicht ändert","Lernen auf der Ebene des Verhaltenspotenzials","Habituation an die Prüfungssituation","Eine reifungsbedingte Veränderung"], a:1, ex:"Gelernt ist gelernt, auch wenn es sich (noch) nicht im Verhalten zeigt. Deshalb spricht Definition 3 von Verhalten bzw. Verhaltenspotenzial.", w:["Gelerntes kann als Verhaltenspotenzial vorliegen, ohne gezeigt zu werden.",null,"Habituation wäre eine schwächere Reaktion auf einen wiederholten Reiz; hier fehlt nur die Ausführung.","Das Verstehen der Strategie beruht auf Erfahrung, nicht auf Reifung."]}
+ {q:"Ein Kind kann nach den Ferien plötzlich höher springen. Warum ist das nicht automatisch Lernen?", o:["Weil Lernen immer eine bewusste Absicht voraussetzt","Weil die Veränderung auch auf Reifung beruhen kann","Weil Lernen nur das Verhaltenspotenzial, nie das Verhalten ändert","Weil die Veränderung nur in einer einzigen Situation auftritt"], a:1, ex:"Nicht jede beobachtbare Verhaltensänderung ist Lernen. Reifung ist nicht erfahrungsbasiert.", w:["Von Absicht oder Bewusstsein steht nichts in der Definition. Lernen kann auch nebenbei geschehen.",null,"Lernen kann Verhalten oder Verhaltenspotenzial ändern.","Das Kind springt allgemein höher; die Frage ist, ob Erfahrung oder Reifung die Ursache ist."]},
+ {q:"Eine Schülerin hat eine Rechenstrategie verstanden, wendet sie in der Arbeit aber vor Aufregung nicht an. Was liegt vor?", o:["Kein Lernen, weil sich das Verhalten nicht ändert","Lernen auf der Ebene des Verhaltenspotenzials","Eine Folge von Ermüdung in der Arbeit","Eine reifungsbedingte Veränderung"], a:1, ex:"Gelernt ist gelernt, auch wenn es sich (noch) nicht im Verhalten zeigt. Deshalb spricht Definition 3 von Verhalten bzw. Verhaltenspotenzial.", w:["Gelerntes kann als Verhaltenspotenzial vorliegen, ohne gezeigt zu werden.",null,"Müde ist sie nicht, sie ist aufgeregt. Und gelernt hat sie die Strategie schon vorher; hier fehlt nur die Ausführung.","Das Verstehen der Strategie beruht auf Erfahrung, nicht auf Reifung."]}
 ]},
 {id:"9-2", t:"Arten des Lernens im Überblick", html:`
 <p>Grundsätzlich unterscheidet man zwei Typen:</p>
@@ -3437,12 +3446,13 @@ check:[
 <tr><td><b>Lernen infolge wiederholter Stimulusdarbietung:</b> Habituation, Sensitivierung, Priming</td><td>klassische Konditionierung (S1 → S2)</td></tr>
 <tr><td><b>Perzeptuelles Lernen:</b> „mere exposure“, Diskriminationstraining, räumliches Lernen</td><td>operante Konditionierung (R → S)</td></tr></table>
 <p class="small muted">S = Stimulus (Reiz), R = Response (Reaktion). So steht es in Heines Baum „Strukturierung des Schwerpunkts Lernen“ (Sitzung 2, 3 und 4). <span class="erg">Ergänzung</span> Grau gedruckt sind Priming und das ganze perzeptuelle Lernen, vermutlich also nicht vertieft; rot umkreist ist jeweils der Teil, um den es in der Sitzung geht.</p>
+<p>Hier reicht die Einteilung. Habituation und Sensitivierung erklären die nächsten beiden Lektionen, die Konditionierung hat eigene Kapitel.</p>
 <div class="merk"><b>Merksatz</b><div class="mrows">
 <div><span class="ml">Nichtassoziativ</span><span>ein Reiz, oft wiederholt, die Reaktion ändert sich</span></div>
 <div><span class="ml">Assoziativ</span><span>zwei Ereignisse, die zusammen auftreten, werden verknüpft</span></div></div></div>`,
 check:[
- {q:"Was wird beim assoziativen Lernen gelernt?", o:["Reaktionen auf einen einzigen wiederholten Reiz","Kontingenzen, also das gemeinsame Auftreten von Ereignissen","Veränderte Reflexstärken durch wiederholte Reizdarbietung","Einzelne Reize, die durch Wiederholung vertraut werden"], a:1, ex:"Zum Beispiel, dass auf einen Ton Futter folgt (klassisch) oder dass auf ein Verhalten Lob folgt (operant).", w:["Das ist nichtassoziatives Lernen (Habituation, Sensitivierung).",null,"Das ist nichtassoziatives Lernen.","Das ist „mere exposure“, laut Heines Baum perzeptuelles Lernen, also nichtassoziativ."]},
- {q:"Welche Form gehört zum nichtassoziativen Lernen?", o:["Klassische Konditionierung","Operante Konditionierung","Habituation","Lernen am Modell"], a:2, ex:"Habituation und Sensitivierung sind die beiden basalen nichtassoziativen Lernprozesse.", w:["Klassische Konditionierung ist assoziativ (S → S).","Operante Konditionierung ist assoziativ (R → S).",null,"Lernen am Modell ist kein nichtassoziatives Lernen infolge wiederholter Reizdarbietung."]}
+ {q:"Was wird beim assoziativen Lernen gelernt?", o:["Reaktionen auf einen einzigen wiederholten Reiz","Kontingenzen, also das gemeinsame Auftreten von Ereignissen","Veränderte Reflexstärken durch wiederholte Reizdarbietung","Einzelne Reize, die durch Wiederholung vertraut werden"], a:1, ex:"Zum Beispiel, dass auf einen Ton Futter folgt (klassisch) oder dass auf ein Verhalten Lob folgt (operant).", w:["Ein einziger Reiz, der sich wiederholt: Das ist nichtassoziatives Lernen.",null,"Das ist nichtassoziatives Lernen.","Das ist perzeptuelles Lernen („mere exposure“) und steht im Baum bei den nichtassoziativen Formen."]},
+ {q:"Ein Kind meldet sich häufiger, seit es dafür gelobt wird. Was wird hier verknüpft?", o:["Nichts, es ist nur ein wiederholter Reiz","Zwei Reize miteinander (S → S)","Eine Reaktion mit einem Reiz (R → S)","Zwei Reaktionen miteinander (R → R)"], a:2, ex:"Das Melden ist die Reaktion (R), das Lob der Reiz (S), der darauf folgt. R → S heißt operante Konditionierung und gehört zum assoziativen Lernen.", w:["Hier treten zwei Ereignisse zusammen auf, Melden und Lob. Das ist assoziatives Lernen.","S → S wäre klassische Konditionierung. Hier ist das eigene Verhalten beteiligt.",null,"Verknüpft werden laut Folie zwei Reize oder eine Reaktion mit einem Reiz."]}
 ]},
 {id:"9-3", t:"Reflexe und Habituation", html:`
 <p>Betrachtet werden die einfachsten Reaktionen auf Reize, die angeborenen <b>Reflexe</b>. Reflexe sind <b>unwillkürlich</b>, <b>invariant</b> (immer gleich ablaufend) und <b>schnell</b>. Drei Arten:</p>
@@ -3459,7 +3469,7 @@ check:[
 <li><b>Stimulusspezifisch:</b> Bei einem neuen, unbekannten Reiz ist die ursprüngliche Reaktion sofort wieder da (<b>Dishabituation</b>).</li></ul>`,
 check:[
  {q:"Welcher Reflex ist durch Lernen nicht veränderbar?", o:["Lidschlussreflex","Schreckreflex","Patellarreflex","Alle sind veränderbar"], a:2, ex:"Beim Eigenreflex sind Reiz- und Effektort gleich; laut Folie ist keine lernbedingte Veränderung möglich.", w:["Der Lidschlussreflex ist ein Fremdreflex und lässt sich verändern, etwa konditionieren.","Auch der Schreckreflex verändert sich, etwa durch Habituation.",null,"Der Patellarreflex als Eigenreflex ist laut Folie nicht lernbedingt veränderbar."]},
- {q:"Eine Klasse hat sich an das Brummen des Beamers gewöhnt. Plötzlich piept der Rauchmelder, und alle schrecken hoch. Welche Eigenschaft der Habituation zeigt sich?", o:["Spontanerholung nach einer Pause","Stimulusspezifität (Dishabituation)","Sensitivierung durch hohe Erregung","Reversibilität durch Zeitablauf"], a:1, ex:"Die Habituation gilt nur für den gewohnten Reiz. Ein neuer Reiz löst die volle Reaktion aus.", w:["Spontanerholung kommt nach einer Pause mit demselben Reiz; hier ist es ein neuer Reiz.",null,"Die Klasse reagiert nicht stärker auf das Brummen, sondern voll auf einen neuen Reiz.","Reversibilität zeigt sich nach einer Pause, nicht bei einem neuen Reiz."]}
+ {q:"Eine Klasse hat sich an das Brummen des Beamers gewöhnt. Plötzlich piept der Rauchmelder, und alle schrecken hoch. Welche Eigenschaft der Habituation zeigt sich?", o:["Spontanerholung nach einer Pause","Stimulusspezifität (Dishabituation)","Geringe Reizintensität, darum schnelle Gewöhnung","Reversibilität durch Zeitablauf"], a:1, ex:"Die Habituation gilt nur für den gewohnten Reiz. Ein neuer Reiz löst die volle Reaktion aus.", w:["Spontanerholung kommt nach einer Pause mit demselben Reiz; hier ist es ein neuer Reiz.",null,"Schwache Reize erklären, warum man sich an das Brummen gewöhnt, nicht die volle Reaktion auf den Rauchmelder.","Reversibilität zeigt sich nach einer Pause, nicht bei einem neuen Reiz."]}
 ]},
 {id:"9-4", t:"Sensitivierung und der Schulalltag", html:`
 <p><b>Sensitivierung</b> ist das Gegenstück zur Habituation: Die Reflexreaktion auf einen Reiz wird bei wiederholter Darbietung <b>stärker</b> (Reaktionsstärke, Häufigkeit).</p>
@@ -3477,7 +3487,8 @@ check:[
 <p><b>Schulbezug:</b> In ersten Klassen wurden im Unterricht durchschnittlich 60 bis 85 dB gemessen (Schönwälder et al., 2004), eine Bohrmaschine liegt bei etwa 90 dB. Lärm und Prüfungsstress erhöhen das Erregungsniveau und begünstigen damit Sensitivierung. Für Lehrkräfte heißt das: Lärm senken und eine ruhige Atmosphäre schaffen, besonders in Prüfungen.</p>`,
 check:[
  {q:"Unter welchen Bedingungen ist Sensitivierung besonders wahrscheinlich?", o:["Geringe Reizintensität, niedriges Erregungsniveau","Hohe Reizintensität, hohes Erregungsniveau","Viele regelmäßige Wiederholungen eines schwachen Reizes","Wenn der Reiz neu ist"], a:1, ex:"Bei schwachen, regelmäßigen Reizen und niedrigem Arousal tritt eher Habituation auf.", w:["Umgekehrt: Geringe Intensität und niedrige Erregung begünstigen Habituation.",null,"Viele Wiederholungen eines schwachen Reizes führen eher zu Habituation.","Neuheit allein reicht nicht; entscheidend sind Intensität und Erregungsniveau."]},
- {q:"Nach einem lauten Knall zuckt man auch bei einer zufallenden Tür stark zusammen. Welche Eigenschaft der Sensitivierung zeigt sich?", o:["Sie ist streng stimulusspezifisch","Sie ist weniger stimulusspezifisch","Spontanerholung nach dem Knall","Dishabituation durch einen neuen Reiz"], a:1, ex:"Das allgemeine Erregungsniveau ist gestiegen, deshalb wirkt sich die Sensitivierung auch auf andere Reize aus.", w:["Gerade nicht: Sensitivierung auf S1 verstärkt auch die Reaktion auf S2.",null,"Spontanerholung gehört zur Habituation und braucht eine Pause.","Dishabituation setzt eine vorherige Habituation voraus."]}
+ {q:"Nach einem lauten Knall zuckt man auch bei einer zufallenden Tür stark zusammen. Welche Eigenschaft der Sensitivierung zeigt sich?", o:["Sie ist streng stimulusspezifisch","Sie ist weniger stimulusspezifisch","Spontanerholung nach dem Knall","Dishabituation durch einen neuen Reiz"], a:1, ex:"Das allgemeine Erregungsniveau ist gestiegen, deshalb wirkt sich die Sensitivierung auch auf andere Reize aus.", w:["Gerade nicht: Sensitivierung auf S1 verstärkt auch die Reaktion auf S2.",null,"Spontanerholung gehört zur Habituation und braucht eine Pause.","Dishabituation setzt eine vorherige Habituation voraus."]},
+ {q:"Was haben Habituation und Sensitivierung gemeinsam?", o:["Beide verknüpfen zwei Reize miteinander (S → S)","Beide sind nichtassoziatives Lernen","Beide schwächen eine Reaktion ab","Beide brauchen eine Belohnung"], a:1, ex:"Beide entstehen, weil ein Reiz wiederholt auftritt. Verknüpft wird nichts.", w:["S → S ist klassische Konditionierung, also assoziatives Lernen.",null,"Das gilt nur für Habituation. Bei Sensitivierung wird die Reaktion stärker.","Eine Belohnung spielt nur beim operanten Lernen eine Rolle (R → S)."]}
 ]}
 ];
 
@@ -3573,7 +3584,7 @@ LESSONS[11]=[
 <p><b>Instrumentelles Lernen</b> allgemein: Latenz, Geschwindigkeit, Wahrscheinlichkeit bzw. Häufigkeit eines Verhaltens verändern sich, nachdem eine Verstärkung <b>kontingent</b> zu diesem Verhalten gemacht wird (assoziatives Lernen). Das Verhalten kann mehr oder weniger komplex sein (vgl. <b>Shaping</b>).</p>
 <p><b>Skinners Konzeption</b>: Anders als beim reflexartigen (reaktiven) Verhalten der klassischen Konditionierung steht komplexeres Verhalten im Fokus, das auf die Umwelt wirkt („operates on“): <b>operantes Verhalten</b>. „Instrumentelles Lernen“ passt eher auf natürliche Situationen, Skinner untersuchte vor allem kontrollierte Lernexperimente (<b>operante Konditionierung</b>).</p>`,
 check:[
- {q:"Was beobachtete Thorndike bei den Katzen in den Problemkäfigen?", o:["Sie fanden die Lösung sofort durch Nachdenken","Die Zeit bis zur Befreiung sank mit jeder Wiederholung","Sie lernten durch Zuschauen bei Katzen, die sich schon befreit hatten","Sie reagierten reflexartig auf einen Ton"], a:1, ex:"Trial and Error: Erst zufällig, dann immer schneller, die Latenz sinkt.", w:["Die Lösung wurde zufällig gefunden, nicht durch Einsicht.",null,"Thorndike beschreibt Versuch und Irrtum, kein Beobachtungslernen.","Reflexe auf einen Ton gehören zur klassischen Konditionierung."]},
+ {q:"Was beobachtete Thorndike bei den Katzen in den Problemkäfigen?", o:["Sie fanden die Lösung sofort durch Nachdenken","Die Zeit bis zur Befreiung sank mit jeder Wiederholung","Sie lernten durch Zuschauen bei Katzen, die sich schon befreit hatten","Sie reagierten reflexartig auf einen Ton"], a:1, ex:"Trial and Error: Erst zufällig, dann immer schneller, die Latenz sinkt.", w:["Die Lösung wurde zufällig gefunden, nicht durch Einsicht.",null,"Thorndike beschreibt Versuch und Irrtum: Jede Katze probiert selbst, bis es zufällig klappt.","Reflexe auf einen Ton gehören zur klassischen Konditionierung."]},
  {q:"Was unterscheidet operantes Verhalten nach Skinner vom Verhalten bei der klassischen Konditionierung?", o:["Es ist reflexartig und wird vom Reiz ausgelöst","Es wirkt auf die Umwelt ein","Es braucht keinen Reiz","Es ist angeboren"], a:1, ex:"Operant heißt: Das Verhalten „operates on“ die Umwelt. Klassisch konditioniert werden reflexartige, reaktive Reaktionen.", w:["Reflexartiges (reaktives) Verhalten ist gerade das der klassischen Konditionierung.",null,"Auch operantes Verhalten steht in Beziehung zu Reizen, nämlich zu den Konsequenzen.","Angeborenes ist kein Lernen."]}
 ]},
 {id:"11-1", t:"Die vier operanten Konsequenzen", html:`
@@ -3652,7 +3663,7 @@ check:[
 <tr><td><b>Snoopy</b> (Fall 4)</td><td>dem Zaun nähern → schrilles Piepsen, also kommt etwas Aversives hinzu. Er meidet den Zaun.</td><td>positive Bestrafung</td></tr></table>
 <div class="merk"><b>Merksatz</b>Immer zuerst fragen: Wessen Verhalten betrachte ich? Dieselbe Szene (Mutter und Lina) enthält zwei verschiedene Lernprozesse, je nachdem, auf wen man schaut.</div>`,
 check:[
- {q:"Was ist laut Folie zentral für die Entstehung erlernter Hilflosigkeit?", o:["Zu häufige Verstärkung durch die Umwelt","Fehlende Kontingenz von Verhalten und Konsequenz","Eine einmalige, aber sehr starke und unerwartete Bestrafung","Die Beobachtung eines hilflosen Modells"], a:1, ex:"Die Person erfährt, dass ihre Reaktion die Konsequenz nicht kontrolliert.", w:["Häufige Verstärkung setzt gerade Kontingenz voraus.",null,"Stärke allein ist nicht entscheidend, sondern die Unkontrollierbarkeit.","Beobachtungslernen ist eine andere Lernform. Hilflosigkeit entsteht durch eigene Erfahrung."]},
+ {q:"Was ist laut Folie zentral für die Entstehung erlernter Hilflosigkeit?", o:["Zu häufige Verstärkung durch die Umwelt","Fehlende Kontingenz von Verhalten und Konsequenz","Eine einmalige, aber sehr starke und unerwartete Bestrafung","Eine zu geringe Lernfähigkeit von Geburt an"], a:1, ex:"Die Person erfährt, dass ihre Reaktion die Konsequenz nicht kontrolliert.", w:["Häufige Verstärkung setzt gerade Kontingenz voraus.",null,"Stärke allein ist nicht entscheidend, sondern die Unkontrollierbarkeit.","Umgekehrt: Die verminderte Lernfähigkeit ist eine Folge der Hilflosigkeit, nicht ihre Ursache."]},
  {q:"Fall 2 aus der Vorlesung, Fokus Mutter: Sie kauft die Süßigkeit, das Weinen hört auf, beim nächsten Mal kauft sie schon früher. Was liegt vor?", o:["Positive Verstärkung","Negative Verstärkung","Negative Bestrafung","Positive Bestrafung"], a:1, ex:"Das Verhalten der Mutter (kaufen) wird häufiger, weil dadurch etwas Aversives (Quengeln, Weinen) entfernt wird.", w:["Positive Verstärkung gilt für Lina: Sie bekommt etwas Angenehmes. Für die Mutter fällt etwas weg.",null,"Bestrafung macht ein Verhalten seltener. Das Kaufen wird aber häufiger.","Bei positiver Bestrafung käme etwas Unangenehmes hinzu und das Verhalten würde seltener."]}
 ]}
 ];
@@ -3729,7 +3740,7 @@ check:[
 <tr><td><b>Aufmerksamkeitslenkung</b></td><td>Das Verhalten eines Artgenossen verändert die Salienz eines Reizes</td><td>Zeigegeste</td></tr></table>
 <div class="merk"><b>Merksatz</b>Beobachtungslernen: eine neue Verhaltenskopie, die bleibt. Ansteckung und Aufmerksamkeitslenkung: kurzfristig, ohne dass etwas Neues erworben wird.</div>`,
 check:[
- {q:"Im Klassenraum gähnt eine Schülerin, kurz darauf gähnen drei weitere. Was liegt vor?", o:["Beobachtungslernen","Verhaltensansteckung","Aufmerksamkeitslenkung","Stellvertretende Verstärkung"], a:1, ex:"Ein instinktives Verhaltensmuster wird nach Beobachtung ausgeführt, kurzfristig und ohne Erwerb von etwas Neuem.", w:["Beobachtungslernen erwirbt ein neues Verhalten dauerhaft. Gähnen ist instinktiv.",null,"Aufmerksamkeitslenkung hieße, dass ein Reiz durch das Verhalten anderer auffälliger wird, etwa durch Zeigen.","Hier wird nichts verstärkt, das Gähnen wird einfach ausgelöst."]},
+ {q:"Im Klassenraum gähnt eine Schülerin, kurz darauf gähnen drei weitere. Was liegt vor?", o:["Beobachtungslernen","Verhaltensansteckung","Aufmerksamkeitslenkung","Klassische Konditionierung"], a:1, ex:"Ein instinktives Verhaltensmuster wird nach Beobachtung ausgeführt, kurzfristig und ohne Erwerb von etwas Neuem.", w:["Beobachtungslernen erwirbt ein neues Verhalten dauerhaft. Gähnen ist instinktiv.",null,"Aufmerksamkeitslenkung hieße, dass ein Reiz durch das Verhalten anderer auffälliger wird, etwa durch Zeigen.","Es werden keine zwei Reize gekoppelt. Das Gähnen der anderen löst das eigene direkt aus."]},
  {q:"Was gilt laut Folie für Beobachtungslernen?", o:["Es setzt voraus, dass das Modell bewusst lehren will","Es findet ausschließlich bei Menschen statt, nicht bei Tieren","Es ist unabhängig davon, ob das Lernen bewusst geschieht","Es führt nur zu einer kurzfristigen Änderung im Verhalten"], a:2, ex:"Weder Beobachter noch Modell müssen wissen, dass gelernt wird.", w:["Das Modell muss nichts davon wissen.","Die Folie nennt ausdrücklich Mensch und Tier.",null,"Kurzfristig sind gerade die einfacheren Formen wie Verhaltensansteckung."]}
 ]},
 {id:"12-3", t:"Determinanten und Selbstwirksamkeitserwartung", html:`
@@ -3833,8 +3844,8 @@ LESSONS[2]=[
 <p><b>Vergessen</b> bezeichnet den Verlust von zugreifbarer Information.</p>
 <div class="merk"><b>Merksatz</b>Enkodieren, speichern, abrufen. Vergessen heißt: Die Information ist nicht mehr zugreifbar.</div>`,
 check:[
- {q:"Wie definiert Heine Gedächtnis?", o:["Als fester Ort, an dem aufgenommene Information dauerhaft aufbewahrt wird","Als Fortbestehen aufgenommener Information über die Zeit, das sie verfügbar macht","Als relativ dauerhafte Veränderung des Verhaltens oder Verhaltenspotenzials durch Erfahrung","Als aktives System, das Information für die aktuelle Aufgabe bereithält"], a:1, ex:"So steht es auf der Folie. Die Sicht als „Ort“ ist nur eine von zwei Konzeptionen (strukturell).", w:["Das ist nur die strukturelle Sicht mit räumlicher Metapher, nicht die Definition.",null,"Das ist die Definition von Lernen, nicht von Gedächtnis.","Das beschreibt das Arbeitsgedächtnis (Baddeley & Hitch), nicht Gedächtnis allgemein."]},
- {q:"Welche Sicht betrachtet Gedächtnis als dynamisch?", o:["Die strukturelle Sicht","Die prozedurale Sicht","Das modale Modell","Die Speichersicht"], a:1, ex:"Prozedural: Gedächtnis sind die Prozesse, durch die Gedächtnisinhalte entstehen.", w:["Die strukturelle Sicht arbeitet mit räumlichen Metaphern, also eher statisch.",null,"Das modale Modell ist ein Mehrspeichermodell, also strukturell gedacht.","„Speicher“ ist gerade die räumliche Metapher der strukturellen Sicht."]}
+ {q:"Wie definiert Heine Gedächtnis?", o:["Als fester Ort, an dem aufgenommene Information dauerhaft aufbewahrt wird","Als Fortbestehen aufgenommener Information über die Zeit, das sie verfügbar macht","Als relativ dauerhafte Veränderung des Verhaltens oder Verhaltenspotenzials durch Erfahrung","Als Verlust von Information, auf die man nicht mehr zugreifen kann"], a:1, ex:"So steht es auf der Folie. Die Sicht als „Ort“ ist nur eine von zwei Konzeptionen (strukturell).", w:["Das ist nur die strukturelle Sicht mit räumlicher Metapher, nicht die Definition.",null,"Das ist die Definition von Lernen, nicht von Gedächtnis.","Das ist die Definition von Vergessen."]},
+ {q:"Welche Sicht betrachtet Gedächtnis als dynamisch?", o:["Die strukturelle Sicht","Die prozedurale Sicht","Beide Sichten gleichermaßen","Die Speichersicht"], a:1, ex:"Prozedural: Gedächtnis sind die Prozesse, durch die Gedächtnisinhalte entstehen.", w:["Die strukturelle Sicht arbeitet mit räumlichen Metaphern, also eher statisch.",null,"Nur die prozedurale Sicht ist dynamisch; die strukturelle denkt an einen Ort.","„Speicher“ ist gerade die räumliche Metapher der strukturellen Sicht."]}
 ]},
 {id:"2-2", t:"Das modale Modell (Atkinson & Shiffrin, 1968)", html:`
 <p>Das <b>Mehrkomponentenmodell</b> (modales Modell) von <b>Atkinson & Shiffrin (1968)</b> nimmt unterschiedliche Gedächtnissysteme an. Sie unterscheiden sich in</p>
@@ -3846,7 +3857,7 @@ check:[
 <p>Der Weg: Reizinformation → sensorischer Speicher → (durch <b>Aufmerksamkeit</b>) Kurzzeitspeicher → (Transfer) Langzeitgedächtnis. Aus dem Langzeitgedächtnis wird in den Kurzzeitspeicher <b>abgerufen</b>. Kontrollprozesse im Kurzzeitspeicher sind z. B. Wiederholen (Rehearsal) und Elaboration.</p>`,
 check:[
  {q:"Worin unterscheiden sich die Speicher im modalen Modell laut Folie nicht?", o:["Zeitliche Constraints","Kapazitäts-Constraints","Vergessensmechanismen","Persönlichkeit"], a:3, ex:"Genannt sind zeitliche Constraints, Kapazität, Vergessensmechanismen und neuroanatomische Basis.", w:["Zeitliche Constraints sind ein Unterscheidungsmerkmal (unter 1 Sek., mehrere Sek., beliebig).","Kapazität ist ein Unterscheidungsmerkmal.","Vergessensmechanismen sind ein Unterscheidungsmerkmal (Zerfall, Interferenz).",null]},
- {q:"Wie lange hält der Kurzzeitspeicher Information im modalen Modell?", o:["Unter einer Sekunde, dann zerfällt die Spur","Mehrere Sekunden, länger mit Rehearsal","Etwa 20 Minuten, solange die Aufmerksamkeit bleibt","Bis zum nächsten Schlaf, in dem konsolidiert wird"], a:1, ex:"Ohne Wiederholung geht die Information nach Sekunden verloren. Rehearsal hält sie aktiv.", w:["Unter einer Sekunde gilt für den sensorischen Speicher.",null,"Ohne Rehearsal geht Information nach etwa 20 Sekunden verloren, nicht nach Minuten.","Konsolidierung im Schlaf betrifft das Langzeitgedächtnis."]}
+ {q:"Wie lange hält der Kurzzeitspeicher Information im modalen Modell?", o:["Unter einer Sekunde, dann zerfällt die Spur","Mehrere Sekunden, länger mit Rehearsal","Etwa 20 Minuten, solange die Aufmerksamkeit bleibt","Beliebig lange, auch ohne Rehearsal"], a:1, ex:"Ohne Wiederholung geht die Information nach Sekunden verloren. Rehearsal hält sie aktiv.", w:["Unter einer Sekunde gilt für den sensorischen Speicher.",null,"Ohne Rehearsal geht Information nach etwa 20 Sekunden verloren, nicht nach Minuten.","Beliebige Dauer gilt für das Langzeitgedächtnis."]}
 ]},
 {id:"2-3", t:"Gedächtnissysteme und semantisches Netzwerk", html:`
 <p>Heines Übersicht der Gedächtnissysteme:</p>
@@ -4155,7 +4166,7 @@ LESSONS[10]=[
 <div class="merk"><b>Merksatz</b>Gelernt wird eine Verknüpfung zweier Reize (S1 → S2). Das eigene Verhalten spielt keine Rolle, anders als bei der operanten Konditionierung.</div>`,
 check:[
  {q:"Bei „Little Albert“: Was ist die Ratte nach dem Lernen?", o:["Unkonditionierter Reiz (US)","Konditionierter Reiz (CS)","Unkonditionierte Reaktion (UR)","Konditionierte Reaktion (CR)"], a:1, ex:"Die Ratte war vorher neutral. Durch die Kopplung mit dem lauten Ton löst sie jetzt Angst aus, sie ist also der CS.", w:["Der US ist der laute Ton, der die Schreckreaktion von sich aus auslöst.",null,"Eine Reaktion ist ein Verhalten des Kindes, kein Reiz.","Die CR ist die Angstreaktion auf die Ratte, nicht die Ratte selbst."]},
- {q:"Was unterscheidet die Konditionierung bei Pawlows Hunden von der bei „Little Albert“?", o:["Bei Pawlow wird ein Verhalten belohnt","Pawlow ist appetitiv, Albert aversiv","Bei Albert wird ein neutraler Reiz mit einem CS gekoppelt","Bei Albert ist die CR angeboren, bei Pawlow gelernt"], a:1, ex:"Futter ist ein angenehmer, ein lauter Ton ein unangenehmer US. Albert ist das Beispiel für Furchtkonditionierung.", w:["Belohnung eines Verhaltens wäre operante Konditionierung.",null,"Das wäre Konditionierung zweiter Ordnung. Bei Albert ist der laute Knall ein US.","In beiden Fällen ist die CR gelernt; angeboren ist nur die UR."]}
+ {q:"Was unterscheidet die Konditionierung bei Pawlows Hunden von der bei „Little Albert“?", o:["Bei Pawlow wird ein Verhalten belohnt","Pawlow ist appetitiv, Albert aversiv","Albert lernt ganz ohne unkonditionierten Reiz","Bei Albert ist die CR angeboren, bei Pawlow gelernt"], a:1, ex:"Futter ist ein angenehmer, ein lauter Ton ein unangenehmer US. Albert ist das Beispiel für Furchtkonditionierung.", w:["Belohnung eines Verhaltens wäre operante Konditionierung.",null,"Auch bei Albert gibt es einen US: den lauten Ton.","In beiden Fällen ist die CR gelernt; angeboren ist nur die UR."]}
 ]},
 {id:"kk-2", t:"Unterdrückung, Löschung und Spontanerholung", html:`
 <p>Klassische Konditionierung bezieht sich nicht nur auf das Verstärken, sondern auch auf das <b>Unterdrücken</b> von Verhalten. Beispiel auf der Folie: Ein Ton (NS) kündigt einen Schock (US) an, der Erstarren (Freezing) auslöst. Danach löst der Ton allein Freezing aus.</p>
@@ -4165,7 +4176,7 @@ check:[
 <li><b>Spontanerholung</b>: das Wiederaufflackern einer gelöschten CR auf den CS nach einer Ruhephase.</li></ul>
 <div class="merk"><b>Schulbezug</b>Angst vor einem Fach lässt sich abschwächen, wenn das Fach immer wieder ohne die unangenehme Erfahrung erlebt wird. Nach den Ferien kann sie aber kurz wieder aufflackern (Spontanerholung).</div>`,
 check:[
- {q:"Wie wird eine konditionierte Reaktion gelöscht? Indem man …", o:["den US häufiger allein darbietet","den CS wiederholt ohne den US darbietet","den CS mit einem neuen neutralen Reiz koppelt","den CS und den US gleichzeitig darbietet"], a:1, ex:"Extinktion: CS (Glocke) immer wieder ohne US (Futter). Die CR schwächt sich ab.", w:["Der US allein ändert nichts an der Verknüpfung des CS.",null,"Das ist Konditionierung zweiter Ordnung, keine Löschung.","Gemeinsame Darbietung hält die Assoziation aufrecht; Löschung heißt CS ohne US."]},
+ {q:"Wie wird eine konditionierte Reaktion gelöscht? Indem man …", o:["den US häufiger allein darbietet","den CS wiederholt ohne den US darbietet","den CS mit einem neuen neutralen Reiz koppelt","den CS und den US gleichzeitig darbietet"], a:1, ex:"Extinktion: CS (Glocke) immer wieder ohne US (Futter). Die CR schwächt sich ab.", w:["Der US allein ändert nichts an der Verknüpfung des CS.",null,"Dann käme nur ein weiterer Reiz dazu. Gelöscht wird, indem der US ausbleibt.","Gemeinsame Darbietung hält die Assoziation aufrecht; Löschung heißt CS ohne US."]},
  {q:"Warum ist eine verzögerte Darbietung des US der Standard?", o:["Weil der CS dadurch den US vorhersagt","Weil der US sonst zu stark wirkt","Weil so die Löschung schneller geht","Weil der US so seltener gebraucht wird und Löschung ausbleibt"], a:0, ex:"Der CS kommt zuerst und wird so zum Signal, er ist prädiktiv.", w:[null,"Die Stärke des US hängt nicht an der Reihenfolge.","Löschung hat mit der Reihenfolge beim Erwerb nichts zu tun.","Die Verzögerung macht den CS prädiktiv; mit Löschung hat das nichts zu tun."]}
 ]},
 {id:"kk-3", t:"Generalisierung, Diskrimination und Stärke", html:`
@@ -4456,8 +4467,8 @@ check:[
 <li><b>global-local:</b> Eine große Figur besteht aus kleinen Figuren. Mal ist die große (global), mal die kleine Form (lokal) zu benennen; bei inkonsistenten Figuren muss man zwischen den Ebenen umschalten.</li></ul></div>
 <p class="small muted">Folien 21–22 (Sitzung 6)</p>`,
 check:[
- {q:"Welches Maß liefert der Wisconsin Card Sorting-Test?", o:["Die Gedächtnisspanne (7 ± 2)","Die Perseveration","Die Reaktionszeit beim Stoppen","Den Prozentrang im Updating"], a:1, ex:"Gemessen wird, wie oft jemand an der alten Sortierregel festhält.", w:["Die Spanne misst das KZG, nicht der WCST.",null,"Das Stoppen misst die stop-signal-Aufgabe (Inhibition).","Der WCST ist ein komplexes Maß über mehrere Aspekte, kein reines Updating-Maß."]},
- {q:"Welches Paradigma lädt vor allem auf Updating?", o:["Die global-local-Aufgabe","Die stop-signal-Aufgabe","Die n-back-Aufgabe","Der Marshmallow-Test"], a:2, ex:"Bei n-back muss der Inhalt des Arbeitsgedächtnisses laufend aktualisiert werden.", w:["global-local lädt auf Switching.","stop-signal lädt auf Inhibition.",null,"Der Marshmallow-Test misst Gratifikationsaufschub, also Selbststeuerung."]}
+ {q:"Welches Maß liefert der Wisconsin Card Sorting-Test?", o:["Die Gedächtnisspanne (7 ± 2)","Die Perseveration","Die Reaktionszeit beim Stoppen","Die Zahl gemerkter Buchstaben"], a:1, ex:"Gemessen wird, wie oft jemand an der alten Sortierregel festhält.", w:["Die Spanne misst das KZG, nicht der WCST.",null,"Das Stoppen misst die stop-signal-Aufgabe (Inhibition).","Mit Buchstaben arbeitet die n-back-Aufgabe (Updating)."]},
+ {q:"Welches Paradigma lädt vor allem auf Updating?", o:["Die global-local-Aufgabe","Die stop-signal-Aufgabe","Die n-back-Aufgabe","Der Wisconsin Card Sorting-Test"], a:2, ex:"Bei n-back muss der Inhalt des Arbeitsgedächtnisses laufend aktualisiert werden.", w:["global-local lädt auf Switching.","stop-signal lädt auf Inhibition.",null,"Der WCST fordert mehrere Aspekte zugleich und lädt nicht auf einen einzelnen."]}
 ]},
 {id:"6-4", t:"Entwicklung und Förderung", html:`
 <p>Exekutive Funktionen gehören zu den <b>am spätesten reifenden</b> kognitiven Funktionen. Die Basis ist die späte Reifung des <b>präfrontalen Kortex</b> (PFC): Er erreicht in der Ontogenese als <b>letzte Hirnregion</b> die volle Reife, vor allem wegen der späten <b>Myelinisierung</b>, die erst in der <b>Adoleszenz</b> abgeschlossen ist.</p>
@@ -4682,7 +4693,7 @@ LESSONS[5]=[
 <div class="ergbox"><p><span class="erg">Ergänzung</span> Im <b>INVO-Modell</b> von Hasselhorn & Gold (2013), einem Bild aus Zahnrädern um „erfolgreiches Lernen“, hebt Heine das Rad <b>„Motivation und Selbstkonzept“</b> hervor. Es gehört zur <b>motivational-volitionalen</b> Seite, zusammen mit „Volition und lernbegleitende Emotionen“. Auf der kognitiven Seite stehen selektive Aufmerksamkeit und Arbeitsgedächtnis, Strategien und metakognitive Regulation sowie Vorwissen.</p></div>
 <p class="small muted">Folien 23–26 (Sitzung 7), 5–8 (Sitzung 8)</p>`,
 check:[
- {q:"Durch welche drei Parameter lässt sich motiviertes Verhalten laut Folie beschreiben?", o:["Richtung, Intensität und Dauer","Anreiz, Erwartung und Wert","Aufmerksamkeit, Latenz und Wahl","Autonomie, Kompetenz und Eingebundenheit"], a:0, ex:"Motivation ist ein Zustand/Prozess, der zu Verhalten führt, beschreibbar durch Richtung, Intensität und Dauer.", w:[null,"Das sind Bausteine der Erwartungs-Wert-Theorie nach Atkinson, keine Parameter des Verhaltens.","Das sind drei der sieben overten Manifestationen, nicht die drei Parameter.","Das sind die drei Grundbedürfnisse der Selbstbestimmungstheorie."]},
+ {q:"Durch welche drei Parameter lässt sich motiviertes Verhalten laut Folie beschreiben?", o:["Richtung, Intensität und Dauer","Einsetzen, Fortführen und Beenden","Aufmerksamkeit, Latenz und Wahl","Motivation, Fähigkeit und Situation"], a:0, ex:"Motivation ist ein Zustand/Prozess, der zu Verhalten führt, beschreibbar durch Richtung, Intensität und Dauer.", w:[null,"Danach fragen drei der fünf Leitfragen, das sind nicht die Parameter.","Das sind drei der sieben overten Manifestationen, nicht die drei Parameter.","Daraus setzt sich bei Viteles die Leistung zusammen."]},
  {q:"Was folgt aus dem Multiplikationszeichen in der Formel von Viteles (1953)?", o:["Fähigkeit gleicht fehlende Motivation vollständig aus","Bei Motivation null spielen Fähigkeiten keine Rolle","Situative Einschränkungen werden mit Motivation multipliziert","Leistung ist die Summe aus Motivation und Fähigkeit"], a:1, ex:"(Motivation × Fähigkeit) − situative Einschränkungen = Leistung. Ein Faktor null macht das Produkt null.", w:["Gerade nicht: Ist Motivation null, ist das Produkt null, egal wie hoch die Fähigkeit ist.",null,"Situative Einschränkungen werden abgezogen, nicht multipliziert.","Es ist ein Produkt, keine Summe."]}
 ]},
 {id:"5-2", t:"Person as machine: Push und Pull", html:`
@@ -4700,7 +4711,7 @@ check:[
 <p class="small muted">Folien 27–28 (Sitzung 7), 9–10 (Sitzung 8)</p>`,
 check:[
  {q:"Was unterscheidet Push- von Pull-Theorien?", o:["Push: internale Antriebe; Pull: externale Anreize","Push: Verstärker; Pull: Triebe und Bedürfnisse","Push: bewusste Ziele; Pull: unbewusste Triebe","Push: Person as scientist; Pull: Person as machine"], a:0, ex:"Push-Theorien betonen internale Antriebsfaktoren (Triebe, Bedürfnisse), Pull-Theorien externale Faktoren (primäre und sekundäre Verstärker).", w:[null,"Genau vertauscht.","Bewusste Ziele gehören zu Person as scientist; beide Traditionen sind Person as machine.","Beide gehören zu Person as machine."]},
- {q:"Welche Theorie zählt Heine zu den Bedürfnistheorien?", o:["Hulls Triebtheorie","Adams' Equity-Theorie","Maslows Pyramide","Atkinsons Risikowahl-Modell"], a:2, ex:"Bedürfnistheorien: Maslow, Alderfer, Herzberg, Rogers.", w:["Hull steht bei den Triebtheorien.","Equity gehört zu Person as scientist.",null,"Atkinson ist eine Erwartungs-Wert-Theorie."]}
+ {q:"Wer gehört laut Heine zu den Bedürfnistheorien?", o:["Hull","Freud","Maslow","Weiner"], a:2, ex:"Bedürfnistheorien: Maslow, Alderfer, Herzberg, Rogers.", w:["Hull steht bei den Triebtheorien.","Freud steht wie Hull bei den Triebtheorien.",null,"Von Weiner (1992) stammen die beiden Metaphern, mit denen Heine die Theorien ordnet."]}
 ]},
 {id:"5-3", t:"Maslow, Person as scientist und Equity", html:`
 <p><b>Maslows Pyramide</b> (Bedürfnistheorie, Person as machine) hat fünf Stufen, von unten nach oben:</p>
@@ -4985,7 +4996,7 @@ LESSONS[4]=[
 <div class="ergbox"><p><span class="erg">Ergänzung</span> Im <b>INVO-Modell</b> (Hasselhorn & Gold, 2013) kreist Heine diesmal das Rad <b>„Volition und lernbegleitende Emotionen“</b> ein. Es liegt auf der motivational-volitionalen Seite des erfolgreichen Lernens.</p></div>
 <p class="small muted">Folien 12–17 (Sitzung 9)</p>`,
 check:[
- {q:"Welche drei Manifestationsebenen von Emotion nennt Heine?", o:["Arousal, Valenz und Bewertung der Situation","Reiz, Reaktion und Konsequenz","Körper, Verhalten, Kognition","Gesichtsausdruck, Stimme und Körperhaltung"], a:2, ex:"Körper (Gesichtsausdruck, Physiologie), Verhalten (Handlungstendenzen), Kognition (Erleben, Regulation, Bewertung).", w:["Arousal und Valenz sind die Dimensionen des Circumplex-Modells.","Das ist das Schema der operanten Konditionierung.",null,"Der Gesichtsausdruck ist nur ein Teil der Ebene Körper."]},
+ {q:"Welche drei Manifestationsebenen von Emotion nennt Heine?", o:["Sympathikus, Parasympathikus und Gleichgewicht","Reiz, Reaktion und Konsequenz","Körper, Verhalten, Kognition","Gesichtsausdruck, Stimme und Körperhaltung"], a:2, ex:"Körper (Gesichtsausdruck, Physiologie), Verhalten (Handlungstendenzen), Kognition (Erleben, Regulation, Bewertung).", w:["Das beschreibt nur die autonome Regulation, also einen Teil der Ebene Körper.","Das ist das Schema der operanten Konditionierung.",null,"Der Gesichtsausdruck ist nur ein Teil der Ebene Körper."]},
  {q:"Was unterscheidet Stimmungen von Emotionen?", o:["Sie sind weniger reaktiv und dauern länger","Sie sind intensiver, dafür zeitlich kürzer","Sie sind stärker auf einen bestimmten Auslöser bezogen","Sie zeigen sich nur auf der körperlichen Ebene"], a:0, ex:"Stimmungen: weniger spezifisch, weniger intensiv, zeitlich ausgedehnt, weniger reaktiv.", w:[null,"Genau umgekehrt: weniger intensiv und zeitlich ausgedehnt.","Umgekehrt: Stimmungen sind weniger spezifisch.","Davon steht nichts auf der Folie; abgegrenzt wird nach Spezifität, Intensität, Dauer und Reaktivität."]},
  {q:"Was bewirken parasympathische Prozesse?", o:["Sie erhöhen Herzschlag und Blutzucker","Sie bereiten den Körper auf Flucht vor","Sie vergrößern die Pupillen bei Gefahr","Sie stellen das Gleichgewicht her"], a:3, ex:"Der Parasympathikus arbeitet gegenläufig zum Sympathikus: Herstellung des Äquilibriums.", w:["Das leistet der Sympathikus.","Vorbereitung auf Aktivität ist sympathisch.","Auch die Pupillenerweiterung ist sympathisch.",null]}
 ]},
@@ -5247,7 +5258,7 @@ LESSONS[8]=[
 <div class="ergbox"><p><span class="erg">Ergänzung</span> Das Balkendiagramm zeigt den Wochenlohn nach IQ-Fünftel für drei Abschlüsse. In <b>jeder</b> Abschlussgruppe verdienen Personen mit höherem IQ mehr. Das ist mit „unabhängig vom Ausbildungsniveau“ gemeint.</p></div>
 <p class="small muted">Folien 5–6 (Sitzung 10)</p>`,
 check:[
- {q:"Wie definiert Piaget Intelligenz?", o:["Als das, was ein Intelligenztest misst","Als adaptives Denken und Handeln","Als angeborenes allgemeines Leistungsniveau","Als Summe von neun unabhängigen Fähigkeiten"], a:1, ex:"Piaget, Entwicklungspsychologe: adaptives Denken und Handeln.", w:["Das ist Borings Definition.",null,"Das ist Spearmans g-Faktor.","Das erinnert an Gardners multiple Intelligenzen."]},
+ {q:"Wie definiert Piaget Intelligenz?", o:["Als das, was ein Intelligenztest misst","Als adaptives Denken und Handeln","Als Anpassen, Auswählen und Formen der Umwelt","Als Erfolg in Schule und Beruf"], a:1, ex:"Piaget, Entwicklungspsychologe: adaptives Denken und Handeln.", w:["Das ist Borings Definition.",null,"Das ist die Definition von Sternberg.","Damit hängt der IQ zusammen, es ist aber keine Definition."]},
  {q:"Wie hoch korreliert der IQ laut Folie mit dem allgemeinen Schulerfolg?", o:["r ≈ .10","r ≈ .90","r ≈ .70","r ≈ .40"], a:3, ex:"Schulerfolg ≈ .40, Leistungstests und Job-Performanz ≈ .50.", w:["Das wäre fast kein Zusammenhang.","So hoch ist der Zusammenhang nicht; andere Faktoren zählen auch.","Zu hoch; auch Leistungstests liegen nur bei etwa .50.",null]}
 ]},
 {id:"8-2", t:"Von Binet bis Wechsler", html:`
@@ -5263,7 +5274,7 @@ check:[
 <div class="merk"><b>Zum Rechnen</b>z-Wert, IQ und Prozentrang übst du im Kapitel „Normwerte und Standardisierung“. Dort steht 68,26 % statt 68,3 %; das ist derselbe Wert, nur anders gerundet.</div>
 <p class="small muted">Folien 7–9 (Sitzung 10)</p>`,
 check:[
- {q:"Was war an Binets Test revolutionär?", o:["Der Vergleich mit einer Normalverteilung","Das Konzept des mentalen Alters","Die Trennung von fluider und kristalliner Intelligenz","Sprachfreie Aufgaben für alle Altersgruppen"], a:1, ex:"Mentales Alter: Intelligenz wird über typische Leistungen je Altersstufe erfasst.", w:["Das ist Wechslers Abweichungs-IQ.",null,"Die Trennung stammt von Cattell.","Binet nutzte altersspezifische Aufgaben."]},
+ {q:"Was war an Binets Test revolutionär?", o:["Der Vergleich mit einer repräsentativen Gruppe","Das Konzept des mentalen Alters","Der auf 100 festgelegte Mittelwert","Dieselben Aufgaben für alle Altersgruppen"], a:1, ex:"Mentales Alter: Intelligenz wird über typische Leistungen je Altersstufe erfasst.", w:["Das ist Wechslers Abweichungs-IQ.",null,"Auch das gehört zum Abweichungs-IQ (Wechsler, 1939).","Binet nutzte altersspezifische Aufgaben."]},
  {q:"Was bestimmt das Intelligenzgrundalter eines Kindes?", o:["Das höchste Level mit mindestens einer gelösten Aufgabe","Der Mittelwert aller gelösten Aufgaben","Das Level, auf dem es alle Aufgaben löst","Das Lebensalter geteilt durch 100"], a:2, ex:"Alle Aufgaben des Levels richtig; Aufgaben darüber geben Monatsanteile dazu.", w:["Einzelne gelöste Aufgaben höherer Level zählen nur als Monatsanteile.","Es geht um Altersstufen, nicht um einen Durchschnitt.",null,"Das ist keine der Formeln; bei Stern wird durch das Lebensalter geteilt."]},
  {q:"Was kennzeichnet den Abweichungs-IQ nach Wechsler?", o:["Items für alle Altersgruppen und Vergleich mit einer Bezugsgruppe","Eigene Aufgaben je Altersstufe und Berechnung aus dem Intelligenzalter, also ein Quotient","Ein Mittelwert, der je nach Bezugsgruppe wechselt","Ein Verzicht auf Normstichproben"], a:0, ex:"Breites Schwierigkeitsspektrum, Mittelwert immer 100, SD 15.", w:[null,"Das beschreibt Binet und Stern.","Der Mittelwert ist immer auf 100 festgelegt.","Gerade die repräsentative Gruppe ist der Maßstab."]}
 ]},
@@ -5275,7 +5286,7 @@ check:[
 <div class="merk"><b>Kritik im Spiegel</b>Spearman: Die Aufgaben korrelieren zu <b>wenig</b> für einen einzigen Faktor. Thurstone: Die Primärfaktoren korrelieren zu <b>hoch</b>, um wirklich unabhängig zu sein.</div>
 <p class="small muted">Folien 10–11 (Sitzung 10)</p>`,
 check:[
- {q:"Was versteht Spearman unter dem g-Faktor?", o:["Das gesammelte Wissen einer Person","Das allgemeine, angeborene Intelligenzniveau","Die Fähigkeit in einem einzelnen Aufgabenbereich wie Rechnen","Den Mittelwert aus sieben Primärfaktoren"], a:1, ex:"g wirkt bei allen Aufgaben, daneben stehen spezifische Faktoren s.", w:["Das wäre kristalline Intelligenz nach Cattell.",null,"Das sind die spezifischen Faktoren s.","Die Primärfaktoren stammen von Thurstone."]},
+ {q:"Was versteht Spearman unter dem g-Faktor?", o:["Das gesammelte Wissen einer Person","Das allgemeine, angeborene Intelligenzniveau","Die Fähigkeit in einem einzelnen Aufgabenbereich wie Rechnen","Den Mittelwert aus sieben Primärfaktoren"], a:1, ex:"g wirkt bei allen Aufgaben, daneben stehen spezifische Faktoren s.", w:["g ist für Spearman angeboren. Wissen wird erworben.",null,"Das sind die spezifischen Faktoren s.","Die Primärfaktoren stammen von Thurstone."]},
  {q:"Welches Problem hat Thurstones Modell laut Folie?", o:["Die Primärfaktoren korrelieren hoch miteinander","Es kennt keinen Faktor für sprachliche Leistungen","Die Testaufgaben korrelieren gar nicht miteinander","Es lässt sich nur bei Kindern anwenden"], a:0, ex:"Hohe Korrelation zwischen den Primärfaktoren widerspricht ihrer Unabhängigkeit.", w:[null,"Sprachverständnis und Wortflüssigkeit sind enthalten.","Nicht perfekte Korrelation ist das Problem bei Spearman.","Davon ist auf der Folie keine Rede."]}
 ]},
 {id:"8-4", t:"Fluide und kristalline Intelligenz", html:`
@@ -5923,7 +5934,7 @@ function whoOptions(x){
 }
 /* Auswahl: neue Beispiele und verwechselte kommen öfter */
 function whoPick(n,kap){
-  const st=state.who||{}, S=kap?new Set([kap]):kapSet(), pool=WHO.filter(x=>S.has(WHO_SETS[x.set].kap)), out=[];
+  const st=state.who||{}, S=kap?new Set([kap]):kapSet(true), pool=WHO.filter(x=>S.has(WHO_SETS[x.set].kap)), out=[];
   const w=pool.map(x=>{ const h=st[x.id]; return !h?3 : h.last?1:4; });
   while(out.length<Math.min(n,pool.length)){ let q=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ q-=w[i]; if(q<=0) break; } i=Math.min(i,pool.length-1); out.push(pool.splice(i,1)[0]); w.splice(i,1); }
   return out;
@@ -5963,10 +5974,9 @@ let sess=null;
 const dayIndex=()=>Math.floor(dayStart()/864e5);
 /* Roter Faden (26.12.): Neue Karten kommen nur aus begonnenen Kapiteln (kapSet in views.js), nie still aus dem nächsten.
    Ist ein Kapitel durch, beginnt das nächste mit Schritt „Neu lernen“, danach kommen dessen Karten. */
-function freshChapter(){ const S=kapSet(); const c=CHAPTERS.find(ch=>S.has(ch.n)&&(CARDS[ch.n]||[]).some(x=>!isSeen(x.id))); return c?c.n:0; }
+function freshChapter(){ const S=kapSet(); const c=CHAPTERS.find(ch=>S.has(ch.n)&&freshCards(ch.n).length); return c?c.n:0; }
 /* Tempo bis zur Klausur: ungesehene Karten bzw. Lektionen auf die Tage verteilen, die letzten 10 Tage bleiben für Wiederholung */
 const paceN=(offen,min,max)=>{ const d=examDaysLeft(); return Math.min(max,Math.max(min,d==null?min:Math.ceil(offen/Math.max(1,d-10)))); };
-const isRead=c=>{ const r=lessonFor(c); return !r||!!lessonState(LESSONS[r.n][r.i].id); };
 /* Nächste Lektion der Reihe nach; ein neues Kapitel erst, wenn alle Karten der begonnenen gesehen sind (oder heute dran sind) */
 function nextLesson(nFresh){ const S=kapSet();
   for(const ch of CHAPTERS){ const L=LESSONS[ch.n]; if(!L) continue; const i=L.findIndex(x=>!lessonState(x.id)); if(i<0) continue;
@@ -5979,12 +5989,12 @@ function nextLesson(nFresh){ const S=kapSet();
    4 Neu lernen, wenn eine Lektion ansteht. */
 function planToday(){
   const S=[], due=dueCards(0).slice(0,20), n=freshChapter(), offen=CHAPTERS.reduce((a,c)=>a+(LESSONS[c.n]?(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length:0),0),
-    neu=n?allCards(n).filter(x=>!isSeen(x.id)):[], fresh=neu.filter(isRead).concat(neu.filter(c=>!isRead(c))).slice(0,paceN(offen,5,10));
+    fresh=(n?freshCards(n):[]).slice(0,paceN(offen,5,10));
   /* Wiederholung nach Kapiteln geordnet, danach die neuen Karten des aktuellen Kapitels */
   const kp=c=>{ const h=cardChapter(c.id); return h?kapPos(h.n):99; }; due.sort((a,b)=>kp(a)-kp(b));
   if(due.length||fresh.length) S.push({k:"cards", deck:due.concat(fresh), t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu aus Kapitel ${kapNo(n)}`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round((due.length+fresh.length)*.4))});
   const mx=mixPlan(); if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen aus ${mxKap(mx)}`, min:Math.max(3,Math.round(mx.length*.6))});
-  const rot=dayIndex()%2, S0=kapSet();
+  const rot=dayIndex()%2, S0=kapSet(true);
   if(rot===0&&CHAPTERS.some(c=>S0.has(c.n)&&calcTypes(c.n).length)) S.push({k:"calc", t:"Rechenaufgabe", d:"Diagnostik, bevorzugt was dir schwerfällt", min:5});
   else if(kurzOf(0).some(x=>S0.has(x.ch))) S.push({k:"kurz", t:"Offene Aufgabe", d:"tippen wie in der Klausur am PC", min:6});
   const nl=nextLesson(fresh.length); if(nl){ const L0=CHAPTERS.reduce((a,c)=>a+(LESSONS[c.n]||[]).filter(x=>!lessonState(x.id)).length,0), z=Math.min(nl.left,paceN(L0,1,3));
@@ -6446,7 +6456,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="d96c2dd0690b", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="0d8beccc7204", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }

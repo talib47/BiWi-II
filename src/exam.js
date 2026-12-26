@@ -38,7 +38,7 @@ function solHTML(m){
 /* ---------- Schreiben üben ---------- */
 const kurzOf=n=>n? KURZ.filter(x=>x.ch===n) : KURZ.filter(x=>LESSONS[x.ch]);
 function kurzScore(id){ return (state.kurz||{})[id]; }
-function pickKurz(n){ const S=n?null:kapSet(), L=kurzOf(n).filter(x=>!S||S.has(x.ch)); const w=L.map(x=>{ const s=kurzScore(x.id); return !s?4:(s.p<s.max?3:1); }); let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<L.length;i++){ r-=w[i]; if(r<=0) break; } return L[Math.min(i,L.length-1)]; }
+function pickKurz(n){ const S=n?null:kapSet(true), L=kurzOf(n).filter(x=>!S||S.has(x.ch)); const w=L.map(x=>{ const s=kurzScore(x.id); return !s?4:(s.p<s.max?3:1); }); let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<L.length;i++){ r-=w[i]; if(r<=0) break; } return L[Math.min(i,L.length-1)]; }
 function openKurz(n){ n=n||0; cur.kzn=n; cur.kz=pickKurz(n); cur.kzph="schreiben"; cur.kzt=""; cur.kzB=null; cur.kzV=null; cur.kzAlt=null; go("kurz"); }
 /* Seit 26.12.: Die App bewertet selbst (bewerten.js): Prognose, markierter Text, was fehlt, Musterlösung mit den Lücken.
    cur.kzB = Ergebnis des Bewerters, cur.kzV = Werte je Punkt (0, 0,5, 1), von Hand änderbar. */
