@@ -36,10 +36,10 @@ function planToday(){
 /* Fragenmix: fällige Verständnisfragen, Kreuzaufgaben und Zuordnen, verzahnt (Interleaving) */
 function mixPlan(){
   const q=qDue().slice(0,5).map(x=>({t:"q",q:x})), w=whoPick(3).map(x=>({t:"w",x,o:whoOptions(x)})), nk=paceN(kreuzOf(0).filter(x=>!kzStat(x.id)).length,2,4), k=pickKreuz(0,w.length?nk:Math.max(3,nk)).map(x=>({t:"k",id:x.id}));
-  const out=[], parts=[q,k,w]; while(parts.some(p=>p.length)) for(const p of parts) if(p.length) out.push(p.shift());
+  const out=[], parts=[q,k.concat(drehToday()),w]; while(parts.some(p=>p.length)) for(const p of parts) if(p.length) out.push(p.shift());
   return out.sort((a,b)=>kapPos(mxN(a))-kapPos(mxN(b)));   /* nach Kapiteln geordnet, innerhalb eines Kapitels gemischt */
 }
-const mxN=e=>e.t==="q"?e.q.n:e.t==="k"?KREUZ.find(x=>x.id===e.id).ch:WHO_SETS[e.x.set].kap;
+const mxN=e=>e.t==="q"?e.q.n:e.t==="k"?(drehOf(e.id)||KREUZ.find(x=>x.id===e.id)).ch:WHO_SETS[e.x.set].kap;
 function mxKap(L){ const K=[...new Set(L.map(mxN))].map(kapNo).sort((a,b)=>a-b); return K.length>1?`den Kapiteln ${K.slice(0,-1).join(", ")} und ${K[K.length-1]}`:`Kapitel ${K[0]}`; }
 function openMix(list){ cur.mx={list, i:0, right:0, n:0}; mixShow(); }
 function mixShow(){ const M=cur.mx, e=M.list[M.i];

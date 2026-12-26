@@ -35,6 +35,7 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 | `content8.js` | Kapitel 5 (Motivation) aus Sitzung 7 (Input 4) und Sitzung 8 |
 | `content9.js` | Kapitel 4 (Emotion) aus Sitzung 9, dazu Ergänzungen zu Kapitel 5 (SMART, Klausuraufgabe 24/25) |
 | `content10.js` | Kapitel 8 (Intelligenz, Klausurteil 3) aus Sitzung 10, mit den Grafikaufgaben Plomin, Interaktionstypen, gf/gc |
+| `dreh.js` | Verdrehte Aussagen: Begriffspaare mit Bild, Trick und Zwillingssätzen (wahr/vertauscht), Verknüpfung zu Klausuraussagen |
 | `content6.js` | Klausurschärfung (17.11.): Kreuzaufgaben nach dem Muster 24/25 (eine, keine oder alle Aussagen wahr), Verbindungsfragen `xv-…`, Karten zu Bild- und Grafikfolien als Ergänzung (`erg:true`) |
 | `cardinfo.js` | Kontextzeile (Vorderseite) und dezente i-Infos (Rückseite) je Karte |
 | `diag.js` | Rechentrainer Diagnostik: z-Wert, Abweichungs-IQ, Normskalen, Normalverteilung, Prozentrang, Testvergleich |

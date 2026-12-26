@@ -878,6 +878,15 @@ body.fbon .etop{top:calc(52px + env(safe-area-inset-top,0px))}
 .upl .upl-go{margin:12px 0 0;width:100%}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px)}.ergbox+p{margin-top:16px}
+/* Verdreht: Bild mit Richtung und Trick */
+.drh{margin-top:16px;max-width:62ch}.drh>p{margin:12px 0 0}
+.drr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.drb{flex:1 1 9rem;display:flex;flex-direction:column;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.drb b{font-size:1.05rem}.drb i{font-style:normal;color:var(--muted);font-size:.92rem}
+.dra{color:var(--accent);font-weight:650;font-size:.92rem;max-width:8rem;text-align:center}
+.drx{margin-top:12px}
+.drh+p{margin-top:12px}.ctop+.swipewrap{margin-top:12px}
+@media (max-width:520px){ .drr{flex-direction:column;align-items:stretch}.drb{flex:none}.dra{max-width:none} }
 </style>
 </head>
 <body>
@@ -926,10 +935,42 @@ async function pull(){
   if(!ghToken) return null;
   const r=await fetch(GH.api+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders(),cache:"no-store"});
   if(r.status===404){ remoteSha=null; return {}; }
-  if(r.status===401||r.status===403){ syncStatus="schluessel"; return null; }  // 403: Schlüssel ohne Zugriff auf dieses Repository
+  if(r.status===401||r.status===403){ syncStatus=r.status===401?"abgelaufen":"schluessel"; return null; }  // 403: Schlüssel ohne Zugriff auf dieses Repository
   if(!r.ok) throw new Error(r.status);
   const d=await r.json(); remoteSha=d.sha;
   return JSON.parse(b64dec(d.content));
+}
+/* ===== Zusammenführen statt Überschreiben (26.12.) =====
+   synced = Zeitstempel des Stands, den Gerät und GitHub zuletzt gemeinsam hatten (nur auf diesem Gerät).
+   Hat sich seitdem nur eine Seite geändert, gilt diese. Haben beide weitergelernt, wird je Karte, Frage und Tag zusammengeführt. */
+const SYNCED=KEY+"-synced", syncedAt=()=>+lsGet(SYNCED)||0, setSynced=t=>lsSet(SYNCED,String(t||0));
+function mergeStates(a,b){
+  if((a.resetAt||0)!==(b.resetAt||0)) return Object.assign({},(a.resetAt||0)>(b.resetAt||0)?a:b);   // Zurücksetzen gilt für alle Geräte
+  const N=(a.updated||0)>=(b.updated||0)?a:b, O=N===a?b:a, out=Object.assign({},O,N), obj=k=>[O[k]||{},N[k]||{}];
+  const each=(k,f)=>{ if(!O[k]&&!N[k]) return; const [o,n]=obj(k), m={}; for(const id of new Set([...Object.keys(o),...Object.keys(n)])) m[id]=!(id in n)?o[id]:!(id in o)?n[id]:f(o[id],n[id],id); out[k]=m; };
+  const num=(x,y)=>Math.max(+x||0,+y||0), later=p=>(x,y)=>((x&&x[p])||0)>((y&&y[p])||0)?x:y;
+  for(const k of ["days","sessions","lapses","qlapses"]) each(k,num);
+  for(const k of ["lessons","graphs","kurz"]) each(k,later("t"));
+  for(const k of ["hist","who"]) each(k,later("n"));
+  each("qbox",later("due"));
+  each("kreuz",(x,y)=>Object.assign({},later("t")(x,y),{n:num(x.n,y.n),best:num(x.best,y.best)}));
+  for(const k of ["unclear","todo","drafts","essays"]) each(k,(x,y)=>y);
+  /* Karten: Fach und Termin gehören zusammen; der spätere Termin stammt von der späteren Wiederholung */
+  const [od,nd]=obj("due"), old=id=>!(id in (N.box||{}))||(id in (O.box||{})&&(od[id]||0)>(nd[id]||0));
+  const box={}, due={}; for(const id of new Set([...Object.keys(O.box||{}),...Object.keys(N.box||{})])){ const S=old(id)?O:N; box[id]=S.box[id]; if(S.due&&id in S.due) due[id]=S.due[id]; }
+  out.box=box; out.due=due;
+  for(const k of ["lvl","streak"]) each(k,(x,y,id)=>(((O.hist||{})[id]||{}).n||0)>(((N.hist||{})[id]||{}).n||0)?x:y);
+  if(O.exams||N.exams) out.exams=[...new Map([...(O.exams||[]),...(N.exams||[])].map(e=>[e.t,e])).values()].sort((x,y)=>x.t-y.t);
+  if(!N.examDate&&O.examDate) out.examDate=O.examDate;
+  out.updated=Date.now(); return out;
+}
+function setState(s){ for(const k of Object.keys(state)) delete state[k]; Object.assign(state,s); norm(); lsSet(KEY,JSON.stringify(state)); }
+/* Holt den Stand von GitHub herein; true = die Anzeige hat sich geändert */
+function absorb(remote){
+  const r=remote.updated||0, l=state.updated||0, s=syncedAt();
+  if(!r||r===l||(s&&r===s)) return false;            // GitHub hat nichts Neues
+  if(!l||(s&&l===s)) setState(remote); else setState(mergeStates(state,remote));
+  return true;
 }
 async function push(){
   if(!ghToken) return;
@@ -937,13 +978,13 @@ async function push(){
   pushing=true;
   try{
     for(let attempt=0;attempt<3;attempt++){
-      const body={message:"Lernstand",branch:GH.branch,content:b64enc(JSON.stringify(state))};
+      const sent=state.updated||0, body={message:"Lernstand",branch:GH.branch,content:b64enc(JSON.stringify(state))};
       if(remoteSha) body.sha=remoteSha;
       const r=await fetch(GH.api,{method:"PUT",headers:ghHeaders(),body:JSON.stringify(body)});
-      if(r.ok){ const d=await r.json(); remoteSha=d.content.sha; syncStatus="ok"; lastSync=new Date(); break; }
-      if(r.status===401||r.status===403){ syncStatus="schluessel"; break; }
+      if(r.ok){ const d=await r.json(); remoteSha=d.content.sha; setSynced(sent); syncStatus="ok"; lastSync=new Date(); break; }
+      if(r.status===401||r.status===403){ syncStatus=r.status===401?"abgelaufen":"schluessel"; break; }
       if(r.status===404){ if(!(await ensureBranch())){ syncStatus="fehler"; break; } continue; }  // Zweig fehlt noch: anlegen
-      if(r.status===409||r.status===422){ await pull(); continue; }  // veraltete Version: neu holen und nochmal
+      if(r.status===409||r.status===422){ const rem=await pull(); if(!rem) break; absorb(rem); continue; }  // anderes Gerät war schneller: holen, zusammenführen, nochmal
       syncStatus="fehler"; break;
     }
   }catch(e){ syncStatus="fehler"; }
@@ -952,15 +993,15 @@ async function push(){
 }
 function schedulePush(){ if(!ghToken) return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>{ pushTimer=null; push(); },1500); }
 function flushPush(){ if(pushTimer){ clearTimeout(pushTimer); pushTimer=null; push(); } }
-/* Neuerer Stand gewinnt (Zeitstempel "updated") */
 async function syncFromRemote(){
   if(!ghToken) return false;
   try{
     const remote=await pull();
     if(remote===null) return false;
-    if(remote.updated && remote.updated>(state.updated||0)){ state=Object.assign(state,remote); norm(); lsSet(KEY,JSON.stringify(state)); syncStatus="ok"; lastSync=new Date(); return true; }
-    if((state.updated||0)>(remote.updated||0)) await push();
-    else { syncStatus="ok"; lastSync=new Date(); }
+    const neu=absorb(remote);
+    if((state.updated||0)!==(remote.updated||0)) await push();
+    else { setSynced(state.updated); syncStatus="ok"; lastSync=new Date(); }
+    return neu;
   }catch(e){ syncStatus="fehler"; }
   return false;
 }
@@ -981,6 +1022,7 @@ function syncBox(){
   const msg={ok:`Dieses Gerät ist verbunden und gleicht automatisch ab${lastSync?", zuletzt um "+lastSync.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):""}.`,
     fehler:"Abgleich gerade nicht möglich, etwa ohne Internet. Dein Stand bleibt auf diesem Gerät und wird später abgeglichen.",
     schluessel:"Der Schlüssel hat keinen Schreibzugriff auf BiWi-II. Auf GitHub unter Settings → Developer settings → Fine-grained tokens beim Schlüssel „BiWi-II“ hinzufügen (Contents: Read and write), dann „Jetzt abgleichen“.",
+    abgelaufen:"Der Schlüssel ist abgelaufen oder ungültig. Auf GitHub unter Settings → Developer settings → Fine-grained tokens erneuern, dann hier „Gerät trennen“ und mit dem neuen Schlüssel verbinden. Dein Stand bleibt auf diesem Gerät.",
     aus:"Wird abgeglichen …"}[syncStatus];
   return `<div class="block"><h3>Geräte-Abgleich</h3>
     <p class="small" ${syncStatus==="ok"?'style="color:var(--muted)"':'style="color:var(--bad)"'}>${msg}</p>
@@ -1047,7 +1089,7 @@ function judge(step,raw){
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-26", "a": "BiWi II", "w": "Muster „einfacher mit Alltagsbeispiel“, wartet auf Freigabe: Reflexkarte c9-09 geteilt (c9-09 nur noch, welche Reflexe Lernen verändert, neu c9-19 Eigenreflex oder Fremdreflex mit Reizort und Effektort); erst die Alltagsszene, dann der Fachbegriff in Klammern; Lektion 9-3 erklärt Reizort und Effektort jetzt auch", "y": "Talib: Karte hatte zu viele Fachbegriffe und Fremdwörter, wünscht einfache Beispiele; weitere fachwortlastige Karten erst nach Freigabe"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Fragen am Lektionsende: alle 144 geprüft, ob sie nur Erklärtes abfragen; 16 umgeschrieben (Antworten verlangten Stoff aus späteren Lektionen, z. B. Habituation in 9-2, Equity in 5-2, Prozentrang in 6-3), 5 nur in der Erklärung, 1 neu (9-4#2 Habituation und Sensitivierung gemeinsam), IDs gleich; bei halb gelesenem Kapitel neue Karten nur zu gelesenen Lektionen, Kreuzaufgaben, Zuordnen, offene und Rechenaufgaben erst nach der ganzen Theorie (`kapHalb`, `freshCards`, `kapSet(true)`)", "y": "Talib: Frage zu Habituation kam in Lektion 2, erklärt wird sie erst in Lektion 3"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Roter Faden nach Kapiteln (Muster, wartet auf Freigabe; ändert Lernprinzip 4 und 5 für BiWi II): gemischt wird nur noch, was begonnen ist (`kapSet`), neue Karten nur aus begonnenen Kapiteln, das nächste Kapitel kündigt sich als Schritt „Kapitel x beginnt“ an, sobald alle Karten der begonnenen gesehen sind (vorher hing „Neu lernen“ fest, bis alle Kreuz- und offenen Aufgaben des Kapitels bearbeitet waren); Karten und Fragen nach Kapiteln geordnet und beschriftet; neue Karten 5–10, Lektionen 1–3 und Kreuzaufgaben 2–4 je Tag, passend zu den Resttagen (`paceN`, letzte 10 Tage nur Wiederholung); „Zuordnen“ in der Kapitelansicht nur aus diesem Kapitel; `xv-04` von Kapitel 1 nach Gedächtnis verschoben; Beispiele auf c1-05, c1-23, c1-24 ohne Stoff aus späteren Kapiteln; alle 458 Karten, Kreuz- und offenen Aufgaben weiter da (IDs gleich)", "y": "Talib: nach Kapitel 1 kamen am Ende Karten zum nicht-assoziativen Lernen, dazu Fragen aus späteren Kapiteln; er will einen sauberen Faden je Kapitel"}, {"d": "2026-12-26", "a": "BiWi II, Wirtschaft II", "w": "Rechenaufgabe, Stufe Geführt: „Prüfen“ ohne Zahl sagt jetzt „Noch keine Zahl eingegeben“ (am Laptop mit Hinweis, dass man einfach lostippt); roter Rahmen verschwindet beim Tippen (`leer` in `task.js`); Kartenschatten liegt nicht mehr auf dem Knopf", "y": "Talib: roter Rahmen ohne Erklärung, unklar, was falsch ist"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Offene Aufgaben bewerten sich selbst (Muster, wartet auf Freigabe): Punkteprognose, eigener Text grün/orange/rot markiert mit Erklärung beim Antippen, je Punkt „So könnte es stehen“, Hinweis zu Länge und Fachbegriffen, Musterlösung mit hervorgehobenen Lücken, „Antwort überarbeiten“; auch in der Probeklausur; Wertung von Hand änderbar (`src/bewerten.js`, Kriterien für alle 25 Aufgaben, Test `tools/bewerten-test.js`)", "y": "Talib will direktes, faires Feedback, statt den Erwartungshorizont selbst abzuhaken"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Diktieren in Firefox ab Version 160: Firefox erkennt nur mit eigenem Sprachmodell (rund 700 MB, Rückfrage kommt von Firefox); die App prüft das jetzt vorher, lädt über `SpeechRecognition.install()`, startet nicht mehr endlos neu, nennt den Fehler und einen Weg ohne Download (Windows-Taste + H usw.); Wörter werden als Ganzes geglättet, weil Firefox sie einzeln liefert; nur mit nachgebauter Schnittstelle getestet, nicht in echtem Firefox", "y": "Talib: Download schlug fehl, Diktieren ging nicht; Politik I hat noch die alte `dictate.js`"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-26", "a": "BiWi II", "w": "Geräte-Abgleich führt auseinandergelaufene Stände je Karte, Frage und Tag zusammen, statt den älteren zu überschreiben; Zurücksetzen gilt über `resetAt` weiter für alle Geräte; 401 (abgelaufen) und 403 (kein Schreibrecht) getrennt gemeldet, Hinweis beim Start; mit nachgebautem GitHub und zwei Geräten getestet", "y": "Talib: Handy und Laptop zeigen verschiedene Stände; am Laptop fehlt dem Schlüssel das Schreibrecht auf BiWi-II, letzter Stand auf GitHub vom 11.12."}, {"d": "2026-12-26", "a": "BiWi II", "w": "Muster „Verdrehte Aussagen“, wartet auf Freigabe: 8 Begriffspaare zu Kapitel 1 mit 80 Sätzen (`src/dreh.js`); Fehler korrigiert: x1-04 b) stand als „Klausur WiSe 24/25“ mit richtiger Reihenfolge, im Original ist der Satz vertauscht und nach der Folie falsch; übrige Kreuzaufgaben aus 24/25 mit dem Foto verglichen, stimmen inhaltlich; Karte c1-13 und Lektion 1-3 mit Trick „durch“", "y": "Talib: Satz mehrmals gelesen und nicht verstanden, will das Verdrehen trainieren"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Muster „einfacher mit Alltagsbeispiel“, wartet auf Freigabe: Reflexkarte c9-09 geteilt (c9-09 nur noch, welche Reflexe Lernen verändert, neu c9-19 Eigenreflex oder Fremdreflex mit Reizort und Effektort); erst die Alltagsszene, dann der Fachbegriff in Klammern; Lektion 9-3 erklärt Reizort und Effektort jetzt auch", "y": "Talib: Karte hatte zu viele Fachbegriffe und Fremdwörter, wünscht einfache Beispiele; weitere fachwortlastige Karten erst nach Freigabe"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Fragen am Lektionsende: alle 144 geprüft, ob sie nur Erklärtes abfragen; 16 umgeschrieben (Antworten verlangten Stoff aus späteren Lektionen, z. B. Habituation in 9-2, Equity in 5-2, Prozentrang in 6-3), 5 nur in der Erklärung, 1 neu (9-4#2 Habituation und Sensitivierung gemeinsam), IDs gleich; bei halb gelesenem Kapitel neue Karten nur zu gelesenen Lektionen, Kreuzaufgaben, Zuordnen, offene und Rechenaufgaben erst nach der ganzen Theorie (`kapHalb`, `freshCards`, `kapSet(true)`)", "y": "Talib: Frage zu Habituation kam in Lektion 2, erklärt wird sie erst in Lektion 3"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Roter Faden nach Kapiteln (Muster, wartet auf Freigabe; ändert Lernprinzip 4 und 5 für BiWi II): gemischt wird nur noch, was begonnen ist (`kapSet`), neue Karten nur aus begonnenen Kapiteln, das nächste Kapitel kündigt sich als Schritt „Kapitel x beginnt“ an, sobald alle Karten der begonnenen gesehen sind (vorher hing „Neu lernen“ fest, bis alle Kreuz- und offenen Aufgaben des Kapitels bearbeitet waren); Karten und Fragen nach Kapiteln geordnet und beschriftet; neue Karten 5–10, Lektionen 1–3 und Kreuzaufgaben 2–4 je Tag, passend zu den Resttagen (`paceN`, letzte 10 Tage nur Wiederholung); „Zuordnen“ in der Kapitelansicht nur aus diesem Kapitel; `xv-04` von Kapitel 1 nach Gedächtnis verschoben; Beispiele auf c1-05, c1-23, c1-24 ohne Stoff aus späteren Kapiteln; alle 458 Karten, Kreuz- und offenen Aufgaben weiter da (IDs gleich)", "y": "Talib: nach Kapitel 1 kamen am Ende Karten zum nicht-assoziativen Lernen, dazu Fragen aus späteren Kapiteln; er will einen sauberen Faden je Kapitel"}, {"d": "2026-12-26", "a": "BiWi II, Wirtschaft II", "w": "Rechenaufgabe, Stufe Geführt: „Prüfen“ ohne Zahl sagt jetzt „Noch keine Zahl eingegeben“ (am Laptop mit Hinweis, dass man einfach lostippt); roter Rahmen verschwindet beim Tippen (`leer` in `task.js`); Kartenschatten liegt nicht mehr auf dem Knopf", "y": "Talib: roter Rahmen ohne Erklärung, unklar, was falsch ist"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -1176,7 +1218,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-26", "a": "BiWi II", "w": "Muster „einfacher mit Alltagsbeispiel“, wartet auf Freigabe: Reflexkarte c9-09 geteilt (c9-09 nur noch, welche Reflexe Lernen verändert, neu c9-19 Eigenreflex oder Fremdreflex mit Reizort und Effektort); erst die Alltagsszene, dann der Fachbegriff in Klammern; Lektion 9-3 erklärt Reizort und Effektort jetzt auch", "y": "Talib: Karte hatte zu viele Fachbegriffe und Fremdwörter, wünscht einfache Beispiele; weitere fachwortlastige Karten erst nach Freigabe"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Fragen am Lektionsende: alle 144 geprüft, ob sie nur Erklärtes abfragen; 16 umgeschrieben (Antworten verlangten Stoff aus späteren Lektionen, z. B. Habituation in 9-2, Equity in 5-2, Prozentrang in 6-3), 5 nur in der Erklärung, 1 neu (9-4#2 Habituation und Sensitivierung gemeinsam), IDs gleich; bei halb gelesenem Kapitel neue Karten nur zu gelesenen Lektionen, Kreuzaufgaben, Zuordnen, offene und Rechenaufgaben erst nach der ganzen Theorie (`kapHalb`, `freshCards`, `kapSet(true)`)", "y": "Talib: Frage zu Habituation kam in Lektion 2, erklärt wird sie erst in Lektion 3"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Roter Faden nach Kapiteln (Muster, wartet auf Freigabe; ändert Lernprinzip 4 und 5 für BiWi II): gemischt wird nur noch, was begonnen ist (`kapSet`), neue Karten nur aus begonnenen Kapiteln, das nächste Kapitel kündigt sich als Schritt „Kapitel x beginnt“ an, sobald alle Karten der begonnenen gesehen sind (vorher hing „Neu lernen“ fest, bis alle Kreuz- und offenen Aufgaben des Kapitels bearbeitet waren); Karten und Fragen nach Kapiteln geordnet und beschriftet; neue Karten 5–10, Lektionen 1–3 und Kreuzaufgaben 2–4 je Tag, passend zu den Resttagen (`paceN`, letzte 10 Tage nur Wiederholung); „Zuordnen“ in der Kapitelansicht nur aus diesem Kapitel; `xv-04` von Kapitel 1 nach Gedächtnis verschoben; Beispiele auf c1-05, c1-23, c1-24 ohne Stoff aus späteren Kapiteln; alle 458 Karten, Kreuz- und offenen Aufgaben weiter da (IDs gleich)", "y": "Talib: nach Kapitel 1 kamen am Ende Karten zum nicht-assoziativen Lernen, dazu Fragen aus späteren Kapiteln; er will einen sauberen Faden je Kapitel"}, {"d": "2026-12-26", "a": "BiWi II, Wirtschaft II", "w": "Rechenaufgabe, Stufe Geführt: „Prüfen“ ohne Zahl sagt jetzt „Noch keine Zahl eingegeben“ (am Laptop mit Hinweis, dass man einfach lostippt); roter Rahmen verschwindet beim Tippen (`leer` in `task.js`); Kartenschatten liegt nicht mehr auf dem Knopf", "y": "Talib: roter Rahmen ohne Erklärung, unklar, was falsch ist"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Offene Aufgaben bewerten sich selbst (Muster, wartet auf Freigabe): Punkteprognose, eigener Text grün/orange/rot markiert mit Erklärung beim Antippen, je Punkt „So könnte es stehen“, Hinweis zu Länge und Fachbegriffen, Musterlösung mit hervorgehobenen Lücken, „Antwort überarbeiten“; auch in der Probeklausur; Wertung von Hand änderbar (`src/bewerten.js`, Kriterien für alle 25 Aufgaben, Test `tools/bewerten-test.js`)", "y": "Talib will direktes, faires Feedback, statt den Erwartungshorizont selbst abzuhaken"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Diktieren in Firefox ab Version 160: Firefox erkennt nur mit eigenem Sprachmodell (rund 700 MB, Rückfrage kommt von Firefox); die App prüft das jetzt vorher, lädt über `SpeechRecognition.install()`, startet nicht mehr endlos neu, nennt den Fehler und einen Weg ohne Download (Windows-Taste + H usw.); Wörter werden als Ganzes geglättet, weil Firefox sie einzeln liefert; nur mit nachgebauter Schnittstelle getestet, nicht in echtem Firefox", "y": "Talib: Download schlug fehl, Diktieren ging nicht; Politik I hat noch die alte `dictate.js`"}];
+const BRUECKE=[{"d": "2026-12-26", "a": "BiWi II", "w": "Geräte-Abgleich führt auseinandergelaufene Stände je Karte, Frage und Tag zusammen, statt den älteren zu überschreiben; Zurücksetzen gilt über `resetAt` weiter für alle Geräte; 401 (abgelaufen) und 403 (kein Schreibrecht) getrennt gemeldet, Hinweis beim Start; mit nachgebautem GitHub und zwei Geräten getestet", "y": "Talib: Handy und Laptop zeigen verschiedene Stände; am Laptop fehlt dem Schlüssel das Schreibrecht auf BiWi-II, letzter Stand auf GitHub vom 11.12."}, {"d": "2026-12-26", "a": "BiWi II", "w": "Muster „Verdrehte Aussagen“, wartet auf Freigabe: 8 Begriffspaare zu Kapitel 1 mit 80 Sätzen (`src/dreh.js`); Fehler korrigiert: x1-04 b) stand als „Klausur WiSe 24/25“ mit richtiger Reihenfolge, im Original ist der Satz vertauscht und nach der Folie falsch; übrige Kreuzaufgaben aus 24/25 mit dem Foto verglichen, stimmen inhaltlich; Karte c1-13 und Lektion 1-3 mit Trick „durch“", "y": "Talib: Satz mehrmals gelesen und nicht verstanden, will das Verdrehen trainieren"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Muster „einfacher mit Alltagsbeispiel“, wartet auf Freigabe: Reflexkarte c9-09 geteilt (c9-09 nur noch, welche Reflexe Lernen verändert, neu c9-19 Eigenreflex oder Fremdreflex mit Reizort und Effektort); erst die Alltagsszene, dann der Fachbegriff in Klammern; Lektion 9-3 erklärt Reizort und Effektort jetzt auch", "y": "Talib: Karte hatte zu viele Fachbegriffe und Fremdwörter, wünscht einfache Beispiele; weitere fachwortlastige Karten erst nach Freigabe"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Fragen am Lektionsende: alle 144 geprüft, ob sie nur Erklärtes abfragen; 16 umgeschrieben (Antworten verlangten Stoff aus späteren Lektionen, z. B. Habituation in 9-2, Equity in 5-2, Prozentrang in 6-3), 5 nur in der Erklärung, 1 neu (9-4#2 Habituation und Sensitivierung gemeinsam), IDs gleich; bei halb gelesenem Kapitel neue Karten nur zu gelesenen Lektionen, Kreuzaufgaben, Zuordnen, offene und Rechenaufgaben erst nach der ganzen Theorie (`kapHalb`, `freshCards`, `kapSet(true)`)", "y": "Talib: Frage zu Habituation kam in Lektion 2, erklärt wird sie erst in Lektion 3"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Roter Faden nach Kapiteln (Muster, wartet auf Freigabe; ändert Lernprinzip 4 und 5 für BiWi II): gemischt wird nur noch, was begonnen ist (`kapSet`), neue Karten nur aus begonnenen Kapiteln, das nächste Kapitel kündigt sich als Schritt „Kapitel x beginnt“ an, sobald alle Karten der begonnenen gesehen sind (vorher hing „Neu lernen“ fest, bis alle Kreuz- und offenen Aufgaben des Kapitels bearbeitet waren); Karten und Fragen nach Kapiteln geordnet und beschriftet; neue Karten 5–10, Lektionen 1–3 und Kreuzaufgaben 2–4 je Tag, passend zu den Resttagen (`paceN`, letzte 10 Tage nur Wiederholung); „Zuordnen“ in der Kapitelansicht nur aus diesem Kapitel; `xv-04` von Kapitel 1 nach Gedächtnis verschoben; Beispiele auf c1-05, c1-23, c1-24 ohne Stoff aus späteren Kapiteln; alle 458 Karten, Kreuz- und offenen Aufgaben weiter da (IDs gleich)", "y": "Talib: nach Kapitel 1 kamen am Ende Karten zum nicht-assoziativen Lernen, dazu Fragen aus späteren Kapiteln; er will einen sauberen Faden je Kapitel"}, {"d": "2026-12-26", "a": "BiWi II, Wirtschaft II", "w": "Rechenaufgabe, Stufe Geführt: „Prüfen“ ohne Zahl sagt jetzt „Noch keine Zahl eingegeben“ (am Laptop mit Hinweis, dass man einfach lostippt); roter Rahmen verschwindet beim Tippen (`leer` in `task.js`); Kartenschatten liegt nicht mehr auf dem Knopf", "y": "Talib: roter Rahmen ohne Erklärung, unklar, was falsch ist"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -1694,6 +1736,7 @@ function renderChapter(){
       ${X.length?`<button class="mode" id="mX"><span class="t">Kreuzen</span><span class="n">${nx}/${X.length} fehlerfrei</span><span class="d">Kreuzaufgaben im Klausurformat: drei Aussagen, je wahr oder falsch, bis zu 4 Punkte.</span></button>`:""}
       ${SYMBOL_GROUPS.some(g=>g.kap===n)?`<button class="mode" id="mS"><span class="t">Zeichen</span><span class="n">${SYMBOL_GROUPS.filter(g=>g.kap===n).reduce((k,g)=>k+g.items.length,0)} Zeichen</span><span class="d">Erst die Zeichen sicher kennen (z, σ, PR …), dann rechnet es sich leichter. Mit Lexikon.</span></button>`:""}
       ${Object.values(WHO_SETS).some(S=>S.kap===n)?`<button class="mode" id="mZ"><span class="t">Zuordnen</span><span class="n">${WHO.filter(x=>WHO_SETS[x.set].kap===n).length} Beispiele</span><span class="d">Alltagsbeispiele dem richtigen Begriff zuordnen, wie in Fallaufgaben.</span></button>`:""}
+      ${DREH.some(d=>d.ch===n)?`<button class="mode" id="mD"><span class="t">Verdreht?</span><span class="n">${drehSafe(n)}/${DREH.filter(d=>d.ch===n).length} sicher</span><span class="d">Vertauschte Begriffe erkennen: derselbe Inhalt, mal richtig, mal verdreht.</span></button>`:""}
       ${C.length?`<button class="mode" id="mC"><span class="t">Rechnen</span><span class="n">${nc}/${C.length} frei</span><span class="d">Immer neue Zahlen: erst vorgerechnet, dann geführt, dann frei wie in der Klausur.</span></button>`:""}
       ${G.length?`<button class="mode" id="mG"><span class="t">Grafiken</span><span class="n">${ng}/${G.length}</span><span class="d">Mit dem Stift zeichnen, dann die Musterlösung darüberlegen.</span></button>`:""}
       ${W.length?`<button class="mode" id="mW"><span class="t">Schreiben</span><span class="n">${nw}/${W.length}</span><span class="d">Offene Aufgaben: Antwort schreiben, sofort Punkte und markierter Text mit Verbesserungen.</span></button>`:""}
@@ -1710,6 +1753,7 @@ function renderChapter(){
   if($("#mX")) $("#mX").onclick=()=>openKreuz(n);
   if($("#mS")) $("#mS").onclick=()=>go("sym");
   if($("#mZ")) $("#mZ").onclick=()=>openWho(8,n);
+  if($("#mD")) $("#mD").onclick=()=>openDreh(drehList(n)[0].d.id,n);
   if($("#mW")) $("#mW").onclick=()=>openKurz(n);
   document.querySelectorAll(".titem[data-i]").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.i));
 }
@@ -1986,6 +2030,7 @@ function renderPractice(){
       <button class="mode" id="pR"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Die Fragen aus den Lektionen kommen mit wachsendem Abstand wieder. Erst selbst überlegen, dann die Auswahl.</span></button>
       <button class="mode" id="pKr"><span class="t">Kreuzaufgaben gemischt</span><span class="n">${kzDue().length} fällig · ${kr.filter(x=>(kzStat(x.id)||{}).best===4).length}/${kr.length} fehlerfrei</span><span class="d">Fünf Aufgaben wie ein Klausurblock, bevorzugt fällige und solche mit Fehlern.</span></button>
       ${ready.some(k=>Object.values(WHO_SETS).some(s=>s.kap===k))?`<button class="mode" id="pW"><span class="t">Zuordnen</span><span class="d">Beispiele aus Schule und Alltag der richtigen Lernform zuordnen. Verwechselte kommen öfter.</span></button>`:""}
+      ${DREH.some(d=>S.has(d.ch))?`<button class="mode" id="pD"><span class="t">Verdrehte Aussagen</span><span class="n">${DREH.filter(d=>S.has(d.ch)&&(kzStat(d.id)||{}).p===4).length}/${DREH.filter(d=>S.has(d.ch)).length} sicher</span><span class="d">Derselbe Inhalt, mal richtig, mal vertauscht, immer anders formuliert. Mit Trick, woran du es erkennst.</span></button>`:""}
       <button class="mode" id="pS"><span class="t">Zeichen und Formeln</span><span class="n">${dueCards("sym").length+dueCards("symr").length} fällig</span><span class="d">Was bedeuten z, σ, PR oder cumf? Mit Mini-Beispielen und Lexikon zum Nachschlagen.</span></button>
       <button class="mode" id="pC"><span class="t">Rechnen gemischt</span><span class="d">Wechselnde Aufgabentypen, bevorzugt was dir schwerfällt.</span></button>
       <button class="mode" id="pL"><span class="t">Alle Rechenaufgaben</span><span class="d">Einzelne Typen gezielt üben.</span></button>
@@ -1996,6 +2041,7 @@ function renderPractice(){
   $("#pR").onclick=()=>openRecall();
   $("#pKr").onclick=()=>openKreuz(0);
   if($("#pW")) $("#pW").onclick=()=>openWho(8);
+  if($("#pD")) $("#pD").onclick=()=>openDreh(drehList(0)[0].d.id,0);
   $("#pS").onclick=()=>go("sym");
   $("#pC").onclick=()=>startTask(recommend(),true);
   $("#pL").onclick=()=>{ cur.calcCh=0; go("calc"); };
@@ -2047,7 +2093,7 @@ function renderStats(){
     <div class="block"><h3>Fortschritt zurücksetzen</h3><p class="small muted">Löscht deinen gesamten Lernstand, auch auf den verbundenen Geräten.</p>
       <button class="btn warn" id="rst">${statsArmed?"Wirklich zurücksetzen":"Zurücksetzen"}</button></div>`;
   bindSync(); bindExamPlan(); bindWeak(); bindTodo();
-  $("#rst").onclick=()=>{ if(!statsArmed){ statsArmed=true; renderStats(); return; } state={}; norm(); save(); flushPush(); statsArmed=false; toast("Zurückgesetzt"); renderStats(); };
+  $("#rst").onclick=()=>{ if(!statsArmed){ statsArmed=true; renderStats(); return; } state={resetAt:Date.now()}; norm(); save(); flushPush(); statsArmed=false; toast("Zurückgesetzt"); renderStats(); };
 }
 
 /* Tastatur (iPad mit Tastatur): Leertaste oder Enter dreht die Karte, → sicher, ← nicht sicher, Z eine Karte zurück */
@@ -2658,20 +2704,21 @@ function qcRender(o){
 
 /* Kreuzaufgaben als Auswahlkarte: eine Aussage nach der anderen, Punkte wie in der Klausur nach der dritten Aussage.
    „Weiß ich nicht“ zählt keinen Punkt. */
-const KZ_DOT="abc";
+const KZ_DOT="abcdefg";
 function kzFinish(K,item){
-  const p=kzPoints(item,K.ans); K.pts[K.i]=p; K.sure[K.i]=p;
+  const p=item.dreh?(item.s.every((s,j)=>K.ans[j]===s[1])?4:Math.min(3,item.s.filter((s,j)=>K.ans[j]===s[1]).length)):kzPoints(item,K.ans); K.last={...K.ans}; K.pts[K.i]=p; K.sure[K.i]=p;
   const s=kzStat(item.id)||{n:0,best:0}, b=p===4?Math.min(5,(s.b||1)+1):1;
   state.kreuz[item.id]={n:s.n+1,p,best:Math.max(s.best||0,p),t:Date.now(),b,due:dayStart()+(p===4?spaceDays(s.b===5?35:INTERVAL[b]):1)*864e5}; logDay(); save();
 }
 function kzNext(){ const K=cur.kr; if(!(K.j in K.ans)) return;
-  if(K.j<2){ K.j++; } else { K.i++; K.j=0; K.ans={}; K.prev=null; }
+  if(K.j<kzItem(K.items[K.i],K).s.length-1){ K.j++; } else { K.i++; K.j=0; K.ans={}; K.prev=null; }
   renderKreuz(); window.scrollTo(0,0); }
 function renderKreuz(){
   const K=cur.kr, back=K.n?"Kapitel "+kapNo(K.n):"Üben", backFn=()=>{ if(K.n){ cur.ch=K.n; go("chapter"); } else go("practice"); };
   if(K.j===undefined) K.j=0;
   if(!K.items.length){ $("#app").innerHTML=`${backTo(back)}<h1>Noch keine Kreuzaufgaben</h1><p class="muted">Für diesen Bereich gibt es noch keine Aufgaben.</p>`; bindCrumb(backFn); return; }
   if(K.i>=K.items.length&&cur.mx) return mixNext(null,K.pts.reduce((a,b)=>a+b,0));
+  if(K.i>=K.items.length&&K.dr) return drehEnd(K,back,backFn);
   if(K.i>=K.items.length){
     const sum=K.pts.reduce((a,b)=>a+b,0), max=K.items.length*4;
     $("#app").innerHTML=`${backTo(back)}<h1>Runde geschafft</h1>
@@ -2680,27 +2727,144 @@ function renderKreuz(){
       <div class="row">${sess?sessBtn():`<button class="btn" id="again">Neue Runde</button><button class="btn ghost" id="out">Fertig</button>`}</div></div>`;
     bindCrumb(backFn); if($("#again")) $("#again").onclick=()=>openKreuz(K.n); if($("#out")) $("#out").onclick=backFn; return;
   }
-  const item=KREUZ.find(x=>x.id===K.items[K.i]), ch=CHAPTERS.find(c=>c.n===item.ch), j=K.j, st=item.s[j];
+  const item=kzItem(K.items[K.i],K), D=item.dreh, L=D||drehLink(item.id,K.j), N=item.s.length, ch=CHAPTERS.find(c=>c.n===item.ch), j=K.j, st=item.s[j];
   if(j===0&&!(0 in K.ans)&&K.prev===null) K.prev=kzStat(item.id)||false;
-  const done=j in K.ans, a=K.ans[j], ok=done&&a===st[1], last=j===2, word=v=>v?"wahr":"falsch";
-  const dots=[0,1,2].map(k=>{ const d=k in K.ans, r=d&&K.ans[k]===item.s[k][1], q=d&&K.ans[k]===null;
+  const done=j in K.ans, a=K.ans[j], ok=done&&a===st[1], last=j===N-1, word=v=>v?"wahr":"falsch";
+  const dots=item.s.map((_,k)=>k).map(k=>{ const d=k in K.ans, r=d&&K.ans[k]===item.s[k][1], q=d&&K.ans[k]===null;
     return `<i class="${q?"idk":d?(r?"ok":"no"):k===j?"now":""}" aria-label="Aussage ${KZ_DOT[k]}${q?" nicht gewusst":d?(r?" richtig":" falsch"):""}">${q?"?":d?(r?"✓":"✕"):KZ_DOT[k]}</i>`; }).join("");
   qcRender({
-    eye:`${cur.mx?"Kreuzaufgabe":`Aufgabe ${K.i+1} von ${K.items.length}`} · Kap. ${kapNo(item.ch)} ${ch.title}${item.klausur?" · Klausur "+item.klausur:""}`,
-    right:`<span class="kzdots">${dots}</span>`, stem:item.stem, erg:item.erg,
-    ctx:`Aussage ${KZ_DOT[j]})${K.prev&&j===0&&!done?` · zuletzt ${K.prev.p} von 4 Punkten`:""}`,
+    eye:`${D?"Verdreht?":cur.mx?"Kreuzaufgabe":`Aufgabe ${K.i+1} von ${K.items.length}`} · Kap. ${kapNo(item.ch)} ${ch.title}${item.klausur?" · Klausur "+item.klausur:""}`,
+    right:`<span class="kzdots">${dots}</span>`, stem:D?"":item.stem, erg:item.erg,
+    ctx:D?`${D.t}${j>=item.n0?" · nochmal, anders formuliert":""}`:`Aussage ${KZ_DOT[j]})${K.prev&&j===0&&!done?` · zuletzt ${K.prev.p} von 4 Punkten`:""}`,
     front:inl(st[0]), phase:done?"done":"open", binary:true, idk:true,
     opts:[{k:"0",l:"falsch"},{k:"1",l:"wahr"}],
     ok:!done?undefined:a===null?null:ok,
     verdict:!done?null:ok?{t:"Richtig.",s:[`Die Aussage ist ${word(st[1])}.`]}
       :a===null?{t:"Nicht gewusst.",s:[`Die Aussage ist ${word(st[1])}.`]}
       :{t:"Falsch.",s:[`Du hast „${word(a)}“ gewählt, die Aussage ist aber ${word(st[1])}.`]},
-    why:done?st[2]:"",
+    why:done?st[2]:"", more:done&&L&&!ok?drehRule(L):"",
     next:!last||cur.mx||K.i<K.items.length-1?"Weiter":"Auswertung",
-    below:done&&last?`<p class="kzsum">Diese Aufgabe: ${K.pts[K.i]} von 4 Punkten</p>`:"",
-    pick:k=>{ if(j in K.ans) return; K.ans[j]=k==="__idk"?null:k==="1"; if(j===2) kzFinish(K,item); renderKreuz(); if(K.ans[j]!==null&&K.ans[j]!==st[1]) buzz(); },
+    below:`${done&&L&&!D&&!ok?`<div class="row drx"><button class="btn ghost" id="drGo" style="flex:1">Verdreht üben: ${L.t}</button></div>`:""}${done&&last&&!D?`<p class="kzsum">Diese Aufgabe: ${K.pts[K.i]} von 4 Punkten</p>`:""}`,
+    after:()=>{ if($("#drGo")) $("#drGo").onclick=()=>drehFrom(L); },
+    pick:k=>{ if(j in K.ans) return; K.ans[j]=k==="__idk"?null:k==="1"; if(D&&K.ans[j]!==st[1]) drehTwin(item,j); if(j===item.s.length-1) kzFinish(K,item); renderKreuz(); if(K.ans[j]!==null&&K.ans[j]!==st[1]) buzz(); },
     go:kzNext
   });
+}
+
+/* ================= Verdreht: Training gegen vertauschte Aussagen (Muster 26.12.) =================
+   In der Klausur steht oft derselbe Satz mit vertauschten Begriffen (WiSe 24/25: „unabhängiger … durch abhängiger … bedingt“).
+   Je Begriffspaar: rule (Bild), trick (woran man es erkennt), pool = Zwillinge [wahre Fassung, warum, verdrehte Fassung, warum].
+   Jede Runde nimmt von jedem Zwilling zufällig eine Seite, damit man den Satz prüft und nicht wiedererkennt.
+   Nach einem Fehler kommt der Zwilling am Ende der Runde (höchstens zwei). Stand in state.kreuz unter der ID des Paars.
+   links = Aussagen in KREUZ (ID:Nummer), bei deren Fehler Bild, Trick und der Knopf „Verdreht üben“ erscheinen. IDs nie ändern. */
+const DREH=[
+ {id:"d1-1", ch:1, t:"Unabhängig oder abhängig", links:["x1-04:1","x1-07:0"],
+  rule:[["unabhängig","Ursache","Frustration"],"bedingt",["abhängig","Wirkung","Aggression"]],
+  trick:"Such das Wort „durch“: Direkt dahinter muss das <b>Unabhängige</b> stehen, denn dort steht die Ursache. Ohne „durch“ muss das Unabhängige vorne stehen und etwas bewirken.",
+  pool:[
+   ["Die Ausprägung abhängiger Indikatoren wird durch die Ausprägung unabhängiger Indikatoren bedingt.","Hinter „durch“ steht das Unabhängige, also die Ursache.","Die Ausprägung unabhängiger Indikatoren wird durch die Ausprägung abhängiger Indikatoren bedingt.","Hinter „durch“ steht das Abhängige. Dort müsste die Ursache stehen, also das <b>Unabhängige</b>."],
+   ["Unabhängige Indikatoren bedingen abhängige Indikatoren.","Die Ursache bedingt die Wirkung.","Abhängige Indikatoren bedingen unabhängige Indikatoren.","Hier würde die Wirkung die Ursache bedingen. Richtig ist: <b>Unabhängige</b> bedingen abhängige."],
+   ["„Frustration führt zu Aggression.“ Frustration ist hier der unabhängige Indikator.","Frustration ist die Ursache, also unabhängig.","„Frustration führt zu Aggression.“ Aggression ist hier der unabhängige Indikator.","Aggression ist die Wirkung, also <b>abhängig</b>."],
+   ["In einem Erklärungsmodell steht der abhängige Indikator für die Wirkung.","Die Wirkung hängt von der Ursache ab, daher der Name.","In einem Erklärungsmodell steht der abhängige Indikator für die Ursache.","Abhängig heißt: hängt von etwas ab. Das ist die <b>Wirkung</b>."],
+   ["„Wer wenig schläft, macht im Diktat mehr Fehler.“ Die Fehlerzahl ist hier der abhängige Indikator.","Die Fehlerzahl hängt vom Schlaf ab.","„Wer wenig schläft, macht im Diktat mehr Fehler.“ Der Schlaf ist hier der abhängige Indikator.","Der Schlaf ist die Ursache, also <b>unabhängig</b>. Abhängig ist die Fehlerzahl."]]},
+ {id:"d1-2", ch:1, t:"Prädiktor oder Kriterium", links:["x1-03:2","x1-07:1"],
+  rule:[["Prädiktor","damit sagt man vorher","Wortschatz mit 6"],"sagt vorher",["Kriterium","das wird vorhergesagt","Lesen mit 8"]],
+  trick:"Denk an die Zeit: Der <b>Prädiktor</b> ist früher da, das <b>Kriterium</b> kommt später. Vorhergesagt wird immer das Spätere.",
+  pool:[
+   ["Das Kriterium wird mithilfe von Prädiktoren vorhergesagt.","Prädiktoren sind das Werkzeug, das Kriterium ist das Ziel.","Prädiktoren werden mithilfe des Kriteriums vorhergesagt.","Umgekehrt: Vorhergesagt wird das <b>Kriterium</b>."],
+   ["„Der Wortschatz bei der Einschulung sagt das spätere Lesen voraus.“ Der Wortschatz ist hier der Prädiktor.","Mit dem Wortschatz wird vorhergesagt.","„Der Wortschatz bei der Einschulung sagt das spätere Lesen voraus.“ Das spätere Lesen ist hier der Prädiktor.","Das spätere Lesen wird vorhergesagt, es ist das <b>Kriterium</b>."],
+   ["Als Kriterium bezeichnet man die Variable, die vorhergesagt wird.","Genau das ist das Kriterium.","Als Prädiktor bezeichnet man die Variable, die vorhergesagt wird.","Das ist das <b>Kriterium</b>. Mit dem Prädiktor sagt man vorher."],
+   ["Variablen, die man zum Vorhersagen nutzt, heißen Prädiktoren.","Lateinisch praedicere heißt „vorhersagen“.","Variablen, die man zum Vorhersagen nutzt, heißen Kriterien.","Sie heißen <b>Prädiktoren</b>."],
+   ["Ein Test vor dem Schulstart soll spätere Noten vorhersagen. Die Noten sind hier das Kriterium.","Die Noten kommen später und werden vorhergesagt.","Ein Test vor dem Schulstart soll spätere Noten vorhersagen. Das Testergebnis ist hier das Kriterium.","Das Testergebnis ist früher da, also der <b>Prädiktor</b>."]]},
+ {id:"d1-3", ch:1, t:"Distal oder proximal", links:["x1-04:0"],
+  rule:[["distal","fern, nicht direkt sichtbar","Motivation"],"zeigt sich in",["proximal","nah, beobachtbar","Ausdauer"]],
+  trick:"<b>Distal</b> klingt wie Distanz: weit weg, man sieht es nicht direkt. <b>Proximal</b> ist nah dran: Das kannst du beobachten.",
+  pool:[
+   ["Distale Merkmale von Personen sind der Beobachtung nicht direkt zugänglich.","Distal heißt fern.","Proximale Merkmale von Personen sind der Beobachtung nicht direkt zugänglich.","Proximale Merkmale sind gerade das Beobachtbare. Nicht zugänglich sind die <b>distalen</b>."],
+   ["Von proximalen Merkmalen schließt man auf distale Merkmale.","Vom Sichtbaren auf das Unsichtbare.","Von distalen Merkmalen schließt man auf proximale Merkmale, weil nur die distalen beobachtbar sind.","Beobachtbar sind die <b>proximalen</b>. Von ihnen schließt man auf die distalen."],
+   ["Psychologische Konstrukte wie Intelligenz sind distale Merkmale.","Man kann sie nicht direkt sehen.","Psychologische Konstrukte wie Intelligenz sind proximale Merkmale.","Konstrukte sind <b>distal</b>. Proximal sind ihre Indikatoren."],
+   ["Die gemessene Zeit bis zum Arbeitsbeginn ist ein proximales Merkmal.","Man kann sie beobachten und messen.","Die gemessene Zeit bis zum Arbeitsbeginn ist ein distales Merkmal.","Sie ist direkt messbar, also <b>proximal</b>."],
+   ["Lernmotivation ist distal, die beobachtete Ausdauer beim Lernen proximal.","Die Ausdauer sieht man, die Motivation erschließt man.","Lernmotivation ist proximal, die beobachtete Ausdauer beim Lernen distal.","Vertauscht: Die Ausdauer sieht man (<b>proximal</b>), die Motivation nicht (<b>distal</b>)."]]},
+ {id:"d1-4", ch:1, t:"Trait oder State", links:["x1-04:2"],
+  rule:[["Trait","stabil über die Zeit","Intelligenz"],"≠",["State","hängt von der Situation ab","Nervosität heute"]],
+  trick:"Frag: Ist das nächste Woche noch genauso? Ja: <b>Trait</b>. Nein, nur gerade jetzt: <b>State</b> (englisch „Zustand“).",
+  pool:[
+   ["Als Traits bezeichnet man zeitlich stabile Merkmale von Personen.","Trait heißt Wesenszug.","Als States bezeichnet man zeitlich stabile Merkmale von Personen.","States sind Zustände. Stabil sind <b>Traits</b>."],
+   ["Die aktuelle Nervosität vor einer Klausur ist ein State.","Danach ist sie wieder weg.","Die aktuelle Nervosität vor einer Klausur ist ein Trait.","Sie hängt von der Situation ab, also ein <b>State</b>."],
+   ["Intelligenz gilt als Trait.","Sie ist zeitlich stabil.","Intelligenz gilt als State.","Sie ist zeitlich stabil, also ein <b>Trait</b>."],
+   ["States sind von der Situation abhängig.","Andere Situation, anderer Zustand.","Traits sind von der Situation abhängige Zustände.","Das beschreibt <b>States</b>. Traits sind stabil."],
+   ["„Heute ist er müde“ beschreibt einen State.","Es geht um heute, nicht um die Person allgemein.","„Heute ist er müde“ beschreibt einen Trait.","Es gilt nur für heute, also ein <b>State</b>."]]},
+ {id:"d1-5", ch:1, t:"Kompetenz oder Performanz", links:["x1-02:1","x1-08:0"],
+  rule:[["Kompetenz","was du kannst","Vokabeln beherrschen"],"zeigt sich, aber nicht immer, in",["Performanz","was du zeigst","Test an diesem Tag"]],
+  trick:"<b>Performanz</b> wie Performance: das, was man sieht. <b>Kompetenz</b> steckt dahinter und kann da sein, auch wenn der Tag schlecht läuft.",
+  pool:[
+   ["Kompetenz ist die Voraussetzung für Handeln, Performanz das tatsächlich gezeigte Handeln.","Erst können, dann zeigen.","Performanz ist die Voraussetzung für Handeln, Kompetenz das tatsächlich gezeigte Handeln.","Vertauscht: Voraussetzung ist die <b>Kompetenz</b>, gezeigt wird die <b>Performanz</b>."],
+   ["Eine schlechte Klausur beweist noch nicht, dass die Kompetenz fehlt.","Prüfungsangst oder Müdigkeit können die Performanz stören.","Eine schlechte Klausur beweist, dass die Kompetenz fehlt.","Gezeigt wurde nur eine schlechte <b>Performanz</b>. Die Kompetenz kann trotzdem da sein."],
+   ["Die Klausurleistung an einem bestimmten Tag ist Performanz.","Sie ist gezeigtes Handeln.","Die Klausurleistung an einem bestimmten Tag ist Kompetenz.","Gezeigte Leistung heißt <b>Performanz</b>."],
+   ["Wer kompetent ist, zeigt nicht automatisch eine gute Performanz.","Können heißt noch nicht zeigen.","Wer kompetent ist, zeigt automatisch eine gute Performanz.","Das Wort „automatisch“ macht es falsch: Angst oder Müdigkeit können stören."],
+   ["Kompetenz ist eine Disposition.","Disposition heißt hier: Voraussetzung für Handeln.","Performanz ist eine Disposition.","Disposition, also Voraussetzung, ist die <b>Kompetenz</b>."]]},
+ {id:"d1-6", ch:1, t:"Korrektur, Förderung oder Prävention", links:["x1-06:0","x1-06:1"],
+  rule:[["Prävention","vorher","es soll nicht schlechter werden"],"|",["Korrektur","danach","es ist schon schlecht"],"|",["Förderung","jederzeit","es soll besser werden"]],
+  trick:"Frag: Gibt es das Problem schon? Nein, es soll gar nicht erst kommen: <b>Prävention</b>. Ja: <b>Korrektur</b>. Es geht nur allgemein ums Verbessern: <b>Förderung</b>.",
+  pool:[
+   ["Prävention soll eine Verschlechterung verhindern.","Vorbeugen, bevor etwas passiert.","Korrektur soll verhindern, dass ein Problem überhaupt entsteht.","Das ist <b>Prävention</b>. Bei der Korrektur ist das Problem schon da."],
+   ["Korrektur gleicht einen negativen Ausgangszustand aus.","Das Problem ist schon da und wird behoben.","Prävention gleicht einen negativen Ausgangszustand aus.","Das ist <b>Korrektur</b>. Prävention setzt vorher an."],
+   ["Förderung bezeichnet die allgemeine Verbesserung eines Sachverhalts.","Dafür muss kein Problem vorliegen.","Korrektur bezeichnet die allgemeine Verbesserung eines Sachverhalts.","Das ist <b>Förderung</b>."],
+   ["Ein Kind liegt im Lesen schon zurück und bekommt Zusatzstunden. Das ist Korrektur.","Der Rückstand ist da und soll ausgeglichen werden.","Ein Kind liegt im Lesen schon zurück und bekommt Zusatzstunden. Das ist Prävention.","Der Rückstand ist schon da, also <b>Korrektur</b>."],
+   ["Ein Anti-Mobbing-Training startet, bevor es Fälle gibt. Das ist Prävention.","Es soll gar nicht erst dazu kommen.","Ein Anti-Mobbing-Training startet, bevor es Fälle gibt. Das ist Korrektur.","Es gibt noch kein Problem, also <b>Prävention</b>."]]},
+ {id:"d1-7", ch:1, t:"Noticing oder Reasoning", links:["x1-09:1"],
+  rule:[["Noticing","bemerken","Er schreibt nicht mehr mit."],"dann",["Reasoning","deuten","Er ist wohl überfordert."]],
+  trick:"<b>Notice</b> heißt bemerken, <b>reason</b> heißt Grund. Erst siehst du etwas, dann suchst du den Grund.",
+  pool:[
+   ["Noticing ist die gezielte Wahrnehmung lernrelevanter Ereignisse.","Bemerken, was fürs Lernen wichtig ist.","Reasoning ist die gezielte Wahrnehmung lernrelevanter Ereignisse.","Wahrnehmen ist <b>Noticing</b>. Reasoning ist das Deuten."],
+   ["Beim Reasoning wird das Wahrgenommene mithilfe von Fachwissen gedeutet.","Es geht um den Grund.","Beim Noticing wird das Wahrgenommene mithilfe von Fachwissen gedeutet.","Deuten ist <b>Reasoning</b>."],
+   ["Eine Lehrerin bemerkt, dass ein Schüler nicht mehr mitschreibt. Das ist Noticing.","Sie nimmt etwas Lernrelevantes wahr.","Eine Lehrerin bemerkt, dass ein Schüler nicht mehr mitschreibt. Das ist Reasoning.","Sie bemerkt es erst nur, also <b>Noticing</b>."],
+   ["Eine Lehrerin erklärt sich das Verhalten eines Schülers mit Überforderung. Das ist Reasoning.","Sie deutet, was sie gesehen hat.","Eine Lehrerin erklärt sich das Verhalten eines Schülers mit Überforderung. Das ist Noticing.","Sie deutet schon, also <b>Reasoning</b>."],
+   ["Reasoning verarbeitet, was beim Noticing wahrgenommen wurde.","Erst bemerken, dann deuten.","Noticing verarbeitet, was beim Reasoning gedeutet wurde.","Reihenfolge vertauscht: erst <b>Noticing</b>, dann Reasoning."]]},
+ {id:"d1-8", ch:1, t:"Beschreiben oder erklären", links:["x1-03:1","x1-07:2"],
+  rule:[["beschreiben","A hängt mit B zusammen","Wissen und Motivation"],"kommt vor",["erklären","A bedingt B","Frustration macht aggressiv"]],
+  trick:"„Hängt zusammen“ oder „korreliert“: <b>beschreiben</b>. „Führt zu“, „bedingt“ oder „weil“: <b>erklären</b>.",
+  pool:[
+   ["Eine Korrelation ist eine Beschreibung und noch keine Erklärung.","Man weiß nicht, was Ursache und was Wirkung ist.","Eine Korrelation zeigt, was Ursache und was Wirkung ist.","Sie zeigt nur, dass zwei Dinge <b>zusammenhängen</b>."],
+   ["Erklären setzt voraus, dass man die Sachverhalte beschrieben hat.","Erst beschreiben, dann erklären.","Beschreiben setzt voraus, dass man die Sachverhalte erklärt hat.","Reihenfolge vertauscht: Erst <b>beschreiben</b>, dann erklären."],
+   ["„Fachwissen und Motivation hängen zusammen“ ist eine Beschreibung.","Es steht nur da, dass es einen Zusammenhang gibt.","„Fachwissen und Motivation hängen zusammen“ ist eine Erklärung.","Es fehlt, was wovon verursacht wird. Also <b>Beschreibung</b>."],
+   ["„Frustration führt zu Aggression“ ist eine Erklärung.","„Führt zu“ nennt Ursache und Wirkung.","„Frustration führt zu Aggression“ ist nur eine Beschreibung.","„Führt zu“ nennt Ursache und Wirkung, also <b>Erklärung</b>."],
+   ["Beim Erklären gibt man Bedingungsverhältnisse an.","Also: A bedingt B.","Beim Beschreiben gibt man Bedingungsverhältnisse an.","Das ist <b>Erklären</b>. Beschreiben nennt nur Zusammenhänge."]]}
+];
+const drehOf=id=>DREH.find(d=>d.id===id), drehLink=(id,j)=>DREH.find(d=>d.links.includes(id+":"+j));
+/* Bild und Trick zu einem Paar */
+function drehRule(D){ return `<div class="drh"><div class="drr">${D.rule.map(r=>typeof r==="string"?(r==="|"?"":`<span class="dra">${r==="≠"?"≠":r+" →"}</span>`):`<span class="drb"><b>${r[0]}</b><span>${r[1]}</span><i>${r[2]}</i></span>`).join("")}</div><p>${D.trick}</p></div>`; }
+/* Aufgabe zu einer ID: normale Kreuzaufgabe oder eine frisch gemischte Runde zu einem Begriffspaar */
+function kzItem(id,K){ const D=drehOf(id); if(!D) return KREUZ.find(x=>x.id===id);
+  K.ds=K.ds||{}; if(!K.ds[id]){
+    const P=shuffle(D.pool.map((_,i)=>i)).slice(0,cur.mx?4:5), w=P.map(()=>Math.random()<.5);
+    if(w.every(x=>x===w[0])) w[Math.floor(Math.random()*w.length)]=!w[0];
+    K.ds[id]={id, ch:D.ch, stem:"", dreh:D, n0:P.length, p:P.slice(), s:P.map((i,k)=>drehSeite(D,i,w[k]))}; }
+  return K.ds[id]; }
+const drehSeite=(D,i,w)=>w?[D.pool[i][0],true,D.pool[i][1]]:[D.pool[i][2],false,D.pool[i][3]];
+/* Nach einem Fehler kommt der Zwilling am Ende noch einmal */
+function drehTwin(item,j){ if(j>=item.n0||item.s.length>=item.n0+2) return; const i=item.p[j]; item.p.push(i); item.s.push(drehSeite(item.dreh,i,!item.s[j][1])); }
+/* Reihenfolge: erst Paare, bei deren Klausuraussage Punkte fehlten, dann fällige, dann neue */
+function drehList(n){ const S=n?null:kapSet(true), now=Date.now();
+  return DREH.filter(d=>S?S.has(d.ch):d.ch===n).map((d,i)=>{ const s=kzStat(d.id), miss=d.links.some(l=>{ const k=kzStat(l.split(":")[0]); return k&&k.p<4; });
+    return {d, r:(s?(kzDueAt(d.id)<=now?1:9):miss?0:2)+i/100}; }).sort((a,b)=>a.r-b.r); }
+const drehToday=()=>drehList(0).filter(x=>x.r<9).slice(0,1).map(x=>({t:"k",id:x.d.id}));
+const drehSafe=n=>DREH.filter(d=>(!n||d.ch===n)&&(kzStat(d.id)||{}).p===4).length;
+function openDreh(id,n,back){ cur.mx=null; cur.kr={n:n||0, items:[id], i:0, j:0, ans:{}, prev:null, pts:[], sure:[], dr:true, back:back||null}; if(QC) QC.enter=false; go("kreuz"); }
+/* Von einer Aussage aus üben und danach genau dort weitermachen */
+function drehFrom(D){ openDreh(D.id,0,{kr:cur.kr,mx:cur.mx}); }
+function drehEnd(K,backTxt,backFn){
+  const it=K.ds[K.items[0]], D=it.dreh, ok=it.s.filter((s,j)=>K.last[j]===s[1]).length, all=ok===it.s.length, B=K.back,
+    nx=drehList(K.n).find(x=>x.d.id!==D.id&&x.r<9);
+  $("#app").innerHTML=`${B||sess?"":backTo(backTxt)}<h1>${all?"Sitzt":"Runde geschafft"}</h1>
+    <div class="block"><p class="pbadge">${ok} von ${it.s.length} richtig</p><h3>${D.t}</h3>${drehRule(D)}
+    <p class="small muted">${all?"Das Paar kommt später mit anderen Sätzen wieder.":"Das Paar kommt morgen mit anderen Sätzen wieder."}</p>
+    <div class="row">${B?`<button class="btn" id="drB">Weiter mit der Aufgabe</button>`:nx?`<button class="btn" id="drN">Nächstes Paar</button>`:""}<button class="btn ghost" id="drA">Noch eine Runde</button>${B?"":`<button class="btn ghost" id="drO">Fertig</button>`}</div></div>`;
+  bindCrumb(backFn);
+  if($("#drB")) $("#drB").onclick=()=>{ cur.kr=B.kr; cur.mx=B.mx; kzNext(); renderNav(); };
+  if($("#drN")) $("#drN").onclick=()=>openDreh(nx.d.id,K.n);
+  $("#drA").onclick=()=>openDreh(D.id,K.n,B);
+  if($("#drO")) $("#drO").onclick=backFn;
 }
 
 /* ================= Offene Aufgaben automatisch bewerten (26.12., Muster BiWi II) =================
@@ -3289,7 +3453,7 @@ check:[
 <li><b>Förderung</b> (einen Sachverhalt allgemein verbessern),</li>
 <li><b>Prävention</b> (eine Verschlechterung verhindern).</li></ul>
 <p>Beispiel: das Vorschulprogramm „Hören, lauschen, lernen“ (Küspert) zur Förderung der phonologischen Bewusstheit.</p>
-<div class="merk"><b>Klausurfalle</b>Beim Erklären bedingt der <i>unabhängige</i> Indikator den <i>abhängigen</i>, nie umgekehrt. Achte in Kreuzaufgaben genau auf die Reihenfolge.</div>`,
+<div class="merk"><b>Klausurfalle</b>Beim Erklären bedingt der <i>unabhängige</i> Indikator den <i>abhängigen</i>, nie umgekehrt. In der Klausur WiSe 24/25 stand der Satz verdreht. So prüfst du ihn: Such das Wort „durch“. Dahinter steht die Ursache, also muss dort „unabhängig“ stehen.<br>„Abhängiges wird durch Unabhängiges bedingt“: wahr.<br>„Unabhängiges wird durch Abhängiges bedingt“: falsch.</div>`,
 check:[
  {q:"„Phonologische Bewusstheit in der Kita sagt den späteren Leseerfolg voraus.“ Welche Rolle hat die phonologische Bewusstheit?", o:["Kriterium","Prädiktor","Abhängiger Indikator","Intervention"], a:1, ex:"Die Variable, mit der vorhergesagt wird, ist der Prädiktor. Der Leseerfolg ist das Kriterium.", w:["Das Kriterium ist das Vorhergesagte, hier der Leseerfolg.",null,"Abhängiger Indikator gehört zum Erklären (Wirkung), nicht zur Vorhersage.","Intervention heißt gezielt verändern, nicht vorhersagen."]},
  {q:"Ein Förderprogramm soll verhindern, dass sich die Lesefähigkeit verschlechtert. Welche Form der Veränderung ist das?", o:["Korrektur","Förderung","Prävention","Explikation"], a:2, ex:"Prävention verhindert eine Verschlechterung. Korrektur gleicht einen schon negativen Zustand aus.", w:["Korrektur gleicht einen schon negativen Ausgangszustand aus.","Förderung verbessert einen Sachverhalt allgemein.",null,"Explikation heißt Erklären und ist keine Form der Veränderung."]}
@@ -3326,7 +3490,7 @@ CARDS[1]=[
  {id:"c1-10", f:"Die vier Ziele der Psychologie", b:"beschreiben (Deskription)\nerklären (Explikation)\nvorhersagen (Prognose)\nggf. verändern (Intervention)\nBeispiel: Leseschwäche: beschreiben, wie viele betroffen sind; erklären, woran es liegt; vorhersagen, wer gefährdet ist; durch Förderung verändern."},
  {id:"c1-11", f:"Was heißt „empirisch“?", b:"Mögliche Antworten auf Fragen werden als Hypothesen formuliert und systematisch mit der Realität konfrontiert (Beobachtung, Messung).\nBeispiel: Hypothese „Lob steigert die Mitarbeit“, dann in der Klasse zählen, wie oft sich die Schüler melden."},
  {id:"c1-12", f:"Beschreiben: was gehört dazu?", b:"Phänomen benennen und definieren\nordnen und klassifizieren\nArt und Intensität angeben\nZusammenhänge (Korrelationen) darstellen, z. B. Fachwissen und Motivation hängen zusammen"},
- {id:"c1-13", f:"Erklären: unabhängiger und abhängiger Indikator", b:"Erklären heißt, Bedingungsverhältnisse anzugeben: A bedingt B.\nUnabhängiger Indikator: die Ursache (z. B. Frustration)\nAbhängiger Indikator: die Wirkung (z. B. Aggression; Dollard et al.)"},
+ {id:"c1-13", f:"Erklären: unabhängiger und abhängiger Indikator", b:"Unabhängig: die Ursache, sie bewirkt etwas (A)\nAbhängig: die Wirkung, sie hängt von der Ursache ab (B)\nRichtung: A bedingt B, nie umgekehrt\nBeispiel Heine: Frustration (unabhängig) führt zu Aggression (abhängig; Dollard et al.)."},
  {id:"c1-14", f:"Vorhersagen: Prädiktor und Kriterium", b:"Prädiktoren: Variablen, mit denen vorhergesagt wird (z. B. phonologische Bewusstheit und Wortschatz bei Einschulung)\nKriterium: das Vorhergesagte (z. B. späterer Schriftspracherwerb; Elbro, 1996)"},
  {id:"c1-15", f:"Drei Formen des Veränderns", b:"Korrektur: negativen Ausgangszustand ausgleichen\nFörderung: Sachverhalt allgemein verbessern\nPrävention: Verschlechterung verhindern\nBeispiel: „Hören, lauschen, lernen“ (Küspert)"},
  {id:"c1-16", f:"Psychologisches Konstrukt", b:"Was: angenommene, nicht direkt beobachtbare Eigenschaft von Personen (z. B. Intelligenz, Motivation)\nWozu: beobachtbares Verhalten beschreiben, erklären oder vorhersagen\nStatus: ein Erklärungszugang, keine reale Entität"},
@@ -3347,6 +3511,7 @@ Object.assign(CARD_INFO,{
  "c1-10":"Deskription: lateinisch describere, „beschreiben“.\nExplikation: lateinisch explicare, „entfalten, erklären“.\nPrognose: griechisch „Vorherwissen“.\nIntervention: lateinisch intervenire, „dazwischentreten“.",
  "c1-11":"Empirisch: griechisch empeiria, „Erfahrung“.\nHypothese: eine begründete, prüfbare Vermutung.",
  "c1-12":"Korrelation: statistischer Zusammenhang zweier Größen, sagt nichts über Ursache und Wirkung.",
+ "c1-13":"Klausurtrick: Bei „wird durch … bedingt“ steht hinter „durch“ die Ursache, also das Unabhängige.",
  "c1-14":"Prädiktor: lateinisch praedicere, „vorhersagen“.",
  "c1-15":"Prävention: lateinisch praevenire, „zuvorkommen“.",
  "c1-16":"Konstrukt: lateinisch construere, „errichten“. Es wird vom Forscher gedanklich gebaut.",
@@ -3378,7 +3543,7 @@ KREUZ.push(
   ["Bei der Vorhersage werden die Variablen, mit denen vorhergesagt wird, als Prädiktoren bezeichnet.", true, "Das Vorhergesagte heißt Kriterium."]]},
  {id:"x1-04", ch:1, stem:"Für die empirische Untersuchung psychologischer Merkmale gilt:", klausur:"WiSe 24/25", s:[
   ["Distale Merkmale von Personen sind der Beobachtung nicht direkt zugänglich.", true, "Distale Merkmale sind die Konstrukte selbst; man schließt über proximale Indikatoren auf sie."],
-  ["Erklärungsmodelle formulieren Wirkungszusammenhänge, bei denen die Ausprägung abhängiger Indikatoren durch die Ausprägung unabhängiger Indikatoren bedingt wird.", true, "Unabhängig = Ursache, abhängig = Wirkung (Folie: A bedingt B). Achtung: In der Klausur kann die Reihenfolge absichtlich vertauscht sein, dann ist die Aussage falsch."],
+  ["Erklärungsmodelle formulieren Wirkungszusammenhänge, bei denen die Ausprägung unabhängiger Indikatoren durch die Ausprägung abhängiger Indikatoren bedingt wird.", false, "Vertauscht: Hinter „durch“ muss die Ursache stehen, also das <b>Unabhängige</b> (Folie: A bedingt B). So verdreht stand es in der Klausur."],
   ["Als Traits bezeichnet man zeitlich stabile Merkmale von Personen, wie z. B. die Intelligenz.", true, "Gegenstück: States, situationsabhängige Zustände."]]},
  {id:"x1-05", ch:1, stem:"Für psychologische Konstrukte gilt:", s:[
   ["Psychologische Konstrukte sind reale Entitäten, die sich im Gehirn genau lokalisieren lassen.", false, "Konstrukte sind <b>Erklärungszugänge</b> für beobachtbares Verhalten, keine realen Dinge. Abschreckendes Beispiel: die Phrenologie."],
@@ -6008,10 +6173,10 @@ function planToday(){
 /* Fragenmix: fällige Verständnisfragen, Kreuzaufgaben und Zuordnen, verzahnt (Interleaving) */
 function mixPlan(){
   const q=qDue().slice(0,5).map(x=>({t:"q",q:x})), w=whoPick(3).map(x=>({t:"w",x,o:whoOptions(x)})), nk=paceN(kreuzOf(0).filter(x=>!kzStat(x.id)).length,2,4), k=pickKreuz(0,w.length?nk:Math.max(3,nk)).map(x=>({t:"k",id:x.id}));
-  const out=[], parts=[q,k,w]; while(parts.some(p=>p.length)) for(const p of parts) if(p.length) out.push(p.shift());
+  const out=[], parts=[q,k.concat(drehToday()),w]; while(parts.some(p=>p.length)) for(const p of parts) if(p.length) out.push(p.shift());
   return out.sort((a,b)=>kapPos(mxN(a))-kapPos(mxN(b)));   /* nach Kapiteln geordnet, innerhalb eines Kapitels gemischt */
 }
-const mxN=e=>e.t==="q"?e.q.n:e.t==="k"?KREUZ.find(x=>x.id===e.id).ch:WHO_SETS[e.x.set].kap;
+const mxN=e=>e.t==="q"?e.q.n:e.t==="k"?(drehOf(e.id)||KREUZ.find(x=>x.id===e.id)).ch:WHO_SETS[e.x.set].kap;
 function mxKap(L){ const K=[...new Set(L.map(mxN))].map(kapNo).sort((a,b)=>a-b); return K.length>1?`den Kapiteln ${K.slice(0,-1).join(", ")} und ${K[K.length-1]}`:`Kapitel ${K[0]}`; }
 function openMix(list){ cur.mx={list, i:0, right:0, n:0}; mixShow(); }
 function mixShow(){ const M=cur.mx, e=M.list[M.i];
@@ -6449,7 +6614,7 @@ window.addEventListener("scroll",abbrClose,{passive:true});
 })();
 initToken();
 render();
-syncFromRemote().then(changed=>{ if(changed&&!["task","essay","graph","lesson","cards","kreuz","exam","kurz","recall","who"].includes(view)) render(); });
+syncFromRemote().then(changed=>{ if(["schluessel","abgelaufen"].includes(syncStatus)) toast("Geräte-Abgleich klappt nicht. Mehr dazu unter Statistik."); if(changed&&!["task","essay","graph","lesson","cards","kreuz","exam","kurz","recall","who"].includes(view)) render(); });
 
 /* Offline-Modus: App-Dateien im Gerät zwischenspeichern (sw.js). Der Lernstand liegt sowieso im Gerät. */
 if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
@@ -6460,7 +6625,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="f7355c0893af", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="52e72a166517", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }

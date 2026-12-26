@@ -59,7 +59,7 @@ check:[
 <li><b>Förderung</b> (einen Sachverhalt allgemein verbessern),</li>
 <li><b>Prävention</b> (eine Verschlechterung verhindern).</li></ul>
 <p>Beispiel: das Vorschulprogramm „Hören, lauschen, lernen“ (Küspert) zur Förderung der phonologischen Bewusstheit.</p>
-<div class="merk"><b>Klausurfalle</b>Beim Erklären bedingt der <i>unabhängige</i> Indikator den <i>abhängigen</i>, nie umgekehrt. Achte in Kreuzaufgaben genau auf die Reihenfolge.</div>`,
+<div class="merk"><b>Klausurfalle</b>Beim Erklären bedingt der <i>unabhängige</i> Indikator den <i>abhängigen</i>, nie umgekehrt. In der Klausur WiSe 24/25 stand der Satz verdreht. So prüfst du ihn: Such das Wort „durch“. Dahinter steht die Ursache, also muss dort „unabhängig“ stehen.<br>„Abhängiges wird durch Unabhängiges bedingt“: wahr.<br>„Unabhängiges wird durch Abhängiges bedingt“: falsch.</div>`,
 check:[
  {q:"„Phonologische Bewusstheit in der Kita sagt den späteren Leseerfolg voraus.“ Welche Rolle hat die phonologische Bewusstheit?", o:["Kriterium","Prädiktor","Abhängiger Indikator","Intervention"], a:1, ex:"Die Variable, mit der vorhergesagt wird, ist der Prädiktor. Der Leseerfolg ist das Kriterium.", w:["Das Kriterium ist das Vorhergesagte, hier der Leseerfolg.",null,"Abhängiger Indikator gehört zum Erklären (Wirkung), nicht zur Vorhersage.","Intervention heißt gezielt verändern, nicht vorhersagen."]},
  {q:"Ein Förderprogramm soll verhindern, dass sich die Lesefähigkeit verschlechtert. Welche Form der Veränderung ist das?", o:["Korrektur","Förderung","Prävention","Explikation"], a:2, ex:"Prävention verhindert eine Verschlechterung. Korrektur gleicht einen schon negativen Zustand aus.", w:["Korrektur gleicht einen schon negativen Ausgangszustand aus.","Förderung verbessert einen Sachverhalt allgemein.",null,"Explikation heißt Erklären und ist keine Form der Veränderung."]}
@@ -96,7 +96,7 @@ CARDS[1]=[
  {id:"c1-10", f:"Die vier Ziele der Psychologie", b:"beschreiben (Deskription)\nerklären (Explikation)\nvorhersagen (Prognose)\nggf. verändern (Intervention)\nBeispiel: Leseschwäche: beschreiben, wie viele betroffen sind; erklären, woran es liegt; vorhersagen, wer gefährdet ist; durch Förderung verändern."},
  {id:"c1-11", f:"Was heißt „empirisch“?", b:"Mögliche Antworten auf Fragen werden als Hypothesen formuliert und systematisch mit der Realität konfrontiert (Beobachtung, Messung).\nBeispiel: Hypothese „Lob steigert die Mitarbeit“, dann in der Klasse zählen, wie oft sich die Schüler melden."},
  {id:"c1-12", f:"Beschreiben: was gehört dazu?", b:"Phänomen benennen und definieren\nordnen und klassifizieren\nArt und Intensität angeben\nZusammenhänge (Korrelationen) darstellen, z. B. Fachwissen und Motivation hängen zusammen"},
- {id:"c1-13", f:"Erklären: unabhängiger und abhängiger Indikator", b:"Erklären heißt, Bedingungsverhältnisse anzugeben: A bedingt B.\nUnabhängiger Indikator: die Ursache (z. B. Frustration)\nAbhängiger Indikator: die Wirkung (z. B. Aggression; Dollard et al.)"},
+ {id:"c1-13", f:"Erklären: unabhängiger und abhängiger Indikator", b:"Unabhängig: die Ursache, sie bewirkt etwas (A)\nAbhängig: die Wirkung, sie hängt von der Ursache ab (B)\nRichtung: A bedingt B, nie umgekehrt\nBeispiel Heine: Frustration (unabhängig) führt zu Aggression (abhängig; Dollard et al.)."},
  {id:"c1-14", f:"Vorhersagen: Prädiktor und Kriterium", b:"Prädiktoren: Variablen, mit denen vorhergesagt wird (z. B. phonologische Bewusstheit und Wortschatz bei Einschulung)\nKriterium: das Vorhergesagte (z. B. späterer Schriftspracherwerb; Elbro, 1996)"},
  {id:"c1-15", f:"Drei Formen des Veränderns", b:"Korrektur: negativen Ausgangszustand ausgleichen\nFörderung: Sachverhalt allgemein verbessern\nPrävention: Verschlechterung verhindern\nBeispiel: „Hören, lauschen, lernen“ (Küspert)"},
  {id:"c1-16", f:"Psychologisches Konstrukt", b:"Was: angenommene, nicht direkt beobachtbare Eigenschaft von Personen (z. B. Intelligenz, Motivation)\nWozu: beobachtbares Verhalten beschreiben, erklären oder vorhersagen\nStatus: ein Erklärungszugang, keine reale Entität"},
@@ -117,6 +117,7 @@ Object.assign(CARD_INFO,{
  "c1-10":"Deskription: lateinisch describere, „beschreiben“.\nExplikation: lateinisch explicare, „entfalten, erklären“.\nPrognose: griechisch „Vorherwissen“.\nIntervention: lateinisch intervenire, „dazwischentreten“.",
  "c1-11":"Empirisch: griechisch empeiria, „Erfahrung“.\nHypothese: eine begründete, prüfbare Vermutung.",
  "c1-12":"Korrelation: statistischer Zusammenhang zweier Größen, sagt nichts über Ursache und Wirkung.",
+ "c1-13":"Klausurtrick: Bei „wird durch … bedingt“ steht hinter „durch“ die Ursache, also das Unabhängige.",
  "c1-14":"Prädiktor: lateinisch praedicere, „vorhersagen“.",
  "c1-15":"Prävention: lateinisch praevenire, „zuvorkommen“.",
  "c1-16":"Konstrukt: lateinisch construere, „errichten“. Es wird vom Forscher gedanklich gebaut.",
@@ -148,7 +149,7 @@ KREUZ.push(
   ["Bei der Vorhersage werden die Variablen, mit denen vorhergesagt wird, als Prädiktoren bezeichnet.", true, "Das Vorhergesagte heißt Kriterium."]]},
  {id:"x1-04", ch:1, stem:"Für die empirische Untersuchung psychologischer Merkmale gilt:", klausur:"WiSe 24/25", s:[
   ["Distale Merkmale von Personen sind der Beobachtung nicht direkt zugänglich.", true, "Distale Merkmale sind die Konstrukte selbst; man schließt über proximale Indikatoren auf sie."],
-  ["Erklärungsmodelle formulieren Wirkungszusammenhänge, bei denen die Ausprägung abhängiger Indikatoren durch die Ausprägung unabhängiger Indikatoren bedingt wird.", true, "Unabhängig = Ursache, abhängig = Wirkung (Folie: A bedingt B). Achtung: In der Klausur kann die Reihenfolge absichtlich vertauscht sein, dann ist die Aussage falsch."],
+  ["Erklärungsmodelle formulieren Wirkungszusammenhänge, bei denen die Ausprägung unabhängiger Indikatoren durch die Ausprägung abhängiger Indikatoren bedingt wird.", false, "Vertauscht: Hinter „durch“ muss die Ursache stehen, also das <b>Unabhängige</b> (Folie: A bedingt B). So verdreht stand es in der Klausur."],
   ["Als Traits bezeichnet man zeitlich stabile Merkmale von Personen, wie z. B. die Intelligenz.", true, "Gegenstück: States, situationsabhängige Zustände."]]},
  {id:"x1-05", ch:1, stem:"Für psychologische Konstrukte gilt:", s:[
   ["Psychologische Konstrukte sind reale Entitäten, die sich im Gehirn genau lokalisieren lassen.", false, "Konstrukte sind <b>Erklärungszugänge</b> für beobachtbares Verhalten, keine realen Dinge. Abschreckendes Beispiel: die Phrenologie."],

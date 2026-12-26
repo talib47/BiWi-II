@@ -137,20 +137,21 @@ function qcRender(o){
 
 /* Kreuzaufgaben als Auswahlkarte: eine Aussage nach der anderen, Punkte wie in der Klausur nach der dritten Aussage.
    „Weiß ich nicht“ zählt keinen Punkt. */
-const KZ_DOT="abc";
+const KZ_DOT="abcdefg";
 function kzFinish(K,item){
-  const p=kzPoints(item,K.ans); K.pts[K.i]=p; K.sure[K.i]=p;
+  const p=item.dreh?(item.s.every((s,j)=>K.ans[j]===s[1])?4:Math.min(3,item.s.filter((s,j)=>K.ans[j]===s[1]).length)):kzPoints(item,K.ans); K.last={...K.ans}; K.pts[K.i]=p; K.sure[K.i]=p;
   const s=kzStat(item.id)||{n:0,best:0}, b=p===4?Math.min(5,(s.b||1)+1):1;
   state.kreuz[item.id]={n:s.n+1,p,best:Math.max(s.best||0,p),t:Date.now(),b,due:dayStart()+(p===4?spaceDays(s.b===5?35:INTERVAL[b]):1)*864e5}; logDay(); save();
 }
 function kzNext(){ const K=cur.kr; if(!(K.j in K.ans)) return;
-  if(K.j<2){ K.j++; } else { K.i++; K.j=0; K.ans={}; K.prev=null; }
+  if(K.j<kzItem(K.items[K.i],K).s.length-1){ K.j++; } else { K.i++; K.j=0; K.ans={}; K.prev=null; }
   renderKreuz(); window.scrollTo(0,0); }
 function renderKreuz(){
   const K=cur.kr, back=K.n?"Kapitel "+kapNo(K.n):"Üben", backFn=()=>{ if(K.n){ cur.ch=K.n; go("chapter"); } else go("practice"); };
   if(K.j===undefined) K.j=0;
   if(!K.items.length){ $("#app").innerHTML=`${backTo(back)}<h1>Noch keine Kreuzaufgaben</h1><p class="muted">Für diesen Bereich gibt es noch keine Aufgaben.</p>`; bindCrumb(backFn); return; }
   if(K.i>=K.items.length&&cur.mx) return mixNext(null,K.pts.reduce((a,b)=>a+b,0));
+  if(K.i>=K.items.length&&K.dr) return drehEnd(K,back,backFn);
   if(K.i>=K.items.length){
     const sum=K.pts.reduce((a,b)=>a+b,0), max=K.items.length*4;
     $("#app").innerHTML=`${backTo(back)}<h1>Runde geschafft</h1>
@@ -159,25 +160,26 @@ function renderKreuz(){
       <div class="row">${sess?sessBtn():`<button class="btn" id="again">Neue Runde</button><button class="btn ghost" id="out">Fertig</button>`}</div></div>`;
     bindCrumb(backFn); if($("#again")) $("#again").onclick=()=>openKreuz(K.n); if($("#out")) $("#out").onclick=backFn; return;
   }
-  const item=KREUZ.find(x=>x.id===K.items[K.i]), ch=CHAPTERS.find(c=>c.n===item.ch), j=K.j, st=item.s[j];
+  const item=kzItem(K.items[K.i],K), D=item.dreh, L=D||drehLink(item.id,K.j), N=item.s.length, ch=CHAPTERS.find(c=>c.n===item.ch), j=K.j, st=item.s[j];
   if(j===0&&!(0 in K.ans)&&K.prev===null) K.prev=kzStat(item.id)||false;
-  const done=j in K.ans, a=K.ans[j], ok=done&&a===st[1], last=j===2, word=v=>v?"wahr":"falsch";
-  const dots=[0,1,2].map(k=>{ const d=k in K.ans, r=d&&K.ans[k]===item.s[k][1], q=d&&K.ans[k]===null;
+  const done=j in K.ans, a=K.ans[j], ok=done&&a===st[1], last=j===N-1, word=v=>v?"wahr":"falsch";
+  const dots=item.s.map((_,k)=>k).map(k=>{ const d=k in K.ans, r=d&&K.ans[k]===item.s[k][1], q=d&&K.ans[k]===null;
     return `<i class="${q?"idk":d?(r?"ok":"no"):k===j?"now":""}" aria-label="Aussage ${KZ_DOT[k]}${q?" nicht gewusst":d?(r?" richtig":" falsch"):""}">${q?"?":d?(r?"✓":"✕"):KZ_DOT[k]}</i>`; }).join("");
   qcRender({
-    eye:`${cur.mx?"Kreuzaufgabe":`Aufgabe ${K.i+1} von ${K.items.length}`} · Kap. ${kapNo(item.ch)} ${ch.title}${item.klausur?" · Klausur "+item.klausur:""}`,
-    right:`<span class="kzdots">${dots}</span>`, stem:item.stem, erg:item.erg,
-    ctx:`Aussage ${KZ_DOT[j]})${K.prev&&j===0&&!done?` · zuletzt ${K.prev.p} von 4 Punkten`:""}`,
+    eye:`${D?"Verdreht?":cur.mx?"Kreuzaufgabe":`Aufgabe ${K.i+1} von ${K.items.length}`} · Kap. ${kapNo(item.ch)} ${ch.title}${item.klausur?" · Klausur "+item.klausur:""}`,
+    right:`<span class="kzdots">${dots}</span>`, stem:D?"":item.stem, erg:item.erg,
+    ctx:D?`${D.t}${j>=item.n0?" · nochmal, anders formuliert":""}`:`Aussage ${KZ_DOT[j]})${K.prev&&j===0&&!done?` · zuletzt ${K.prev.p} von 4 Punkten`:""}`,
     front:inl(st[0]), phase:done?"done":"open", binary:true, idk:true,
     opts:[{k:"0",l:"falsch"},{k:"1",l:"wahr"}],
     ok:!done?undefined:a===null?null:ok,
     verdict:!done?null:ok?{t:"Richtig.",s:[`Die Aussage ist ${word(st[1])}.`]}
       :a===null?{t:"Nicht gewusst.",s:[`Die Aussage ist ${word(st[1])}.`]}
       :{t:"Falsch.",s:[`Du hast „${word(a)}“ gewählt, die Aussage ist aber ${word(st[1])}.`]},
-    why:done?st[2]:"",
+    why:done?st[2]:"", more:done&&L&&!ok?drehRule(L):"",
     next:!last||cur.mx||K.i<K.items.length-1?"Weiter":"Auswertung",
-    below:done&&last?`<p class="kzsum">Diese Aufgabe: ${K.pts[K.i]} von 4 Punkten</p>`:"",
-    pick:k=>{ if(j in K.ans) return; K.ans[j]=k==="__idk"?null:k==="1"; if(j===2) kzFinish(K,item); renderKreuz(); if(K.ans[j]!==null&&K.ans[j]!==st[1]) buzz(); },
+    below:`${done&&L&&!D&&!ok?`<div class="row drx"><button class="btn ghost" id="drGo" style="flex:1">Verdreht üben: ${L.t}</button></div>`:""}${done&&last&&!D?`<p class="kzsum">Diese Aufgabe: ${K.pts[K.i]} von 4 Punkten</p>`:""}`,
+    after:()=>{ if($("#drGo")) $("#drGo").onclick=()=>drehFrom(L); },
+    pick:k=>{ if(j in K.ans) return; K.ans[j]=k==="__idk"?null:k==="1"; if(D&&K.ans[j]!==st[1]) drehTwin(item,j); if(j===item.s.length-1) kzFinish(K,item); renderKreuz(); if(K.ans[j]!==null&&K.ans[j]!==st[1]) buzz(); },
     go:kzNext
   });
 }

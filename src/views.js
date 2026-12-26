@@ -134,6 +134,7 @@ function renderChapter(){
       ${X.length?`<button class="mode" id="mX"><span class="t">Kreuzen</span><span class="n">${nx}/${X.length} fehlerfrei</span><span class="d">Kreuzaufgaben im Klausurformat: drei Aussagen, je wahr oder falsch, bis zu 4 Punkte.</span></button>`:""}
       ${SYMBOL_GROUPS.some(g=>g.kap===n)?`<button class="mode" id="mS"><span class="t">Zeichen</span><span class="n">${SYMBOL_GROUPS.filter(g=>g.kap===n).reduce((k,g)=>k+g.items.length,0)} Zeichen</span><span class="d">Erst die Zeichen sicher kennen (z, σ, PR …), dann rechnet es sich leichter. Mit Lexikon.</span></button>`:""}
       ${Object.values(WHO_SETS).some(S=>S.kap===n)?`<button class="mode" id="mZ"><span class="t">Zuordnen</span><span class="n">${WHO.filter(x=>WHO_SETS[x.set].kap===n).length} Beispiele</span><span class="d">Alltagsbeispiele dem richtigen Begriff zuordnen, wie in Fallaufgaben.</span></button>`:""}
+      ${DREH.some(d=>d.ch===n)?`<button class="mode" id="mD"><span class="t">Verdreht?</span><span class="n">${drehSafe(n)}/${DREH.filter(d=>d.ch===n).length} sicher</span><span class="d">Vertauschte Begriffe erkennen: derselbe Inhalt, mal richtig, mal verdreht.</span></button>`:""}
       ${C.length?`<button class="mode" id="mC"><span class="t">Rechnen</span><span class="n">${nc}/${C.length} frei</span><span class="d">Immer neue Zahlen: erst vorgerechnet, dann geführt, dann frei wie in der Klausur.</span></button>`:""}
       ${G.length?`<button class="mode" id="mG"><span class="t">Grafiken</span><span class="n">${ng}/${G.length}</span><span class="d">Mit dem Stift zeichnen, dann die Musterlösung darüberlegen.</span></button>`:""}
       ${W.length?`<button class="mode" id="mW"><span class="t">Schreiben</span><span class="n">${nw}/${W.length}</span><span class="d">Offene Aufgaben: Antwort schreiben, sofort Punkte und markierter Text mit Verbesserungen.</span></button>`:""}
@@ -150,6 +151,7 @@ function renderChapter(){
   if($("#mX")) $("#mX").onclick=()=>openKreuz(n);
   if($("#mS")) $("#mS").onclick=()=>go("sym");
   if($("#mZ")) $("#mZ").onclick=()=>openWho(8,n);
+  if($("#mD")) $("#mD").onclick=()=>openDreh(drehList(n)[0].d.id,n);
   if($("#mW")) $("#mW").onclick=()=>openKurz(n);
   document.querySelectorAll(".titem[data-i]").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.i));
 }
@@ -426,6 +428,7 @@ function renderPractice(){
       <button class="mode" id="pR"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Die Fragen aus den Lektionen kommen mit wachsendem Abstand wieder. Erst selbst überlegen, dann die Auswahl.</span></button>
       <button class="mode" id="pKr"><span class="t">Kreuzaufgaben gemischt</span><span class="n">${kzDue().length} fällig · ${kr.filter(x=>(kzStat(x.id)||{}).best===4).length}/${kr.length} fehlerfrei</span><span class="d">Fünf Aufgaben wie ein Klausurblock, bevorzugt fällige und solche mit Fehlern.</span></button>
       ${ready.some(k=>Object.values(WHO_SETS).some(s=>s.kap===k))?`<button class="mode" id="pW"><span class="t">Zuordnen</span><span class="d">Beispiele aus Schule und Alltag der richtigen Lernform zuordnen. Verwechselte kommen öfter.</span></button>`:""}
+      ${DREH.some(d=>S.has(d.ch))?`<button class="mode" id="pD"><span class="t">Verdrehte Aussagen</span><span class="n">${DREH.filter(d=>S.has(d.ch)&&(kzStat(d.id)||{}).p===4).length}/${DREH.filter(d=>S.has(d.ch)).length} sicher</span><span class="d">Derselbe Inhalt, mal richtig, mal vertauscht, immer anders formuliert. Mit Trick, woran du es erkennst.</span></button>`:""}
       <button class="mode" id="pS"><span class="t">Zeichen und Formeln</span><span class="n">${dueCards("sym").length+dueCards("symr").length} fällig</span><span class="d">Was bedeuten z, σ, PR oder cumf? Mit Mini-Beispielen und Lexikon zum Nachschlagen.</span></button>
       <button class="mode" id="pC"><span class="t">Rechnen gemischt</span><span class="d">Wechselnde Aufgabentypen, bevorzugt was dir schwerfällt.</span></button>
       <button class="mode" id="pL"><span class="t">Alle Rechenaufgaben</span><span class="d">Einzelne Typen gezielt üben.</span></button>
@@ -436,6 +439,7 @@ function renderPractice(){
   $("#pR").onclick=()=>openRecall();
   $("#pKr").onclick=()=>openKreuz(0);
   if($("#pW")) $("#pW").onclick=()=>openWho(8);
+  if($("#pD")) $("#pD").onclick=()=>openDreh(drehList(0)[0].d.id,0);
   $("#pS").onclick=()=>go("sym");
   $("#pC").onclick=()=>startTask(recommend(),true);
   $("#pL").onclick=()=>{ cur.calcCh=0; go("calc"); };
@@ -487,7 +491,7 @@ function renderStats(){
     <div class="block"><h3>Fortschritt zurücksetzen</h3><p class="small muted">Löscht deinen gesamten Lernstand, auch auf den verbundenen Geräten.</p>
       <button class="btn warn" id="rst">${statsArmed?"Wirklich zurücksetzen":"Zurücksetzen"}</button></div>`;
   bindSync(); bindExamPlan(); bindWeak(); bindTodo();
-  $("#rst").onclick=()=>{ if(!statsArmed){ statsArmed=true; renderStats(); return; } state={}; norm(); save(); flushPush(); statsArmed=false; toast("Zurückgesetzt"); renderStats(); };
+  $("#rst").onclick=()=>{ if(!statsArmed){ statsArmed=true; renderStats(); return; } state={resetAt:Date.now()}; norm(); save(); flushPush(); statsArmed=false; toast("Zurückgesetzt"); renderStats(); };
 }
 
 /* Tastatur (iPad mit Tastatur): Leertaste oder Enter dreht die Karte, → sicher, ← nicht sicher, Z eine Karte zurück */
