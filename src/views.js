@@ -245,7 +245,7 @@ const isDue=id=>isSeen(id) && ((state.due||{})[id]||0)<=Date.now();
    über die Karten begonnen hat (keine Lektion gelesen), bekommt alles daraus. */
 const kapHalb=n=>{ const L=LESSONS[n]||[], g=L.filter(x=>lessonState(x.id)).length; return g>0&&g<L.length; };
 /* Karten, deren Antwort mehr voraussetzt als die Lektion, zu der sie gehören: Karte → Index der Lektion */
-const CARD_NACH={"c9-18":3};
+const CARD_NACH={"c9-18":3,"c9-20":3};
 const isRead=c=>{ const r=lessonFor(c), ch=cardChapter(c.id), i=CARD_NACH[c.id]; return i!=null&&ch? !!lessonState(LESSONS[ch.n][i].id) : !r||!!lessonState(LESSONS[r.n][r.i].id); };
 /* Neue Karten eines Kapitels: ist es halb gelesen, nur die zu gelesenen Lektionen */
 const freshCards=n=>{ const F=allCards(n).filter(x=>!isSeen(x.id)); return kapHalb(n)?F.filter(isRead):F; };
