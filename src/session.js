@@ -26,8 +26,9 @@ function planToday(){
   const kp=c=>{ const h=cardChapter(c.id); return h?kapPos(h.n):99; }; due.sort((a,b)=>kp(a)-kp(b));
   if(due.length||fresh.length) S.push({k:"cards", deck:due.concat(fresh), t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu aus Kapitel ${kapNo(n)}`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round((due.length+fresh.length)*.4))});
   const mx=mixPlan(); if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen aus ${mxKap(mx)}`, min:Math.max(3,Math.round(mx.length*.6))});
-  const rot=dayIndex()%2, S0=kapSet(true);
-  if(rot===0&&CHAPTERS.some(c=>S0.has(c.n)&&calcTypes(c.n).length)) S.push({k:"calc", t:"Rechenaufgabe", d:"Diagnostik, bevorzugt was dir schwerfällt", min:5});
+  const rot=["calc","kurz","dump","kurz"][dayIndex()%4], S0=kapSet(true), dp=pickDump();
+  if(rot==="dump"&&dp) S.push({k:"dump", n:dp.n, t:"Alles aufschreiben", d:`5 Minuten aus dem Gedächtnis: ${dp.title}`, min:7});
+  else if(rot==="calc"&&CHAPTERS.some(c=>S0.has(c.n)&&calcTypes(c.n).length)) S.push({k:"calc", t:"Rechenaufgabe", d:"Diagnostik, bevorzugt was dir schwerfällt", min:5});
   else if(kurzOf(0).some(x=>S0.has(x.ch))) S.push({k:"kurz", t:"Offene Aufgabe", d:"tippen wie in der Klausur am PC", min:6});
   const nl=nextLesson(fresh.length); if(nl){ const L0=CHAPTERS.reduce((a,c)=>a+(LESSONS[c.n]||[]).filter(x=>!lessonState(x.id)).length,0), z=Math.min(nl.left,paceN(L0,1,3));
     S.push({k:"lesson", t:nl.neu?`Kapitel ${kapNo(nl.n)} beginnt`:"Neu lernen", d:`${nl.neu?"":`Kapitel ${kapNo(nl.n)} · `}${nl.t}${z>1?` · am besten ${z} Lektionen`:""}`, min:5*z, go:()=>openLesson(nl.n,nl.i)}); }
@@ -66,6 +67,7 @@ function runStep(){
     calc:()=>startTask(recommend(),false),
     who:()=>openWho(5),
     kurz:()=>openKurz(0),
+    dump:()=>openDump(s.n),
     lesson:()=>s.go()})[s.k]();
   window.scrollTo(0,0);
 }

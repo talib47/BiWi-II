@@ -52,6 +52,7 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 | `bewerten.js` | Automatische Bewertung der offenen Aufgaben: Kriterien (`RUBRIK`), Punkteprognose, Markierungen |
 | `exam.js` | Offene Aufgaben (Schreiben, Rückmeldung, Überarbeiten) und Probeklausur mit Timer |
 | `task.js`, `start.js` | Aufgabenansicht (vorgerechnet, geführt, frei), Start, Zoom, Token aus dem Link |
+| `dump.js` | „Alles aufschreiben“: 5 Minuten freies Abrufen je Kapitel, dann Abgleich mit den Lektionen |
 
 ## Geräte-Abgleich
 

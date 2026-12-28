@@ -82,7 +82,8 @@ button{cursor:pointer}
 .parts{display:grid;grid-template-columns:12fr 24fr 24fr;gap:4px;margin:10px 0 8px}
 .parts div{height:10px;border-radius:3px;background:var(--line)}
 .parts div.on{background:var(--accent)}
-.partlist{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;font-size:.92rem}
+.partlist>*{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.partlist{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;font-size:.92rem}
 .partlist b{font-variant-numeric:tabular-nums}
 
 /* Aufgabenliste */
@@ -134,7 +135,8 @@ button{cursor:pointer}
 .weekl .n{display:block;margin-top:3px;font-size:.7rem}
 .weekl .today b{color:var(--accent)}
 .week div.today{opacity:1}.week div{opacity:.6}
-.srow{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
+.srow>span:first-child{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;min-width:0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
 .srow:first-of-type{border-top:0}
 .srow span{font-variant-numeric:tabular-nums}
 
@@ -160,7 +162,7 @@ nav button[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
 .chapdl:active{opacity:.5}@media (hover:hover){.chapdl:hover{color:var(--accent)}}
 .chap .d.src{color:var(--accent);font-weight:600}
 .modes{display:flex;flex-direction:column}
-.mode{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
+.mode{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
 .mode:first-child{border-top:0}
 .mode .t{font-weight:600}
 .mode .d{grid-column:1/-1;font-size:.84rem;color:var(--muted)}
@@ -416,7 +418,7 @@ svg .fillB{fill:var(--accent-soft);opacity:.55;stroke:none}
 .fb .fbw{display:block;margin-top:2px;color:var(--muted);font-size:.9em}
 .kz .why b.okc{color:var(--good)}
 .kz .fb{margin-top:8px}
-.srow.ch{grid-template-columns:1fr auto}
+.srow.ch{grid-template-columns:minmax(0,1fr) auto}
 .srow.ch .small{grid-column:1/-1;grid-row:2}
 h1,h2,h3,.card .front{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 

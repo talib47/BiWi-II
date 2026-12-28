@@ -52,7 +52,7 @@ function mergeStates(a,b){
   const each=(k,f)=>{ if(!O[k]&&!N[k]) return; const [o,n]=obj(k), m={}; for(const id of new Set([...Object.keys(o),...Object.keys(n)])) m[id]=!(id in n)?o[id]:!(id in o)?n[id]:f(o[id],n[id],id); out[k]=m; };
   const num=(x,y)=>Math.max(+x||0,+y||0), later=p=>(x,y)=>((x&&x[p])||0)>((y&&y[p])||0)?x:y;
   for(const k of ["days","sessions","lapses","qlapses"]) each(k,num);
-  for(const k of ["lessons","graphs","kurz"]) each(k,later("t"));
+  for(const k of ["lessons","graphs","kurz","dump"]) each(k,later("t"));
   for(const k of ["hist","who"]) each(k,later("n"));
   each("qbox",later("due"));
   each("kreuz",(x,y)=>Object.assign({},later("t")(x,y),{n:num(x.n,y.n),best:num(x.best,y.best)}));

@@ -82,7 +82,8 @@ button{cursor:pointer}
 .parts{display:grid;grid-template-columns:12fr 24fr 24fr;gap:4px;margin:10px 0 8px}
 .parts div{height:10px;border-radius:3px;background:var(--line)}
 .parts div.on{background:var(--accent)}
-.partlist{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;font-size:.92rem}
+.partlist>*{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.partlist{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;font-size:.92rem}
 .partlist b{font-variant-numeric:tabular-nums}
 
 /* Aufgabenliste */
@@ -134,7 +135,8 @@ button{cursor:pointer}
 .weekl .n{display:block;margin-top:3px;font-size:.7rem}
 .weekl .today b{color:var(--accent)}
 .week div.today{opacity:1}.week div{opacity:.6}
-.srow{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
+.srow>span:first-child{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;min-width:0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
 .srow:first-of-type{border-top:0}
 .srow span{font-variant-numeric:tabular-nums}
 
@@ -160,7 +162,7 @@ nav button[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
 .chapdl:active{opacity:.5}@media (hover:hover){.chapdl:hover{color:var(--accent)}}
 .chap .d.src{color:var(--accent);font-weight:600}
 .modes{display:flex;flex-direction:column}
-.mode{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
+.mode{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
 .mode:first-child{border-top:0}
 .mode .t{font-weight:600}
 .mode .d{grid-column:1/-1;font-size:.84rem;color:var(--muted)}
@@ -416,7 +418,7 @@ svg .fillB{fill:var(--accent-soft);opacity:.55;stroke:none}
 .fb .fbw{display:block;margin-top:2px;color:var(--muted);font-size:.9em}
 .kz .why b.okc{color:var(--good)}
 .kz .fb{margin-top:8px}
-.srow.ch{grid-template-columns:1fr auto}
+.srow.ch{grid-template-columns:minmax(0,1fr) auto}
 .srow.ch .small{grid-column:1/-1;grid-row:2}
 h1,h2,h3,.card .front{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 
@@ -974,7 +976,7 @@ function mergeStates(a,b){
   const each=(k,f)=>{ if(!O[k]&&!N[k]) return; const [o,n]=obj(k), m={}; for(const id of new Set([...Object.keys(o),...Object.keys(n)])) m[id]=!(id in n)?o[id]:!(id in o)?n[id]:f(o[id],n[id],id); out[k]=m; };
   const num=(x,y)=>Math.max(+x||0,+y||0), later=p=>(x,y)=>((x&&x[p])||0)>((y&&y[p])||0)?x:y;
   for(const k of ["days","sessions","lapses","qlapses"]) each(k,num);
-  for(const k of ["lessons","graphs","kurz"]) each(k,later("t"));
+  for(const k of ["lessons","graphs","kurz","dump"]) each(k,later("t"));
   for(const k of ["hist","who"]) each(k,later("n"));
   each("qbox",later("due"));
   each("kreuz",(x,y)=>Object.assign({},later("t")(x,y),{n:num(x.n,y.n),best:num(x.best,y.best)}));
@@ -1113,7 +1115,7 @@ function judge(step,raw){
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}, {"d": "2026-12-28", "a": "BiWi II", "w": "Countdown bis zur Klausur oben auf der Startseite: große Zahl, Datum und Lineal mit einem Strich je Tag (`countdownBlock` in `plan.js`, CSS `.count` in `head.html`)", "y": "Wunsch von Talib; Muster, wartet auf Freigabe für die anderen Apps"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karte c9-18 (Heines Baum) geteilt: c9-18 fragt nur noch die vier behandelten Lernformen ab (nichtassoziativ oder assoziativ), neu c9-20 perzeptuelles Lernen mit Kurzerklärung je Form; Pfeilkürzel (stehen auf c9-06) und die Zeile „Grau gedruckt“ (steht in Lektion 9-2) weg", "y": "Talib: zu viel auf einer Karte"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Vergleichstabelle auf Karten (`cb-tbl`, bisher nur c9-16): Merkmal in eigener Spalte links statt als Großbuchstaben-Zeile über der linken Antwort, Spalten rücken nach Inhalt zusammen", "y": "Talib: Abstand zu groß, Titel über der linken Antwort gequetscht"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karten mit zwei Begriffen: Im Beispiel steht immer, zu welchem Begriff es gehört, in Klammern oder als eigene Zeile „Beispiel Eigenreflex: …“ (c9-19, c5-33; alle Vergleichskarten geprüft)", "y": "Talib: unklar, welcher Satz zu welchem Reflex gehört"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-28", "a": "alle", "w": "Letzter Abgleich aller Apps: Politik I und Wirtschaft II bekommen Paukzettel (27 Blätter), „Ausführlich“ als PDF je Sitzung und als Sammeldatei, Auftrag für NotebookLM, roten Faden mit Tempo bis zur Prüfung, Geräte-Abgleich, der zusammenführt, und den neuen Vorab-Check für offene Texte (`check.js`, ohne KI, Prognose nach Schlüsselwörtern; eigene Muster werden zu 90 bzw. 94 % erkannt, fremde zu 1 bis 2 %); Politik I dazu Abkürzungen zum Antippen, Diktieren in Firefox und Statistik je Hälfte; BiWi II dazu „Alles aufschreiben“; in allen Apps kein seitlicher Überlauf mehr bei 180 % Schrift. Verdrehte Aussagen nicht in Wirtschaft II, weil die Klausur keine Wahr/Falsch-Aussagen hat. IDs und Lernstände unverändert", "y": "Talib: alle Apps sollen können, was BiWi II kann, danach will er nur noch lernen; damit sind die wartenden Muster freigegeben"}, {"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}, {"d": "2026-12-28", "a": "BiWi II", "w": "Countdown bis zur Klausur oben auf der Startseite: große Zahl, Datum und Lineal mit einem Strich je Tag (`countdownBlock` in `plan.js`, CSS `.count` in `head.html`)", "y": "Wunsch von Talib; Muster, wartet auf Freigabe für die anderen Apps"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karte c9-18 (Heines Baum) geteilt: c9-18 fragt nur noch die vier behandelten Lernformen ab (nichtassoziativ oder assoziativ), neu c9-20 perzeptuelles Lernen mit Kurzerklärung je Form; Pfeilkürzel (stehen auf c9-06) und die Zeile „Grau gedruckt“ (steht in Lektion 9-2) weg", "y": "Talib: zu viel auf einer Karte"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Vergleichstabelle auf Karten (`cb-tbl`, bisher nur c9-16): Merkmal in eigener Spalte links statt als Großbuchstaben-Zeile über der linken Antwort, Spalten rücken nach Inhalt zusammen", "y": "Talib: Abstand zu groß, Titel über der linken Antwort gequetscht"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -1226,7 +1228,7 @@ function bindTodo(){
 /* Ein kurzer Satz unter der Wochenübersicht, je nach Lernverhalten. Variante wechselt täglich, nicht bei jedem Öffnen. */
 function motivLine(){
   const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const at=i=>{ const d=new Date(); d.setDate(d.getDate()-i); return state.days[key(d)]||0; };
+  const at=i=>{ const d=new Date(); d.setDate(d.getDate()-i); return typeof dayCount==="function"?dayCount(key(d)):state.days[key(d)]||0; };
   const pick=a=>a[new Date().getDate()%a.length];
   const t=at(0); let streak=0; for(let i=t?0:1;i<60&&at(i);i++) streak++;
   let gap=null; for(let i=0;i<60;i++) if(at(i)){ gap=i; break; }
@@ -1274,7 +1276,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}, {"d": "2026-12-28", "a": "BiWi II", "w": "Countdown bis zur Klausur oben auf der Startseite: große Zahl, Datum und Lineal mit einem Strich je Tag (`countdownBlock` in `plan.js`, CSS `.count` in `head.html`)", "y": "Wunsch von Talib; Muster, wartet auf Freigabe für die anderen Apps"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karte c9-18 (Heines Baum) geteilt: c9-18 fragt nur noch die vier behandelten Lernformen ab (nichtassoziativ oder assoziativ), neu c9-20 perzeptuelles Lernen mit Kurzerklärung je Form; Pfeilkürzel (stehen auf c9-06) und die Zeile „Grau gedruckt“ (steht in Lektion 9-2) weg", "y": "Talib: zu viel auf einer Karte"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Vergleichstabelle auf Karten (`cb-tbl`, bisher nur c9-16): Merkmal in eigener Spalte links statt als Großbuchstaben-Zeile über der linken Antwort, Spalten rücken nach Inhalt zusammen", "y": "Talib: Abstand zu groß, Titel über der linken Antwort gequetscht"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karten mit zwei Begriffen: Im Beispiel steht immer, zu welchem Begriff es gehört, in Klammern oder als eigene Zeile „Beispiel Eigenreflex: …“ (c9-19, c5-33; alle Vergleichskarten geprüft)", "y": "Talib: unklar, welcher Satz zu welchem Reflex gehört"}];
+const BRUECKE=[{"d": "2026-12-28", "a": "alle", "w": "Letzter Abgleich aller Apps: Politik I und Wirtschaft II bekommen Paukzettel (27 Blätter), „Ausführlich“ als PDF je Sitzung und als Sammeldatei, Auftrag für NotebookLM, roten Faden mit Tempo bis zur Prüfung, Geräte-Abgleich, der zusammenführt, und den neuen Vorab-Check für offene Texte (`check.js`, ohne KI, Prognose nach Schlüsselwörtern; eigene Muster werden zu 90 bzw. 94 % erkannt, fremde zu 1 bis 2 %); Politik I dazu Abkürzungen zum Antippen, Diktieren in Firefox und Statistik je Hälfte; BiWi II dazu „Alles aufschreiben“; in allen Apps kein seitlicher Überlauf mehr bei 180 % Schrift. Verdrehte Aussagen nicht in Wirtschaft II, weil die Klausur keine Wahr/Falsch-Aussagen hat. IDs und Lernstände unverändert", "y": "Talib: alle Apps sollen können, was BiWi II kann, danach will er nur noch lernen; damit sind die wartenden Muster freigegeben"}, {"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}, {"d": "2026-12-28", "a": "BiWi II", "w": "Countdown bis zur Klausur oben auf der Startseite: große Zahl, Datum und Lineal mit einem Strich je Tag (`countdownBlock` in `plan.js`, CSS `.count` in `head.html`)", "y": "Wunsch von Talib; Muster, wartet auf Freigabe für die anderen Apps"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karte c9-18 (Heines Baum) geteilt: c9-18 fragt nur noch die vier behandelten Lernformen ab (nichtassoziativ oder assoziativ), neu c9-20 perzeptuelles Lernen mit Kurzerklärung je Form; Pfeilkürzel (stehen auf c9-06) und die Zeile „Grau gedruckt“ (steht in Lektion 9-2) weg", "y": "Talib: zu viel auf einer Karte"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Vergleichstabelle auf Karten (`cb-tbl`, bisher nur c9-16): Merkmal in eigener Spalte links statt als Großbuchstaben-Zeile über der linken Antwort, Spalten rücken nach Inhalt zusammen", "y": "Talib: Abstand zu groß, Titel über der linken Antwort gequetscht"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -1707,13 +1709,13 @@ function nextStep(){
 /* ================= Navigation ================= */
 let view="home", task=null, cur={};
 const TABS=[["home","Lernpfad"],["practice","Üben"],["stats","Statistik"]];
-const TAB_OF={home:"home",chapter:"home",lesson:"home",graph:"home",essay:"home",kreuz:"practice",cards:"practice",calc:"practice",task:"practice",practice:"practice",stats:"stats",exam:"practice",kurz:"practice",sym:"practice",recall:"practice",who:"practice",sessdone:"home"};
+const TAB_OF={home:"home",chapter:"home",lesson:"home",graph:"home",essay:"home",kreuz:"practice",cards:"practice",calc:"practice",task:"practice",practice:"practice",stats:"stats",exam:"practice",kurz:"practice",sym:"practice",dump:"practice",recall:"practice",who:"practice",sessdone:"home"};
 function renderNav(){
   $("#nav").innerHTML=TABS.map(([k,l])=>`<button data-v="${k}"${TAB_OF[view]===k?' aria-current="page"':""}>${NAV_ICONS[k]||""}<span>${l}</span></button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.v));
 }
 function go(v){ view=v; const a=$("#app"); a.classList.remove("vin"); void a.offsetWidth; a.classList.add("vin"); render(); window.scrollTo(0,0); }
-function render(){ renderNav(); ({home:renderHome,chapter:renderChapter,lesson:renderLesson,cards:renderCards,graph:renderGraph,practice:renderPractice,calc:renderCalc,task:renderTask,stats:renderStats,exam:renderExam,kurz:renderKurz,kreuz:renderKreuz,sym:renderSym,recall:renderRecall,who:renderWho,sessdone:renderHome})[view](); }
+function render(){ renderNav(); ({home:renderHome,chapter:renderChapter,lesson:renderLesson,cards:renderCards,graph:renderGraph,practice:renderPractice,calc:renderCalc,task:renderTask,stats:renderStats,exam:renderExam,kurz:renderKurz,kreuz:renderKreuz,sym:renderSym,dump:renderDump,recall:renderRecall,who:renderWho,sessdone:renderHome})[view](); }
 const backTo=(label,fn)=>`<button class="crumb" id="crumb">← ${label}</button>`;
 function bindCrumb(fn){ const b=$("#crumb"); if(b) b.onclick=fn; }
 
@@ -2094,6 +2096,7 @@ function renderPractice(){
       <button class="mode" id="pC"><span class="t">Rechnen gemischt</span><span class="d">Wechselnde Aufgabentypen, bevorzugt was dir schwerfällt.</span></button>
       <button class="mode" id="pL"><span class="t">Alle Rechenaufgaben</span><span class="d">Einzelne Typen gezielt üben.</span></button>
       <button class="mode" id="pKz"><span class="t">Offene Aufgaben schreiben</span><span class="n">${kz.filter(x=>kurzScore(x.id)).length}/${kz.length}</span><span class="d">Antwort tippen wie am PC in der Klausur, sofort Punkte, Markierungen und Verbesserungen.</span></button>
+      <button class="mode" id="pDu"><span class="t">Alles aufschreiben</span><span class="n">${Object.keys(state.dump||{}).length}/${CHAPTERS.filter(c=>LESSONS[c.n]).length}</span><span class="d">5 Minuten aus dem Gedächtnis zu einem Kapitel, dann mit den Kernpunkten abgleichen. Hilft bei den offenen Aufgaben.</span></button>
       <button class="mode" id="pX"><span class="t">Probeklausur</span><span class="n">${state.examRun?"läuft":(state.exams||[]).length+"×"}</span><span class="d">Im Format der Klausur WiSe 24/25 mit Timer, aus allen Kapiteln, jedes Mal neu zusammengestellt.</span></button>
     </div></div>`;
   $("#pK").onclick=()=>openCards(0);
@@ -2105,6 +2108,7 @@ function renderPractice(){
   $("#pC").onclick=()=>startTask(recommend(),true);
   $("#pL").onclick=()=>{ cur.calcCh=0; go("calc"); };
   $("#pKz").onclick=()=>openKurz(0);
+  $("#pDu").onclick=()=>openDump(0);
   $("#pX").onclick=openExam;
 }
 function calcTypes(n){ return n? (CALC[n]||[]) : [...new Set(Object.values(CALC).flat())]; }
@@ -3450,6 +3454,59 @@ function openGrade(o,pi,no){
   return `<div class="block"><div class="row between"><p style="margin:0"><b>${no}. ${o.title}</b></p><span class="pbadge">${String(c.p).replace(".",",")}/${o.pts}</span></div>
     ${S.map((s,i)=>s.final?`<p class="res ${judge(s,o.ans[i]||"")?"good":"bad"}" style="margin:4px 0">${s.lab}: ${esc(o.ans[i]||"–")}${judge(s,o.ans[i]||"")?"":" · richtig: "+fmt(s.ans)}</p>`:"").join("")}
     <div class="stack" style="margin-top:6px">${S.map(s=>`<div><div class="small" style="font-weight:600">${s.lab}</div><div class="eq">${esc(s.calc)}</div></div>`).join("")}</div></div>`;
+}
+
+/* ================= Alles aufschreiben (freies Abrufen, 28.12., aus Politik I und Wirtschaft II) =================
+   Freies Abrufen mit anschließendem Abgleich ist eine der wirksamsten Formen des Abrufübens (Rowland 2014, g ≈ 0,8)
+   und trainiert die offenen Aufgaben. Ablauf: Kapitel wählen, 5 Minuten alles aufschreiben (oder diktieren), danach die Lektionen als
+   Kernpunkte abhaken. Ergebnis in state.dump[n] = {p, max, t, w, k}. */
+const wordCount=t=>{ const s=String(t||"").trim(); return s?s.split(/\s+/).length:0; };
+const DUMP_MIN=5;
+const dumpPoints=n=>(LESSONS[n]||[]).map(x=>x.t);
+const dumpReady=()=>CHAPTERS.filter(ch=>LESSONS[ch.n]&&(LESSONS[ch.n]||[]).some(x=>lessonState(x.id)));
+function pickDump(){ const R=dumpReady(), d=state.dump||{}; return R.slice().sort((a,b)=>((d[a.n]||{}).t||0)-((d[b.n]||{}).t||0))[0]; }
+function openDump(n){ const ch=n?CHAPTERS.find(c=>c.n===n):pickDump(); cur.dp={n:ch&&ch.n, phase:"write", t0:Date.now(), text:"", checks:{}}; go("dump"); }
+let dumpTimer=null;
+function renderDump(){
+  clearInterval(dumpTimer);
+  const D=cur.dp, n=D.n, ch=n&&CHAPTERS.find(c=>c.n===n), back=sess?"Heute":"Üben", backFn=()=>go(sess?"home":"practice");
+  if(!ch){ $("#app").innerHTML=`${backTo(back)}<h1>Alles aufschreiben</h1><div class="block"><p class="muted" style="margin:0">Lies zuerst eine Lektion. Dann kannst du hier aufschreiben, was hängen geblieben ist.</p></div>`; bindCrumb(backFn); return; }
+  const last=(state.dump||{})[n];
+  const head=`${backTo(back)}<p class="eyebrow">Alles aufschreiben · Kapitel ${kapNo(n)}${last?` · zuletzt ${last.p} von ${last.max}`:""}</p>
+    <h1>${ch.title}</h1>`;
+  if(D.phase==="write"){
+    const others=dumpReady().filter(c=>c.n!==n);
+    $("#app").innerHTML=`${head}
+      <div class="block"><p class="small" style="margin:0"><b>Auftrag:</b> Schreib in ${DUMP_MIN} Minuten alles auf, was du zu diesem Kapitel noch weißt: Begriffe, Namen, Modelle, Beispiele, Zusammenhänge. Stichworte reichen. Nicht nachschauen.</p>
+        <p class="small muted" style="margin:6px 0 0">Was dir nicht einfällt, ist genau das, was du danach gezielt wiederholst.</p></div>
+      <div class="etop"><span class="small muted">Richtwert ${DUMP_MIN} Minuten</span><span class="clock" id="dtime">${mmss(DUMP_MIN*60000)}</span></div>
+      <div class="essay"><textarea id="dt" style="min-height:14rem" placeholder="Alles, was dir einfällt …">${esc(D.text)}</textarea><p class="wc" id="dwc">${wordCount(D.text)} Wörter</p></div>
+      <div class="row" style="margin-top:8px"><button class="btn" id="dDone">Abgleichen</button>${others.length?`<button class="btn ghost" id="dOther">Anderes Kapitel</button>`:""}</div>`;
+    const ta=$("#dt"); attachDictation(ta); ta.oninput=e=>{ D.text=e.target.value; $("#dwc").textContent=wordCount(D.text)+" Wörter"; };
+    $("#dDone").onclick=()=>{ D.used=Date.now()-D.t0; D.phase="check"; renderDump(); window.scrollTo(0,0); };
+    if($("#dOther")) $("#dOther").onclick=()=>{ const o=others.sort((a,b)=>(((state.dump||{})[a.n]||{}).t||0)-(((state.dump||{})[b.n]||{}).t||0))[0]; openDump(o.n); };
+    dumpTimer=setInterval(()=>{ const c=$("#dtime"); if(!c||view!=="dump"){ clearInterval(dumpTimer); return; } const l=D.t0+DUMP_MIN*60000-Date.now(); c.textContent=l>0?mmss(l):"Zeit um"; if(l<=0) c.style.color="var(--bad)"; },1000);
+  } else {
+    const P=dumpPoints(n), pts=()=>P.filter((_,j)=>D.checks[j]).length;
+    $("#app").innerHTML=`${head}
+      <div class="block"><h3>Dein Text</h3>${D.text.trim()?`<p class="essaytext">${esc(D.text)}</p>`:`<p class="small muted" style="margin:0">Leer. Kein Problem: Schau dir die Kernpunkte an und versuch es in ein paar Tagen noch einmal.</p>`}
+        <p class="small muted" style="margin:6px 0 0">${wordCount(D.text)} Wörter in ${(m=>m===1?"1 Minute":m+" Minuten")(Math.max(1,Math.round((D.used||0)/60000)))}.</p></div>
+      <div class="block"><h3>Kernpunkte des Kapitels</h3><p class="small muted">Hak ab, wozu in deinem Text etwas Richtiges steht. Ein Stichwort reicht.</p>
+        ${P.map((t,j)=>`<label class="check"><input type="checkbox" id="d${j}" ${D.checks[j]?"checked":""}><span>${t}</span></label>`).join("")}
+        <p class="pts" id="dp">${pts()} von ${P.length}</p>
+        <div class="row"><button class="btn" id="dSave">Speichern</button></div></div>
+      <div class="block"><h3>Was fehlte?</h3><p class="small muted" style="margin:0">Nicht abgehakte Punkte öffnest du direkt als Lektion. Am wirksamsten: kurz nachlesen, dann in ein paar Tagen wieder aufschreiben.</p>
+        <div class="tlist" id="dMiss" style="margin-top:8px"></div></div>
+      ${sess?`<div class="row" style="margin-bottom:14px">${sessBtn()}</div>`:""}`;
+    const miss=()=>{ const el=$("#dMiss"); const M=P.map((t,j)=>[t,j]).filter(([,j])=>!D.checks[j]);
+      el.innerHTML=M.length?M.map(([t,j])=>`<button class="titem" data-li="${j}"><span class="t">${t}</span></button>`).join(""):`<p class="small muted" style="margin:0">Nichts. Alle Kernpunkte waren drin, stark.</p>`;
+      el.querySelectorAll("[data-li]").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.li)); };
+    miss();
+    document.querySelectorAll(".check input").forEach(c=>c.onchange=()=>{ D.checks[+c.id.slice(1)]=c.checked; $("#dp").textContent=`${pts()} von ${P.length}`; miss(); });
+    $("#dSave").onclick=()=>{ if(!D.saved){ state.dump=state.dump||{}; const h=state.dump[n]||{k:0}; state.dump[n]={p:pts(),max:P.length,t:Date.now(),w:wordCount(D.text),k:h.k+1}; D.saved=true; logDay(); save(); }
+      toast(`${pts()} von ${P.length} gespeichert`); if(sess) sessNext(true); else renderDump(); };
+  }
+  bindCrumb(backFn);
 }
 
 /* ================= Kapitel 1: Psychologie als Wissenschaft =================
@@ -6224,8 +6281,9 @@ function planToday(){
   const kp=c=>{ const h=cardChapter(c.id); return h?kapPos(h.n):99; }; due.sort((a,b)=>kp(a)-kp(b));
   if(due.length||fresh.length) S.push({k:"cards", deck:due.concat(fresh), t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu aus Kapitel ${kapNo(n)}`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round((due.length+fresh.length)*.4))});
   const mx=mixPlan(); if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen aus ${mxKap(mx)}`, min:Math.max(3,Math.round(mx.length*.6))});
-  const rot=dayIndex()%2, S0=kapSet(true);
-  if(rot===0&&CHAPTERS.some(c=>S0.has(c.n)&&calcTypes(c.n).length)) S.push({k:"calc", t:"Rechenaufgabe", d:"Diagnostik, bevorzugt was dir schwerfällt", min:5});
+  const rot=["calc","kurz","dump","kurz"][dayIndex()%4], S0=kapSet(true), dp=pickDump();
+  if(rot==="dump"&&dp) S.push({k:"dump", n:dp.n, t:"Alles aufschreiben", d:`5 Minuten aus dem Gedächtnis: ${dp.title}`, min:7});
+  else if(rot==="calc"&&CHAPTERS.some(c=>S0.has(c.n)&&calcTypes(c.n).length)) S.push({k:"calc", t:"Rechenaufgabe", d:"Diagnostik, bevorzugt was dir schwerfällt", min:5});
   else if(kurzOf(0).some(x=>S0.has(x.ch))) S.push({k:"kurz", t:"Offene Aufgabe", d:"tippen wie in der Klausur am PC", min:6});
   const nl=nextLesson(fresh.length); if(nl){ const L0=CHAPTERS.reduce((a,c)=>a+(LESSONS[c.n]||[]).filter(x=>!lessonState(x.id)).length,0), z=Math.min(nl.left,paceN(L0,1,3));
     S.push({k:"lesson", t:nl.neu?`Kapitel ${kapNo(nl.n)} beginnt`:"Neu lernen", d:`${nl.neu?"":`Kapitel ${kapNo(nl.n)} · `}${nl.t}${z>1?` · am besten ${z} Lektionen`:""}`, min:5*z, go:()=>openLesson(nl.n,nl.i)}); }
@@ -6264,6 +6322,7 @@ function runStep(){
     calc:()=>startTask(recommend(),false),
     who:()=>openWho(5),
     kurz:()=>openKurz(0),
+    dump:()=>openDump(s.n),
     lesson:()=>s.go()})[s.k]();
   window.scrollTo(0,0);
 }
@@ -6381,11 +6440,11 @@ const APP={
  unitNo:c=>c.no||"",
  examTs:()=>examDateTs(),
  focus:{                                        /* Lernmodus ohne Ablenkung (status.js) */
-  views:["cards","recall","who","kreuz","kurz","task","graph","exam"],
+  views:["cards","recall","who","kreuz","kurz","task","graph","exam","dump"],
   prog:()=>{ const P={cards:()=>cur.deck&&cardCount(), recall:()=>cur.rq&&{i:cur.rq.i,n:cur.rq.list.length},
     who:()=>cur.wh&&{i:cur.wh.i,n:cur.wh.list.length}, kreuz:()=>cur.kr&&{i:cur.kr.i,n:cur.kr.items.length}}[view];
     const r=cur.mx&&["recall","who","kreuz"].includes(view)?{i:cur.mx.i,n:cur.mx.list.length}:P&&P(); return r&&r.n?r:null; },
-  title:()=>cur.mx&&["recall","who","kreuz"].includes(view)?"Fragen":({cards:"Karten",recall:"Verständnisfragen",who:"Zuordnen",kreuz:"Kreuzaufgaben",kurz:"Offene Aufgabe",task:"Rechenaufgabe",graph:"Grafik",exam:"Probeklausur"})[view]||"",
+  title:()=>cur.mx&&["recall","who","kreuz"].includes(view)?"Fragen":({cards:"Karten",recall:"Verständnisfragen",who:"Zuordnen",kreuz:"Kreuzaufgaben",kurz:"Offene Aufgabe",task:"Rechenaufgabe",graph:"Grafik",exam:"Probeklausur",dump:"Alles aufschreiben"})[view]||"",
   exit:()=>go(TAB_OF[view]||"home")
  },
  /* Frühere Erledigt-ID bw-his nicht wiederverwenden. */
@@ -6688,7 +6747,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="0cbf46869b92", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="6c2c3e1a494b", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }
