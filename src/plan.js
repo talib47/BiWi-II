@@ -23,7 +23,7 @@ function examPlanBlock(){
   const days=examDaysLeft(), P=examPlan(), own=!!state.examDate;
   return `<div class="block"><h2>Klausur und Probeklausuren</h2>
     <div class="row" style="margin-bottom:8px"><label class="small" for="exD">Klausurtermin</label><input type="date" id="exD" value="${state.examDate||EXAM_DEFAULT}" class="dateinp"><button class="btn ghost small" id="exS">Speichern</button></div>
-    <p class="small" style="margin:0 0 6px">${days>0?`Noch <b>${days} Tage</b> bis zur Klausur.`:days===0?"<b>Heute ist Klausur.</b> Viel Erfolg!":"Der Termin liegt in der Vergangenheit."}${own?"":` <span class="muted">Termin laut deinen Unterlagen (17.02.2027). Ändert er sich, trag ihn hier neu ein.</span>`}</p>
+    <p class="small" style="margin:0 0 6px">${days>0?`Noch <b>${days} Tage</b> bis zur Klausur.`:days===0?"<b>Heute ist Klausur.</b> Viel Erfolg!":"Der Termin liegt in der Vergangenheit."}${own?"":` <span class="muted">Termin laut HISinOne: 17.02.2027, zwischen 10:00 und 18:30 Uhr. Deine Uhrzeit kommt etwa eine Woche vorher.</span>`}</p>
     <div class="klist">${P.map(p=>`<b>${p.done?"✓ ":""}${p.lab}</b><span>${p.done?`geschrieben am ${fmtDate(p.done)}`:p.when?fmtDate(p.when):"so bald wie möglich"}</span>`).join("")}</div></div>`;
 }
 function bindExamPlan(){ if($("#exS")) $("#exS").onclick=()=>{ const v=$("#exD").value; state.examDate=v||null; save(); toast(v?"Termin gespeichert":"Termin zurückgesetzt"); render(); }; }

@@ -89,7 +89,8 @@ function renderHome(){
       <h2>So ist die Klausur gebaut</h2>
       <div class="klist">
         <b>Termin</b><span>${fmtDate(examDateTs())} ${new Date(examDateTs()).getFullYear()}${days>0?`, noch ${days} Tage`:""}</span>
-        <b>Ort</b><span>am PC im PC-Raum. Laut Heine bleiben die Aufgaben dieselben wie bisher, nur am Rechner statt auf Papier.</span>
+        <b>Uhrzeit</b><span>zwischen <b>10:00 und 18:30 Uhr</b>. Bei über 200 Anmeldungen wird in Gruppen geschrieben, deine Uhrzeit kommt etwa eine Woche vorher (HISinOne).</span>
+        <b>Ort</b><span>PC Hall, am Rechner. Laut Heine bleiben die Aufgaben dieselben wie bisher, nur am Rechner statt auf Papier.</span>
         <b>Aufbau</b><span>wie WiSe 24/25: vier Teile mit je 30 Punkten, passend zu den vier Schwerpunkten</span>
       </div>
       <p class="small muted" style="margin:0 0 6px">Jeder Teil beginnt mit Kreuzaufgaben (drei Aussagen, je wahr oder falsch), dann folgt eine offene Aufgabe, die du tippst.</p>

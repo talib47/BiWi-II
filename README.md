@@ -5,7 +5,7 @@ Vor jeder Arbeit `CLAUDE.md` lesen (Claude-Brücke: gemeinsame Regeln, Aufbau, B
 Live: https://talib47.github.io/BiWi-II/
 
 Modul BiWi II (UDE, Lehramt GyGe), Vorlesung „Psychologie im Lehramt“ bei Prof. Heine (Mi 8.15–11.45) mit vier Schwerpunkten:
-Einführung in die Psychologie, Lehr-/Lernpsychologie, Pädagogisch-psychologische Diagnostik, Inklusion. Klausur: 17.02.2027 am PC im PC-Raum, Aufgaben laut Heine wie bisher.
+Einführung in die Psychologie, Lehr-/Lernpsychologie, Pädagogisch-psychologische Diagnostik, Inklusion. Klausur: 17.02.2027, zwischen 10:00 und 18:30 Uhr (Gruppe etwa eine Woche vorher), PC Hall, Aufgaben laut Heine wie bisher.
 
 Eine Datei (`index.html`, Vanilla-JS, kein Framework), gebaut aus den Modulen in `src/`:
 
