@@ -71,6 +71,7 @@ function renderHome(){
   $("#app").innerHTML=`
     <p class="eyebrow">Bildungswissenschaften II · Psychologie · Heine</p>
     <h1>Lernpfad</h1>
+    ${countdownBlock()}
     ${uploadsBlock()}
     <p class="muted">Alles für die Modulklausur in einer App: Theorie lesen, Karten wiederholen, Kreuzaufgaben üben, rechnen, offene Aufgaben schreiben.</p>
     ${todayBlock()}

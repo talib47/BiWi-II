@@ -28,6 +28,13 @@ html{font-size:calc(var(--base,100%) * var(--z,1))}
 .tag{display:inline-block;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;vertical-align:middle;white-space:nowrap}
 .tag.core{color:var(--accent);border:1px solid var(--accent)}
 .tag.bg{color:var(--muted);border:1px dashed var(--line)}
+.count{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:14px;align-items:center;margin:8px 0 24px}
+.count .cn{font:500 4.5rem/.8 var(--serif);letter-spacing:-.045em;color:var(--accent);font-variant-numeric:lining-nums tabular-nums;padding-top:.06em}
+.count .cn.wort{font-size:min(2.75rem,15vw);line-height:1;letter-spacing:-.02em}
+.count .ct{min-width:0;overflow-wrap:anywhere;display:grid;gap:2px;font-size:.875rem;line-height:1.35;color:var(--muted)}
+.count .ct b{font:600 1.1875rem/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.count svg{grid-column:1/-1;width:100%;height:22px;display:block}
+.count .p{fill:color-mix(in srgb,var(--muted) 30%,transparent)} .count .f{fill:color-mix(in srgb,var(--accent) 50%,transparent)} .count .h{fill:var(--accent)}
 .cctx{margin:-4px 0 0;font-size:.82rem;color:var(--muted)}
 .cinfo{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:.82rem;line-height:1.45;color:var(--muted)}
 .cinfo .cl{display:block}
