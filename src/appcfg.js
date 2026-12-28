@@ -21,8 +21,10 @@ const APP={
   title:()=>cur.mx&&["recall","who","kreuz"].includes(view)?"Fragen":({cards:"Karten",recall:"Verständnisfragen",who:"Zuordnen",kreuz:"Kreuzaufgaben",kurz:"Offene Aufgabe",task:"Rechenaufgabe",graph:"Grafik",exam:"Probeklausur"})[view]||"",
   exit:()=>go(TAB_OF[view]||"home")
  },
+ /* Frühere Erledigt-ID bw-his nicht wiederverwenden. */
+ count:()=>({ts:examDateTs(),bis:"bis zur Klausur",ist:"ist Klausur"}),
+ leist:()=>[{t:"Modulklausur Psychologie", ts:examDateTs(), s:"Zwischen 10:00 und 18:30 Uhr, PC-Hall. Angemeldet, deine Uhrzeit kommt etwa eine Woche vorher"}],
  todos:{main:[
-  {id:"bw-his", t:"Zur Klausur in HISinOne angemeldet", d:"zugelassen", auto:true},
   {id:"bw-raum", t:"Uhrzeit und PC-Raum der Klausur nachgesehen", d:"kommt etwa eine Woche vor dem 17.02."}
  ]}
 };

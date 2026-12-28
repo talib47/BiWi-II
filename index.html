@@ -28,13 +28,6 @@ html{font-size:calc(var(--base,100%) * var(--z,1))}
 .tag{display:inline-block;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;vertical-align:middle;white-space:nowrap}
 .tag.core{color:var(--accent);border:1px solid var(--accent)}
 .tag.bg{color:var(--muted);border:1px dashed var(--line)}
-.count{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:14px;align-items:center;margin:8px 0 24px}
-.count .cn{font:500 4.5rem/.8 var(--serif);letter-spacing:-.045em;color:var(--accent);font-variant-numeric:lining-nums tabular-nums;padding-top:.06em}
-.count .cn.wort{font-size:min(2.75rem,15vw);line-height:1;letter-spacing:-.02em}
-.count .ct{min-width:0;overflow-wrap:anywhere;display:grid;gap:2px;font-size:.875rem;line-height:1.35;color:var(--muted)}
-.count .ct b{font:600 1.1875rem/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink)}
-.count svg{grid-column:1/-1;width:100%;height:22px;display:block}
-.count .p{fill:color-mix(in srgb,var(--muted) 30%,transparent)} .count .f{fill:color-mix(in srgb,var(--accent) 50%,transparent)} .count .h{fill:var(--accent)}
 .cctx{margin:-4px 0 0;font-size:.82rem;color:var(--muted)}
 .cinfo{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:.82rem;line-height:1.45;color:var(--muted)}
 .cinfo .cl{display:block}
@@ -886,6 +879,27 @@ body.fbon .etop{top:calc(52px + env(safe-area-inset-top,0px))}
 .upl .upl-sub{font-size:.8125rem;font-weight:600;color:var(--muted);margin:16px 0 6px}
 .upl .upl-how{margin:14px 0 0}
 .upl .upl-go{margin:12px 0 0;width:100%}
+
+/* Countdown unter dem Titel der Startseite, „Prüfungen und Nachweise“ (status.js) */
+.count{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:14px;align-items:center;margin:8px 0 24px}
+.count .cn{font:500 4.5rem/.8 var(--serif);letter-spacing:-.045em;color:var(--accent);font-variant-numeric:lining-nums tabular-nums;padding-top:.06em}
+.count .cn.wort{font-size:min(2.75rem,15vw);line-height:1;letter-spacing:-.02em}
+.count .ct{min-width:0;overflow-wrap:anywhere;display:grid;gap:2px;font-size:.875rem;line-height:1.35;color:var(--muted)}
+.count .ct b{font:600 1.1875rem/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.count svg{grid-column:1/-1;width:100%;height:22px;display:block}
+.count .p{fill:color-mix(in srgb,var(--muted) 30%,transparent)} .count .f{fill:color-mix(in srgb,var(--accent) 50%,transparent)} .count .h{fill:var(--accent)}
+.leist ul{list-style:none;margin:0;padding:0}
+.leist li{display:grid;grid-template-columns:3.25rem minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:12px 0}
+.leist li+li{border-top:1px solid var(--line)} .leist li:last-child{padding-bottom:0}
+.leist .lb{display:grid;place-content:center;justify-items:center;height:3.5rem;border-radius:14px;background:var(--tint);color:var(--accent)}
+.leist .lb b{font:600 1.625rem/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.leist .lb i{font-style:normal;font-size:.75rem;font-weight:600;line-height:1.2;margin-top:3px}
+.leist .on .lb{background:color-mix(in srgb,var(--good) 13%,transparent);color:var(--good)}
+.leist .lb svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.leist .lt{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere} .leist .lt b{font:600 1.125rem/1.25 var(--serif)}
+.leist .lt span{font-size:.8125rem;line-height:1.4;color:var(--muted)} .leist .chip{align-self:start;margin-top:4px;white-space:nowrap}
+.leist .chip.l2,.leist .chip:not(.l3):not(.unk){color:var(--accent);background:var(--tint)}
+@media (max-width:26rem){ .leist li{grid-template-columns:3.25rem minmax(0,1fr)} .leist .chip{grid-column:2;justify-self:start;margin-top:8px} }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px)}.ergbox+p{margin-top:16px}
 /* Verdreht: Bild mit Richtung und Trick */
@@ -1099,7 +1113,7 @@ function judge(step,raw){
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-28", "a": "BiWi II", "w": "Countdown bis zur Klausur oben auf der Startseite: große Zahl, Datum und Lineal mit einem Strich je Tag (`countdownBlock` in `plan.js`, CSS `.count` in `head.html`)", "y": "Wunsch von Talib; Muster, wartet auf Freigabe für die anderen Apps"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karte c9-18 (Heines Baum) geteilt: c9-18 fragt nur noch die vier behandelten Lernformen ab (nichtassoziativ oder assoziativ), neu c9-20 perzeptuelles Lernen mit Kurzerklärung je Form; Pfeilkürzel (stehen auf c9-06) und die Zeile „Grau gedruckt“ (steht in Lektion 9-2) weg", "y": "Talib: zu viel auf einer Karte"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Vergleichstabelle auf Karten (`cb-tbl`, bisher nur c9-16): Merkmal in eigener Spalte links statt als Großbuchstaben-Zeile über der linken Antwort, Spalten rücken nach Inhalt zusammen", "y": "Talib: Abstand zu groß, Titel über der linken Antwort gequetscht"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karten mit zwei Begriffen: Im Beispiel steht immer, zu welchem Begriff es gehört, in Klammern oder als eigene Zeile „Beispiel Eigenreflex: …“ (c9-19, c5-33; alle Vergleichskarten geprüft)", "y": "Talib: unklar, welcher Satz zu welchem Reflex gehört"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Geräte-Abgleich führt auseinandergelaufene Stände je Karte, Frage und Tag zusammen, statt den älteren zu überschreiben; Zurücksetzen gilt über `resetAt` weiter für alle Geräte; 401 (abgelaufen) und 403 (kein Schreibrecht) getrennt gemeldet, Hinweis beim Start; mit nachgebautem GitHub und zwei Geräten getestet", "y": "Talib: Handy und Laptop zeigen verschiedene Stände; am Laptop fehlt dem Schlüssel das Schreibrecht auf BiWi-II, letzter Stand auf GitHub vom 11.12."}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}, {"d": "2026-12-28", "a": "BiWi II", "w": "Countdown bis zur Klausur oben auf der Startseite: große Zahl, Datum und Lineal mit einem Strich je Tag (`countdownBlock` in `plan.js`, CSS `.count` in `head.html`)", "y": "Wunsch von Talib; Muster, wartet auf Freigabe für die anderen Apps"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karte c9-18 (Heines Baum) geteilt: c9-18 fragt nur noch die vier behandelten Lernformen ab (nichtassoziativ oder assoziativ), neu c9-20 perzeptuelles Lernen mit Kurzerklärung je Form; Pfeilkürzel (stehen auf c9-06) und die Zeile „Grau gedruckt“ (steht in Lektion 9-2) weg", "y": "Talib: zu viel auf einer Karte"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Vergleichstabelle auf Karten (`cb-tbl`, bisher nur c9-16): Merkmal in eigener Spalte links statt als Großbuchstaben-Zeile über der linken Antwort, Spalten rücken nach Inhalt zusammen", "y": "Talib: Abstand zu groß, Titel über der linken Antwort gequetscht"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karten mit zwei Begriffen: Im Beispiel steht immer, zu welchem Begriff es gehört, in Klammern oder als eigene Zeile „Beispiel Eigenreflex: …“ (c9-19, c5-33; alle Vergleichskarten geprüft)", "y": "Talib: unklar, welcher Satz zu welchem Reflex gehört"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -1167,6 +1181,36 @@ function weeklyAfter(L,cfg){
   return {list:out, unsure:true};
 }
 
+/* Countdown unter dem Titel der Startseite: große Zahl und ein Lineal vom Vorlesungsbeginn bis zur Prüfung.
+   Ein Strich je Tag, lange Striche alle 7 Tage vor dem Termin; vergangene Tage blass, heute hervorgehoben. Danach verschwindet er.
+   Je App: APP.count() = {ts, bis:"bis zur Klausur", ist:"ist Klausur"} oder null. */
+const COUNT_START=new Date(2026,9,14).getTime();
+const MON=["Jan","Feb","März","Apr","Mai","Juni","Juli","Aug","Sep","Okt","Nov","Dez"];
+function countdownBlock(){
+  const C=APP.count&&APP.count(); if(!C||!C.ts) return "";
+  const T=C.ts, d=Math.round((T-dayStart())/864e5); if(d<0) return "";
+  const n=Math.max(1,Math.round((T-COUNT_START)/864e5)), w=Math.floor(d/7), r=d%7;
+  const datum=new Date(T).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
+  const rest=d===0?"Viel Erfolg!":w?`${w} ${w===1?"Woche":"Wochen"}${r?` und ${r} ${r===1?"Tag":"Tage"}`:""}`:"Endspurt";
+  let t=""; for(let i=0;i<=n;i++){ const left=n-i, c=left>d?"p":left===d?"h":"f", h=left===d?22:left%7===0?15:8;
+    t+=`<rect class="${c}" x="${i*4}" y="${22-h}" width="${left===d?3:1.6}" height="${h}" rx=".8"/>`; }
+  return `<div class="count" role="img" aria-label="${d===0?"Heute "+C.ist:`Noch ${d} ${d===1?"Tag":"Tage"} ${C.bis}, ${datum}`}">
+    <span class="cn${d===0?" wort":""}">${d===0?"Heute":d}</span>
+    <span class="ct"><b>${d===0?C.ist:`${d===1?"Tag":"Tage"} ${C.bis}`}</b><span>${datum}</span><span>${rest}</span></span>
+    <svg viewBox="0 0 ${n*4+3} 22" preserveAspectRatio="none" aria-hidden="true">${t}</svg></div>`;
+}
+/* Prüfungen und Nachweise: je Leistung ein Kalenderblatt, Titel und Resttage; Erledigtes mit Häkchen statt durchgestrichen.
+   Steht auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“.
+   Je App: APP.leist() = Liste aus {t Titel, s Text, ts oder d Datum, done belegt erledigt, todo Haken aus der Erledigt-Liste, ok Etikett, st eigenes Etikett, x Zusatzfeld}. */
+function leistBlock(titel){
+  const L=((APP.leist&&APP.leist())||[]).map(x=>({...x, ts:x.ts||(x.d?new Date(x.d+"T00:00:00").getTime():null), on:x.done||!!(x.todo&&state.todo[x.todo])}));
+  if(!L.length) return "";
+  const row=x=>{ const D=x.ts?new Date(x.ts):null, n=x.ts?Math.round((x.ts-dayStart())/864e5):null;
+    const st=x.on?`<span class="chip l3">${x.ok||"erledigt"}</span>`:n==null?"":`<span class="chip">${x.st||(n>1?`noch ${n} Tage`:n===1?"morgen":n===0?"heute":"vorbei")}</span>`;
+    return `<li class="${x.on?"on":""}"><span class="lb" aria-hidden="true">${x.on||!D?`<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>`:`<b>${D.getDate()}</b><i>${MON[D.getMonth()]}</i>`}</span>
+      <span class="lt"><b>${x.t}</b><span>${!x.on&&D?["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][D.getDay()]+" · ":""}${x.s}</span>${x.x||""}</span>${st}</li>`; };
+  return `<div class="block leist"><h2>${titel||"Prüfungen und Nachweise"}</h2><ul>${L.map(row).join("")}</ul></div>`;
+}
 /* auto:true = durch Unterlagen oder Talibs Angabe belegt, ohne etwas im Lernstand zu speichern */
 const tdOn=x=>!!state.todo[x.id]||!!x.auto;
 function todoBlock(){
@@ -1230,7 +1274,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-28", "a": "BiWi II", "w": "Countdown bis zur Klausur oben auf der Startseite: große Zahl, Datum und Lineal mit einem Strich je Tag (`countdownBlock` in `plan.js`, CSS `.count` in `head.html`)", "y": "Wunsch von Talib; Muster, wartet auf Freigabe für die anderen Apps"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karte c9-18 (Heines Baum) geteilt: c9-18 fragt nur noch die vier behandelten Lernformen ab (nichtassoziativ oder assoziativ), neu c9-20 perzeptuelles Lernen mit Kurzerklärung je Form; Pfeilkürzel (stehen auf c9-06) und die Zeile „Grau gedruckt“ (steht in Lektion 9-2) weg", "y": "Talib: zu viel auf einer Karte"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Vergleichstabelle auf Karten (`cb-tbl`, bisher nur c9-16): Merkmal in eigener Spalte links statt als Großbuchstaben-Zeile über der linken Antwort, Spalten rücken nach Inhalt zusammen", "y": "Talib: Abstand zu groß, Titel über der linken Antwort gequetscht"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karten mit zwei Begriffen: Im Beispiel steht immer, zu welchem Begriff es gehört, in Klammern oder als eigene Zeile „Beispiel Eigenreflex: …“ (c9-19, c5-33; alle Vergleichskarten geprüft)", "y": "Talib: unklar, welcher Satz zu welchem Reflex gehört"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Geräte-Abgleich führt auseinandergelaufene Stände je Karte, Frage und Tag zusammen, statt den älteren zu überschreiben; Zurücksetzen gilt über `resetAt` weiter für alle Geräte; 401 (abgelaufen) und 403 (kein Schreibrecht) getrennt gemeldet, Hinweis beim Start; mit nachgebautem GitHub und zwei Geräten getestet", "y": "Talib: Handy und Laptop zeigen verschiedene Stände; am Laptop fehlt dem Schlüssel das Schreibrecht auf BiWi-II, letzter Stand auf GitHub vom 11.12."}];
+const BRUECKE=[{"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}, {"d": "2026-12-28", "a": "BiWi II", "w": "Countdown bis zur Klausur oben auf der Startseite: große Zahl, Datum und Lineal mit einem Strich je Tag (`countdownBlock` in `plan.js`, CSS `.count` in `head.html`)", "y": "Wunsch von Talib; Muster, wartet auf Freigabe für die anderen Apps"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karte c9-18 (Heines Baum) geteilt: c9-18 fragt nur noch die vier behandelten Lernformen ab (nichtassoziativ oder assoziativ), neu c9-20 perzeptuelles Lernen mit Kurzerklärung je Form; Pfeilkürzel (stehen auf c9-06) und die Zeile „Grau gedruckt“ (steht in Lektion 9-2) weg", "y": "Talib: zu viel auf einer Karte"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Vergleichstabelle auf Karten (`cb-tbl`, bisher nur c9-16): Merkmal in eigener Spalte links statt als Großbuchstaben-Zeile über der linken Antwort, Spalten rücken nach Inhalt zusammen", "y": "Talib: Abstand zu groß, Titel über der linken Antwort gequetscht"}, {"d": "2026-12-26", "a": "BiWi II", "w": "Karten mit zwei Begriffen: Im Beispiel steht immer, zu welchem Begriff es gehört, in Klammern oder als eigene Zeile „Beispiel Eigenreflex: …“ (c9-19, c5-33; alle Vergleichskarten geprüft)", "y": "Talib: unklar, welcher Satz zu welchem Reflex gehört"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -1689,6 +1733,7 @@ function renderHome(){
     ${uploadsBlock()}
     <p class="muted">Alles für die Modulklausur in einer App: Theorie lesen, Karten wiederholen, Kreuzaufgaben üben, rechnen, offene Aufgaben schreiben.</p>
     ${todayBlock()}
+    ${leistBlock()}
     ${homeReview()}
     <div class="block">
       <p class="eyebrow">Als Nächstes · ${nx.label}</p>
@@ -2096,6 +2141,7 @@ function renderStats(){
         <div class="bw"><i style="height:${n?Math.max(4,Math.round(n/mx*100)):0}%"></i></div>
         <span class="wd">${wd[d.getDay()]}</span><span class="dt">${d.getDate()}.${d.getMonth()+1}.</span>
         <span class="n">${n||"–"}</span><span class="u">${n?(n===1?"Aktion":"Aktionen"):""}</span></div>`).join("")}</div>${motivLine()}</div>
+    ${leistBlock()}
     ${todoBlock()}
     ${examPlanBlock()}
     ${weakBlock()}
@@ -6263,21 +6309,6 @@ const EXAM_DEFAULT="2027-02-17";   // laut Unterlagen: Modulklausur am PC im PC-
 const fmtDate=t=>{ const d=new Date(t); return ["So","Mo","Di","Mi","Do","Fr","Sa"][d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."; };
 const examDateTs=()=>{ const s=state.examDate||EXAM_DEFAULT; const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d).getTime(); };
 const examDaysLeft=()=>Math.ceil((examDateTs()-dayStart())/864e5);
-/* Countdown oben auf der Startseite: große Zahl und ein Lineal vom Vorlesungsbeginn bis zur Klausur.
-   Ein Strich je Tag, lange Striche alle 7 Tage vor der Klausur; vergangene Tage blass, heute hervorgehoben. Nach der Klausur verschwindet er. */
-const COUNT_START=new Date(2026,9,14).getTime();
-function countdownBlock(){
-  const T=examDateTs(), d=Math.round((T-dayStart())/864e5); if(d<0) return "";
-  const n=Math.max(1,Math.round((T-COUNT_START)/864e5)), w=Math.floor(d/7), r=d%7;
-  const datum=new Date(T).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
-  const rest=d===0?"Viel Erfolg!":w?`${w} ${w===1?"Woche":"Wochen"}${r?` und ${r} ${r===1?"Tag":"Tage"}`:""}`:"Endspurt";
-  let t=""; for(let i=0;i<=n;i++){ const left=n-i, c=left>d?"p":left===d?"h":"f", h=left===d?22:left%7===0?15:8;
-    t+=`<rect class="${c}" x="${i*4}" y="${22-h}" width="${left===d?3:1.6}" height="${h}" rx=".8"/>`; }
-  return `<div class="count" role="img" aria-label="${d===0?"Heute ist Klausur":`Noch ${d} ${d===1?"Tag":"Tage"} bis zur Klausur am ${datum}`}">
-    <span class="cn${d===0?" wort":""}">${d===0?"Heute":d}</span>
-    <span class="ct"><b>${d===0?"ist Klausur":`${d===1?"Tag":"Tage"} bis zur Klausur`}</b><span>${datum}</span><span>${rest}</span></span>
-    <svg viewBox="0 0 ${n*4+3} 22" preserveAspectRatio="none" aria-hidden="true">${t}</svg></div>`;
-}
 /* Plan: eine Probeklausur früh als Standortbestimmung, dann 21, 14 und 7 Tage vor dem Termin */
 function examPlan(){
   const T=examDateTs(), ex=(state.exams||[]).map(e=>e.t).sort((a,b)=>a-b);
@@ -6357,8 +6388,10 @@ const APP={
   title:()=>cur.mx&&["recall","who","kreuz"].includes(view)?"Fragen":({cards:"Karten",recall:"Verständnisfragen",who:"Zuordnen",kreuz:"Kreuzaufgaben",kurz:"Offene Aufgabe",task:"Rechenaufgabe",graph:"Grafik",exam:"Probeklausur"})[view]||"",
   exit:()=>go(TAB_OF[view]||"home")
  },
+ /* Frühere Erledigt-ID bw-his nicht wiederverwenden. */
+ count:()=>({ts:examDateTs(),bis:"bis zur Klausur",ist:"ist Klausur"}),
+ leist:()=>[{t:"Modulklausur Psychologie", ts:examDateTs(), s:"Zwischen 10:00 und 18:30 Uhr, PC-Hall. Angemeldet, deine Uhrzeit kommt etwa eine Woche vorher"}],
  todos:{main:[
-  {id:"bw-his", t:"Zur Klausur in HISinOne angemeldet", d:"zugelassen", auto:true},
   {id:"bw-raum", t:"Uhrzeit und PC-Raum der Klausur nachgesehen", d:"kommt etwa eine Woche vor dem 17.02."}
  ]}
 };
@@ -6655,7 +6688,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="a691ae3962af", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="0cbf46869b92", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }

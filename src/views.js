@@ -75,6 +75,7 @@ function renderHome(){
     ${uploadsBlock()}
     <p class="muted">Alles für die Modulklausur in einer App: Theorie lesen, Karten wiederholen, Kreuzaufgaben üben, rechnen, offene Aufgaben schreiben.</p>
     ${todayBlock()}
+    ${leistBlock()}
     ${homeReview()}
     <div class="block">
       <p class="eyebrow">Als Nächstes · ${nx.label}</p>
@@ -482,6 +483,7 @@ function renderStats(){
         <div class="bw"><i style="height:${n?Math.max(4,Math.round(n/mx*100)):0}%"></i></div>
         <span class="wd">${wd[d.getDay()]}</span><span class="dt">${d.getDate()}.${d.getMonth()+1}.</span>
         <span class="n">${n||"–"}</span><span class="u">${n?(n===1?"Aktion":"Aktionen"):""}</span></div>`).join("")}</div>${motivLine()}</div>
+    ${leistBlock()}
     ${todoBlock()}
     ${examPlanBlock()}
     ${weakBlock()}

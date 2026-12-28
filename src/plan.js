@@ -3,21 +3,6 @@ const EXAM_DEFAULT="2027-02-17";   // laut Unterlagen: Modulklausur am PC im PC-
 const fmtDate=t=>{ const d=new Date(t); return ["So","Mo","Di","Mi","Do","Fr","Sa"][d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."; };
 const examDateTs=()=>{ const s=state.examDate||EXAM_DEFAULT; const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d).getTime(); };
 const examDaysLeft=()=>Math.ceil((examDateTs()-dayStart())/864e5);
-/* Countdown oben auf der Startseite: große Zahl und ein Lineal vom Vorlesungsbeginn bis zur Klausur.
-   Ein Strich je Tag, lange Striche alle 7 Tage vor der Klausur; vergangene Tage blass, heute hervorgehoben. Nach der Klausur verschwindet er. */
-const COUNT_START=new Date(2026,9,14).getTime();
-function countdownBlock(){
-  const T=examDateTs(), d=Math.round((T-dayStart())/864e5); if(d<0) return "";
-  const n=Math.max(1,Math.round((T-COUNT_START)/864e5)), w=Math.floor(d/7), r=d%7;
-  const datum=new Date(T).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
-  const rest=d===0?"Viel Erfolg!":w?`${w} ${w===1?"Woche":"Wochen"}${r?` und ${r} ${r===1?"Tag":"Tage"}`:""}`:"Endspurt";
-  let t=""; for(let i=0;i<=n;i++){ const left=n-i, c=left>d?"p":left===d?"h":"f", h=left===d?22:left%7===0?15:8;
-    t+=`<rect class="${c}" x="${i*4}" y="${22-h}" width="${left===d?3:1.6}" height="${h}" rx=".8"/>`; }
-  return `<div class="count" role="img" aria-label="${d===0?"Heute ist Klausur":`Noch ${d} ${d===1?"Tag":"Tage"} bis zur Klausur am ${datum}`}">
-    <span class="cn${d===0?" wort":""}">${d===0?"Heute":d}</span>
-    <span class="ct"><b>${d===0?"ist Klausur":`${d===1?"Tag":"Tage"} bis zur Klausur`}</b><span>${datum}</span><span>${rest}</span></span>
-    <svg viewBox="0 0 ${n*4+3} 22" preserveAspectRatio="none" aria-hidden="true">${t}</svg></div>`;
-}
 /* Plan: eine Probeklausur früh als Standortbestimmung, dann 21, 14 und 7 Tage vor dem Termin */
 function examPlan(){
   const T=examDateTs(), ex=(state.exams||[]).map(e=>e.t).sort((a,b)=>a-b);
