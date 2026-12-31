@@ -339,7 +339,7 @@ function cardCount(){ const n0=cur.n0||cur.deck.length, D=cur.deck;
 /* Lernstand einer Karte oder Frage als fünf kleine Punkte statt „Stufe x von 5“: gefüllt = wie gut sie sitzt */
 const lvlDots=b=>`<span class="lvl" role="img" aria-label="Sitzt ${b} von 5" title="Sitzt ${b} von 5">${[1,2,3,4,5].map(k=>`<i class="${k<=b?"on":""}"></i>`).join("")}</span>`;
 /* Klausurhinweis, Fundstelle (Folie, Seite, Empfehlung) oder Jahr, das sonst nicht auf der Karte steht: leise unten auf der Rückseite; die übrigen Kontextzeilen stehen nicht mehr auf der Karte */
-const cardQuelle=c=>{ const t=CARD_CTX[c.id]||""; const jahr=(t.match(/\d{4}/g)||[]).some(j=>!(c.f+c.b).includes(j)); return jahr||/Klausur|Fragenkatalog|Empfehlung|Folien? \d|(^|· )S\. \d/.test(t)?`<p class="quelle">${inl(t)}</p>`:""; };
+const cardQuelle=c=>{ const t=c.erg?(CARD_CTX[c.id]||"").replace(/^Ergänzung( · )?/,""):CARD_CTX[c.id]||""; const jahr=(t.match(/\d{4}/g)||[]).some(j=>!(c.f+c.b).includes(j)); return jahr||/Klausur|Fragenkatalog|Empfehlung|Ergänzung|Folien? \d|(^|· )S\. \d/.test(t)?`<p class="quelle">${inl(t)}</p>`:""; };
 function renderCards(){
   const D=cur.deck, n=cur.cardCh;
   if(cur.ci>=D.length){
