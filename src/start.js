@@ -1,7 +1,7 @@
 /* Start: erst sofort zeigen, dann mit den anderen Geräten abgleichen */
 /* Zoom gilt pro Gerät (nicht synchronisiert) */
 (function(){ let z=parseFloat(lsGet("bw2-zoom"))||1;
-  const apply=()=>{ document.documentElement.style.setProperty("--z",z); lsSet("bw2-zoom",String(z)); };
+  const apply=()=>{ document.documentElement.style.setProperty("--z",z); lsSet("bw2-zoom",String(z)); document.documentElement.classList.toggle("gross",z>1.3); };
   apply();
   document.getElementById("zIn").onclick=()=>{ z=Math.min(1.8,Math.round((z+.1)*10)/10); apply(); };
   document.getElementById("zOut").onclick=()=>{ z=Math.max(.8,Math.round((z-.1)*10)/10); apply(); };

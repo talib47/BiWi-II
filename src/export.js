@@ -6,7 +6,7 @@
 const NLM_PDF="BiWi-II_Alle-Kapitel.pdf", PAUK_ALLE="BiWi-II_Alle-Paukzettel.pdf";
 const pdfName=n=>{ const c=CHAPTERS.find(x=>x.n===n);
   return `BiWi-II_${String(c.no).padStart(2,"0")}_${c.title.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").replace(/ß/g,"ss").replace(/[^A-Za-z0-9]+/g,"-")}.pdf`; };
-const lessonHTML=x=>nb(x.html).replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true));
+const lessonHTML=x=>nb(x.html).replace(/<details class="tief">/g,'<details class="tief" open>').replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figAny(id));
 function nlmText(n){
   const c=n&&CHAPTERS.find(x=>x.n===n), d=new Date(examDateTs()), z=x=>String(x).padStart(2,"0");
   return `Ich studiere Lehramt und schreibe am ${z(d.getDate())}.${z(d.getMonth()+1)}.${d.getFullYear()} die Klausur BiWi II (Psychologie, Prof. Heine): Aussagen wahr/falsch und offene Fallaufgaben. Die Vorlesung kann ich nicht besuchen. `+

@@ -82,11 +82,11 @@ function qcRender(o){
       ${o.ctx?`<p class="cctx">${o.ctx}</p>`:""}
       <div class="front">${o.front}${o.erg?` <span class="erg">Ergänzung</span>`:""}</div>
       ${o.hint&&!done?`<p class="qhtxt" hidden>${o.hint}</p>`:""}
-      ${done?`<div class="kzv${vcls}"><span class="ic" aria-hidden="true">${o.ok===true?"✓":o.ok===null?"?":"✕"}</span><div><b>${v.t}</b>${v.s.map(x=>`<span>${x}</span>`).join("")}</div></div>${o.why?`<div class="kzwhy">${o.why}</div>`:""}${o.more||""}`:""}
+      ${done?`<div class="kzv${vcls}${v.s.length?" lang":""}"><span class="ic" aria-hidden="true">${o.ok===true?"✓":o.ok===null?"?":"✕"}</span><div><b>${v.t}</b>${v.s.map(x=>`<span class="ls">${x}</span>`).join("")}</div></div>${o.why?`<div class="kzwhy">${o.why}</div>`:""}${o.more||""}`:""}
     </div></div>
     ${ph==="front"?`<div class="row fliprow"><button class="btn" id="qcShow" style="flex:1">Auswahl zeigen</button></div>`
       :ph==="open"?`${o.binary?`<div class="kzans" role="group" aria-label="Ist die Aussage wahr oder falsch?">${o.opts.map(x=>`<button class="btn ghost" data-qk="${x.k}">${x.l}</button>`).join("")}</div>`
-          :`<div class="qcopts${grid}">${o.opts.map((x,i)=>`<button data-qk="${x.k}"><span class="ql" aria-hidden="true">${"ABCDEFGH"[i]}</span><span class="qt">${inl(String(x.l).replace(/ → /g,"\u00a0→\u00a0"))}</span></button>`).join("")}</div>`}
+          :`<div class="qcopts${grid}">${o.opts.map((x,i)=>`<button data-qk="${x.k}"><span class="ql" aria-hidden="true">${"ABCDEFGH"[i]}</span><span class="qt">${inl(String(x.l).replace(/ → /g,String(x.l).length<24?"\u00a0→\u00a0":"\u00a0→ "))}</span></button>`).join("")}</div>`}
 `
       :`<div class="qnext"><button class="btn" id="qcNext">${o.next||"Weiter"}</button></div>${o.below||""}`}`;
   const cd=$("#theCard");
@@ -166,15 +166,14 @@ function renderKreuz(){
   const dots=item.s.map((_,k)=>k).map(k=>{ const d=k in K.ans, r=d&&K.ans[k]===item.s[k][1], q=d&&K.ans[k]===null;
     return `<i class="${q?"idk":d?(r?"ok":"no"):k===j?"now":""}" aria-label="Aussage ${KZ_DOT[k]}${q?" nicht gewusst":d?(r?" richtig":" falsch"):""}">${q?"?":d?(r?"✓":"✕"):KZ_DOT[k]}</i>`; }).join("");
   qcRender({
-    eye:`${D?"Verdreht?":cur.mx?"Kreuzaufgabe":`Aufgabe ${K.i+1} von ${K.items.length}`} · Kap. ${kapNo(item.ch)} ${ch.title}${item.klausur?" · Klausur "+item.klausur:""}`,
+    eye:`${D?"Verdreht?":cur.mx?"Kreuzaufgabe":`Aufgabe ${K.i+1} von ${K.items.length}`} · Kapitel ${kapNo(item.ch)}${item.klausur?" · Klausur "+item.klausur:""}`,
     right:`<span class="kzdots">${dots}</span>`, stem:D?"":item.stem, erg:item.erg,
     ctx:D?`${D.t}${j>=item.n0?" · nochmal, anders formuliert":""}`:`Aussage ${KZ_DOT[j]})${K.prev&&j===0&&!done?` · zuletzt ${K.prev.p} von 4 Punkten`:""}`,
     front:inl(st[0]), phase:done?"done":"open", binary:true, idk:true,
     opts:[{k:"0",l:"falsch"},{k:"1",l:"wahr"}],
     ok:!done?undefined:a===null?null:ok,
-    verdict:!done?null:ok?{t:"Richtig.",s:[`Die Aussage ist ${word(st[1])}.`]}
-      :a===null?{t:"Nicht gewusst.",s:[`Die Aussage ist ${word(st[1])}.`]}
-      :{t:"Falsch.",s:[`Du hast „${word(a)}“ gewählt, die Aussage ist aber ${word(st[1])}.`]},
+    /* 31.12.: ein Urteil, keine Wiederholung. Wahr oder falsch steht dabei, weil genau das gelernt wird. */
+    verdict:!done?null:{t:ok?`Richtig: ${word(st[1])}`:`Die Aussage ist ${word(st[1])}`,s:[]},
     why:done?st[2]:"", more:done&&L&&!ok?drehRule(L):"",
     next:!last||cur.mx||K.i<K.items.length-1?"Weiter":"Auswertung",
     below:`${done&&L&&!D&&!ok?`<div class="row drx"><button class="btn ghost" id="drGo" style="flex:1">Verdreht üben: ${L.t}</button></div>`:""}${done&&last&&!D?`<p class="kzsum">Diese Aufgabe: ${K.pts[K.i]} von 4 Punkten</p>`:""}`,

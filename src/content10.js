@@ -14,7 +14,7 @@ LESSONS[8]=[
 <tr><th>Erfolg bei Leistungstests</th><td class="nw">r ≈ .50</td></tr>
 <tr><th>Performanz im Job</th><td class="nw">r ≈ .50</td></tr>
 <tr><th class="nw">Einkommen</th><td>unabhängig vom <b>Ausbildungsniveau</b></td></tr></table>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> Das Balkendiagramm zeigt den Wochenlohn nach IQ-Fünftel für drei Abschlüsse. In <b>jeder</b> Abschlussgruppe verdienen Personen mit höherem IQ mehr. Das ist mit „unabhängig vom Ausbildungsniveau“ gemeint.</p></div>
+<div class="ergbox"><b>IQ und Wochenlohn</b><p><span class="erg">Ergänzung</span> Das Balkendiagramm zeigt den Wochenlohn nach IQ-Fünftel für drei Abschlüsse. In <b>jeder</b> Abschlussgruppe verdienen Personen mit höherem IQ mehr. Das ist mit „unabhängig vom Ausbildungsniveau“ gemeint.</p></div>
 <p class="small muted">Folien 5–6 (Sitzung 10)</p>`,
 check:[
  {q:"Wie definiert Piaget Intelligenz?", o:["Als das, was ein Intelligenztest misst","Als adaptives Denken und Handeln","Als Anpassen, Auswählen und Formen der Umwelt","Als Erfolg in Schule und Beruf"], a:1, ex:"Piaget, Entwicklungspsychologe: adaptives Denken und Handeln.", w:["Das ist Borings Definition.",null,"Das ist die Definition von Sternberg.","Damit hängt der IQ zusammen, es ist aber keine Definition."]},
@@ -42,6 +42,7 @@ check:[
 <p><b>Spearman (1904), Generalfaktorenmodell:</b> Es gibt ein <b>allgemeines und angeborenes Intelligenzniveau</b>, den <b>g-Faktor</b>. Problem: Testaufgaben korrelieren nicht perfekt. Deshalb stehen neben g voneinander unabhängige <b>bereichs- bzw. aufgabenspezifische Faktoren</b> (s), die Leistungen in mathematischen, verbalen oder räumlichen Aufgaben mitbestimmen.</p>
 <p><b>Thurstone (1938), sieben Primärfaktoren:</b> Aus Korrelationen zwischen Teilaufgaben (nach Extraktion des g-Anteils) schließt er auf <b>unabhängige primäre Fähigkeiten</b>:</p>
 <ol><li>räumlich-visuelle Verarbeitungskapazität (space)</li><li>Gedächtnis (memory)</li><li>schlussfolgerndes Denken (reasoning)</li><li>Auffassungsgeschwindigkeit (perceptual speed)</li><li>Rechenfähigkeit (numbers)</li><li>Sprachverständnis (verbal comprehension)</li><li>Wortflüssigkeit (word fluency)</li></ol>
+{{fig:gfaktor}}
 <div class="merk"><b>Kritik im Spiegel</b>Spearman: Die Aufgaben korrelieren zu <b>wenig</b> für einen einzigen Faktor. Thurstone: Die Primärfaktoren korrelieren zu <b>hoch</b>, um wirklich unabhängig zu sein.</div>
 <p class="small muted">Folien 10–11 (Sitzung 10)</p>`,
 check:[
@@ -50,7 +51,7 @@ check:[
 ]},
 {id:"8-4", t:"Fluide und kristalline Intelligenz", html:`
 <p><b>Cattell (1957)</b> unterscheidet zwei Komponenten allgemeiner Intelligenz:</p>
-<table class="kvq"><tr><th></th><td><b>fluide (gf)</b></td><td><b>kristallin (gc)</b></td></tr>
+<table class="kvq"><tr><th></th><th><b>fluide (gf)</b></th><th><b>kristallin (gc)</b></th></tr>
 <tr><th class="nw">Was</th><td>generelle Denkfähigkeit, Verarbeitungsgeschwindigkeit, Problemlösen, Schlussfolgern</td><td>erworbenes Wissen, Wortschatz, gesammelte Erfahrungen</td></tr>
 <tr><th class="nw">Herkunft</th><td><b>angeboren</b></td><td><b>erworben</b></td></tr>
 <tr><th class="nw">Verlauf</th><td>Maximum im <b>frühen Erwachsenenalter</b>, dann sinkend</td><td><b>stabil</b> über das Erwachsenenalter, eher steigend</td></tr>
@@ -58,7 +59,7 @@ check:[
 <p><b>Beide sind nicht unabhängig.</b> Die <b>Theory of Cognitive Investment</b> (Cattell, 1971; Ackerman, 1996) erklärt warum: Fluide Fähigkeit wird in Lernen <b>investiert</b>, daraus wächst kristallines Wissen.</p>
 {{fig:gfgc}}
 <div class="merk"><b>So stand es in der Klausur WiSe 24/25</b><p class="mi">„Nach Cattell (1971) ist die Entwicklung der kristallinen Intelligenz unabhängig von der fluiden Intelligenz.“ → falsch.</p></div>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> Die Folie zeigt zusätzlich berufliches Wissen und Hobbywissen, die noch später ansteigen. Dass gf bei älteren Menschen sinkt, wird also zum Teil durch Wissen ausgeglichen.</p></div>
+<div class="ergbox"><b>Berufswissen steigt am längsten</b><p><span class="erg">Ergänzung</span> Die Folie zeigt zusätzlich berufliches Wissen und Hobbywissen, die noch später ansteigen. Dass gf bei älteren Menschen sinkt, wird also zum Teil durch Wissen ausgeglichen.</p></div>
 <p class="small muted">Folien 12–14 (Sitzung 10)</p>`,
 check:[
  {q:"Welche Aufgabe erfasst vor allem fluide Intelligenz?", o:["Eine Matrize mit Figuren ergänzen","Die Bedeutung eines Fremdworts erklären","Die Hauptstadt eines Landes nennen","Ein Sprichwort deuten"], a:0, ex:"Matrizen verlangen Schlussfolgern ohne Vorwissen.", w:[null,"Wortschatz ist kristallin.","Weltwissen ist kristallin.","Sprichwörter setzen erworbene Erfahrung voraus."]},
@@ -68,6 +69,7 @@ check:[
 <p><b>Berliner Intelligenzstrukturmodell (Jäger, 1982):</b> Allgemeine Intelligenz setzt sich aus <b>sieben Fähigkeitsbereichen</b> zusammen, geordnet nach zwei Gesichtspunkten.</p>
 <table class="kvq"><tr><th class="nw">4 Operationen</th><td>Bearbeitungsgeschwindigkeit (B), Gedächtnis (G), Einfallsreichtum (E), Verarbeitungskapazität (K)</td></tr>
 <tr><th class="nw">3 Inhalte</th><td>figural-bildhaft (F), verbal (V), numerisch (N)</td></tr></table>
+{{fig:jaeger}}
 <p>Jede Leistung liegt im <b>Kreuzungspunkt</b> einer Operation mit einem Inhalt:</p>
 <ul><li><b>verbale Verarbeitungskapazität</b> → verbale Analogien</li><li><b>numerische Gedächtnisleistung</b> → Zahlenlisten reproduzieren</li></ul>
 <p>Auf dem Modell baut der <b>Berliner Intelligenzstrukturtest</b> (BIS, Jäger et al., 1997) auf.</p>
@@ -75,7 +77,8 @@ check:[
 <table class="kvq"><tr><th class="nw">Schicht 1</th><td><b>allgemeine Intelligenz</b> („g“)</td></tr>
 <tr><th class="nw">Schicht 2</th><td><b>8 breite Intelligenzfaktoren</b>, z. B. fluide und kristalline Intelligenz, Gedächtnis, Verarbeitungsgeschwindigkeit</td></tr>
 <tr><th class="nw">Schicht 3</th><td><b>69 spezifische Einzelfähigkeiten</b></td></tr></table>
-<div class="litbox"><p><span class="lit">Lehrbuch</span> Urhahne/Dresel/Fischer zählen andersherum: Dort sind die etwa 70 engen Faktoren die erste und g die dritte Schicht. Für die Klausur gilt Heines Zählung von oben.</p></div>
+{{fig:strata}}
+<div class="litbox"><b>Zählung im Lehrbuch</b><p><span class="lit">Lehrbuch</span> Urhahne/Dresel/Fischer zählen andersherum: Dort sind die etwa 70 engen Faktoren die erste und g die dritte Schicht. Für die Klausur gilt Heines Zählung von oben.</p></div>
 <p class="small muted">Folien 15–16, 31 (Sitzung 10)</p>`,
 check:[
  {q:"Welche Operation gehört zum Berliner Modell?", o:["Verbales Denken","Numerisches Denken","Figural-bildhaftes Denken","Einfallsreichtum"], a:3, ex:"Operationen: Bearbeitungsgeschwindigkeit, Gedächtnis, Einfallsreichtum, Verarbeitungskapazität.", w:["Verbal ist ein Inhalt.","Numerisch ist ein Inhalt.","Figural-bildhaft ist ein Inhalt.",null]},
@@ -89,7 +92,7 @@ check:[
 <tr><th>Informationsverarbeitung</th><td>Wissenserwerb, Strategien, Metakognition</td></tr></table>
 <p><b>Gardner (1983), multiple Intelligenzen:</b> weiter gefasst und <b>voneinander unabhängig</b>:</p>
 <ol><li>sprachlich-linguistisch</li><li>logisch-mathematisch</li><li>bildlich-räumlich</li><li>musikalisch-rhythmisch</li><li>körperlich-kinästhetisch („so far, so good“)</li><li>naturalistisch</li><li>interpersonal (soziale Intelligenz)</li><li>intrapersonell</li><li>existenziell</li></ol>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> Lernziel der Sitzung ist, die <b>Probleme</b> alternativer Modelle zu erläutern. Auf der Folie steht dazu nur ein Emoji mit explodierendem Kopf, die Erklärung kam wohl mündlich. Naheliegende Punkte: Die behauptete Unabhängigkeit widerspricht den Korrelationen zwischen kognitiven Leistungen, viele Bereiche sind eher Begabungen oder Persönlichkeitsmerkmale, und es fehlen etablierte Tests. Der Begriff Intelligenz verliert so an Trennschärfe.</p></div>
+<div class="ergbox"><b>Kritik an Gardner</b><p><span class="erg">Ergänzung</span> Lernziel der Sitzung ist, die <b>Probleme</b> alternativer Modelle zu erläutern. Auf der Folie steht dazu nur ein Emoji mit explodierendem Kopf, die Erklärung kam wohl mündlich. Naheliegende Punkte: Die behauptete Unabhängigkeit widerspricht den Korrelationen zwischen kognitiven Leistungen, viele Bereiche sind eher Begabungen oder Persönlichkeitsmerkmale, und es fehlen etablierte Tests. Der Begriff Intelligenz verliert so an Trennschärfe.</p></div>
 <p class="small muted">Folien 17–19 (Sitzung 10)</p>`,
 check:[
  {q:"Wodurch unterscheidet sich Gardners Modell von Spearmans?", o:["Gardner nimmt unabhängige Intelligenzen an","Gardner geht von einem angeborenen Generalfaktor aus, Spearman nicht","Gardner beschränkt sich auf logische und sprachliche Fähigkeiten","Gardner misst Intelligenz über das mentale Alter"], a:0, ex:"Multiple Intelligenzen: weiter gefasst und unabhängig voneinander.", w:[null,"Vertauscht: Der g-Faktor stammt von Spearman.","Das ist der engere Fokus der klassischen Theorien.","Das mentale Alter stammt von Binet."]},
@@ -105,9 +108,10 @@ check:[
 <table class="kvq"><tr><th class="nw">passiv</th><td>Kinder, die von ihren biologischen Eltern erzogen werden, erfahren deren Umwelt</td></tr>
 <tr><th class="nw">evokativ</th><td>Die genetische Ausstattung beeinflusst die Umwelt <b>über das Verhalten</b> des Kindes</td></tr>
 <tr><th class="nw">aktiv</th><td>Die genetische Ausstattung beeinflusst, <b>welche Umwelt</b> sich das Individuum aussucht</td></tr></table>
+{{fig:interakt}}
 <p>Der Einfluss der <b>aktiven</b> Interaktion <b>steigt im Laufe des Lebens</b>, weil das Individuum seine genetische Ausstattung zunehmend „ausleben“ kann.</p>
 <div class="merk"><b>So stand es in den Klausuren</b><p class="mi">WiSe 22/23 (6 Punkte): zwei Kurven nach Plomin beschriften und den Verlauf erklären. WiSe 24/25: „Die Bedeutung aktiver Gen-Umwelt-Interaktion … nimmt im Laufe des Lebens stetig ab.“ → falsch.</p></div>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> Grafiken: <b>Passive</b> Interaktion nimmt mit dem Alter ab, <b>evokative</b> bleibt gleich, <b>aktive</b> nimmt zu. Bei Gottesman haben Freddie, Tony und Juan verschiedene Reaktionsbereiche; in anregender Umwelt gehen ihre IQ-Werte am weitesten auseinander, und derselbe IQ kann aus verschiedenen Genotypen entstehen. Die Tabelle auf Folie 20 zeigt: Je älter ein Kind bei der ersten Messung, desto höher die Korrelation mit dem IQ mit 18 (4 Jahre: .42, 8 Jahre: .70, 12 Jahre: .76).</p></div>
+<div class="ergbox"><b>Verlauf der drei Typen und Reaktionsbereiche</b><p><span class="erg">Ergänzung</span> Grafiken: <b>Passive</b> Interaktion nimmt mit dem Alter ab, <b>evokative</b> bleibt gleich, <b>aktive</b> nimmt zu. Bei Gottesman haben Freddie, Tony und Juan verschiedene Reaktionsbereiche; in anregender Umwelt gehen ihre IQ-Werte am weitesten auseinander, und derselbe IQ kann aus verschiedenen Genotypen entstehen. Die Tabelle auf Folie 20 zeigt: Je älter ein Kind bei der ersten Messung, desto höher die Korrelation mit dem IQ mit 18 (4 Jahre: .42, 8 Jahre: .70, 12 Jahre: .76).</p></div>
 <p class="small muted">Folien 20–23 (Sitzung 10)</p>`,
 check:[
  {q:"Wie verändern sich die Einflüsse auf die Intelligenz nach Plomin et al. (2008)?", o:["Anlage sinkt, geteilte Umwelt steigt","Anlage steigt, geteilte Umwelt sinkt","Beide Einflüsse steigen im Laufe des Lebens gleich stark","Beide bleiben ab dem Schulalter gleich"], a:1, ex:"Adoptierte Kinder ähneln mit dem Alter zunehmend den biologischen Eltern.", w:["Genau vertauscht.",null,"Der Einfluss geteilter Umwelt geht im Erwachsenenalter gegen null.","Der IQ ist stabil, die Einflussanteile verschieben sich aber."]},
@@ -120,7 +124,7 @@ check:[
 <p>Auch <b>institutionalisierte Beschulung</b> „macht Kinder schlauer“, laut Heine „möglichst ohne Ferien ;)“.</p>
 <p><b>Risikofaktoren</b> wirken <b>additiv</b> und hängen v. a. mit niedrigem <b>sozio-ökonomischem Status</b> der Eltern zusammen (Sameroff, 1993): Arbeitslosigkeit, niedriges Bildungsniveau, Haushaltsgröße, alleinerziehendes Elternteil, dazu die Persönlichkeit der Erziehungsperson (psychische Erkrankung, negativ-kontrollierend).</p>
 <p><b>Intervention:</b> In den USA gibt es seit den 1960ern Frühförderung für sozio-ökonomisch unterprivilegierte Familien. <b>Head-Start</b> (ca. 25 Mio. Kinder) beeinflusst <b>Schulerfolg, Schulabschlüsse, Delinquenz und beruflichen Erfolg</b> von Kindern und Eltern. Ein weiteres Beispiel ist das <b>Carolina Abecedarian Project</b>.</p>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> Grafiken: Der IQ sinkt von etwa 115 ohne Risikofaktor auf unter 90 bei vier und mehr. Beim Förderprogramm liegen die Mathewerte der geförderten Gruppe bis ins junge Erwachsenenalter über der Kontrollgruppe. Bei der Beschulung springt die Leistung jeweils beim Wechsel in die nächste Klassenstufe.</p></div>
+<div class="ergbox"><b>Was die Grafiken zeigen</b><p><span class="erg">Ergänzung</span> Grafiken: Der IQ sinkt von etwa 115 ohne Risikofaktor auf unter 90 bei vier und mehr. Beim Förderprogramm liegen die Mathewerte der geförderten Gruppe bis ins junge Erwachsenenalter über der Kontrollgruppe. Bei der Beschulung springt die Leistung jeweils beim Wechsel in die nächste Klassenstufe.</p></div>
 <p><b>Geschlecht:</b></p>
 <ul><li>Intelligenztests sind über die <b>Normierung</b> so angelegt, dass sie Geschlechterunterschiede <b>minimieren</b>.</li>
 <li><b>Keine Unterschiede bzgl. g</b>; Werte von Jungen/Männern <b>variieren ggf. stärker</b>.</li>
@@ -139,14 +143,14 @@ check:[
 <li>Je nach zugrundeliegender <b>Intelligenzdefinition</b> ggf. unterschiedliches Ergebnis.</li>
 <li>Nur <b>Ausschnitte</b> des Spektrums kognitiver Fähigkeiten.</li></ul>
 <p><b>Statusdiagnostik vs. Lerntestkonzept:</b> Klassische Tests erfassen den aktuellen Stand. Lerntests nutzen klassische Items, geben aber <b>Feedback und Lernhilfen</b>. Sie sind <b>nur ergänzend</b> gedacht.</p>
-<table class="kvq"><tr><th></th><td><b>eine Dimension</b></td><td><b>mehrere Dimensionen</b></td></tr>
+<table class="kvq"><tr><th></th><th><b>eine Dimension</b></th><th><b>mehrere Dimensionen</b></th></tr>
 <tr><th class="nw">Was</th><td>v. a. <b>fluide Intelligenz</b></td><td>mehrere Bereiche nach mehrdimensionalen Modellen</td></tr>
 <tr><th class="nw">Sprache</th><td><b>sprachfrei</b>, bildungsunabhängig</td><td>sprachfrei <b>plus</b> sprachbasiert</td></tr>
 <tr><th class="nw">Aufwand</th><td>ökonomisch, gleichförmige Items (Akzeptanz? Motivation?)</td><td>aufwändig, Skalen mit Skalenwerten und <b>g-Score</b></td></tr>
 <tr><th class="nw">Aufgaben</th><td>Klassifikation, Reihen fortsetzen, Matrizen</td><td>verbales Verständnis, arithmetische Aufgaben, räumliches Denken</td></tr>
 <tr><th class="nw">Tests</th><td>CFT, Raven-Matrizen (CPM, SPM, APM), SON-R</td><td>KFT, HAWIK, AID-2, IST 2000 R, BIS</td></tr></table>
 <div class="merk"><b>So stand es in der Klausur WiSe 22/23 (3 Punkte)</b><p class="mi">„Wodurch zeichnen sich diagnostische Zugänge aus, die es ermöglichen, die Intelligenz von Personen bildungsunabhängig zu erheben?“ → sprachfreie Aufgaben zur fluiden Intelligenz, z. B. Matrizen.</p></div>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> Die Skizze zu den Konfidenzintervallen zeigt: Je höher die Reliabilität eines Tests (.95 statt .75), desto schmaler das Intervall um den Testwert.</p></div>
+<div class="ergbox"><b>Konfidenzintervall und Reliabilität</b><p><span class="erg">Ergänzung</span> Die Skizze zu den Konfidenzintervallen zeigt: Je höher die Reliabilität eines Tests (.95 statt .75), desto schmaler das Intervall um den Testwert.</p></div>
 <p class="small muted">Folien 28–31 (Sitzung 10)</p>`,
 check:[
  {q:"Warum gibt man bei Intelligenztests Konfidenzintervalle an?", o:["Weil sich Intelligenz täglich ändert","Weil jede Messung fehlerbehaftet ist","Weil der Mittelwert je Bezugsgruppe wechselt","Weil sprachfreie Tests keinen Einzelwert liefern"], a:1, ex:"Der wahre Wert liegt mit bestimmter Wahrscheinlichkeit im Intervall um den Testwert.", w:["Intelligenz gilt als sehr stabil.",null,"Der Mittelwert ist immer 100.","Auch sprachfreie Tests liefern einen Wert."]},
@@ -156,51 +160,51 @@ check:[
 ];
 
 CARDS[8]=[
- {id:"c8-01", f:"Drei Definitionsversuche von Intelligenz", b:"Boring: das, was ein Intelligenztest misst\nPiaget: adaptives Denken und Handeln\nSternberg: Fähigkeiten, um sich der Umwelt anzupassen, sie auszuwählen und zu formen"},
- {id:"c8-02", f:"Womit korreliert der IQ? Die vier Bereiche", b:"Schulerfolg: r ≈ .40\nLeistungstests: r ≈ .50\nPerformanz im Job: r ≈ .50\nEinkommen: unabhängig vom Ausbildungsniveau"},
- {id:"c8-03", f:"Binets Auftrag von 1904", b:"Von wem: französisches Bildungsministerium\nWas: ein Test\nWozu: Kinder mit spezifischem schulischem Förderbedarf identifizieren\nFolge: Stanford-Binet-Test"},
- {id:"c8-04", f:"Mentales Alter bzw. Intelligenzgrundalter (Binet)", b:"Grundalter: Level, auf dem alle Aufgaben gelöst werden\nDazu: Monatsanteile für gelöste Aufgaben höherer Level\nBeispiel: Ein Kind löst alles für 8-Jährige und einen Teil für 9-Jährige: 8 Jahre plus einige Monate."},
- {id:"c8-05", f:"Klassischer IQ vs. Abweichungs-IQ", b:"Stern (1912): Intelligenzalter / Lebensalter × 100\nWechsler (1939): Position im Verhältnis zu einer repräsentativen Gruppe, Mittelwert 100, SD 15"},
+ {id:"c8-01", f:"Drei Definitionsversuche von Intelligenz", b:"1. Boring: das, was ein Intelligenztest misst\n2. Piaget: adaptives Denken und Handeln\n3. Sternberg: Fähigkeiten, um sich der Umwelt anzupassen, sie auszuwählen und zu formen"},
+ {id:"c8-02", f:"Womit korreliert der IQ? Vier Bereiche", b:"1. Schulerfolg: r ≈ .40\n2. Leistungstests: r ≈ .50\n3. Performanz im Job: r ≈ .50\n4. Einkommen: unabhängig vom Ausbildungsniveau"},
+ {id:"c8-03", f:"Was war Binets Auftrag von 1904?", b:"Das **französische Bildungsministerium** wollte einen **Test**, der Kinder mit **spezifischem schulischem Förderbedarf identifiziert**. Daraus entstand später der **Stanford-Binet-Test**."},
+ {id:"c8-04", f:"Wie bestimmte Binet das mentale Alter (Intelligenzgrundalter)?", b:"Das **Grundalter** ist das Level, auf dem **alle Aufgaben gelöst** werden. Dazu kommen **Monatsanteile** für gelöste Aufgaben höherer Level.\nBeispiel: Ein Kind löst alles für 8-Jährige und einen Teil für 9-Jährige: 8 Jahre plus einige Monate."},
+ {id:"c8-05", f:"Klassischer IQ und Abweichungs-IQ", b:"Klassisch, Stern (1912): Intelligenzalter / Lebensalter × 100\nAbweichung, Wechsler (1939): Position im Verhältnis zu einer repräsentativen Gruppe, Mittelwert 100, SD 15"},
  {id:"c8-06", f:"Welche Aufgaben nutzt Wechsler im Unterschied zu Binet?", b:"Binet: altersspezifische Aufgaben\nWechsler: Items für alle Altersgruppen mit breitem Schwierigkeitsbereich"},
- {id:"c8-07", f:"IQ-Verteilung: Anteile in ±1, ±2 und ±3 Standardabweichungen", b:"μ ± 1σ (85–115): 68,3 %\nμ ± 2σ (70–130): 95,4 %\nμ ± 3σ (55–145): 99,7 %"},
- {id:"c8-08", f:"Grundfrage psychometrischer Intelligenzkonzepte", b:"Ist Intelligenz eine einheitliche Eigenschaft oder ein Set unterschiedlicher Komponenten?"},
- {id:"c8-09", f:"Spearman (1904): Generalfaktorenmodell", b:"g: allgemeines, angeborenes Intelligenzniveau\ns: unabhängige bereichs- bzw. aufgabenspezifische Faktoren\nWarum s: Testaufgaben korrelieren nicht perfekt"},
- {id:"c8-10", f:"Thurstone (1938): die sieben Primärfaktoren", b:"räumlich-visuelle Verarbeitung\nGedächtnis\nschlussfolgerndes Denken\nAuffassungsgeschwindigkeit\nRechenfähigkeit\nSprachverständnis\nWortflüssigkeit"},
- {id:"c8-11", f:"Problem an Thurstones Modell", b:"Die Primärfaktoren korrelieren hoch miteinander, sind also nicht so unabhängig wie angenommen."},
- {id:"c8-12", f:"Fluide Intelligenz (gf)", b:"Was: generelle Denkfähigkeit, Verarbeitungsgeschwindigkeit, Problemlösen, Schlussfolgern\nHerkunft: angeboren\nVerlauf: Maximum im frühen Erwachsenenalter, dann sinkend\nBeispiel: Matrizenaufgabe."},
- {id:"c8-13", f:"Kristalline Intelligenz (gc)", b:"Was: erworbenes Wissen, Wortschatz, Erfahrungen\nHerkunft: erworben\nVerlauf: über das Erwachsenenalter stabil, eher steigend\nBeispiel: verbale Analogie „Blatt zu Baum wie Haar zu …?“"},
- {id:"c8-14", f:"Theory of Cognitive Investment (Cattell, 1971; Ackerman, 1996)", b:"Kern: Fluide Fähigkeit wird in Wissenserwerb investiert, daraus entsteht kristalline Intelligenz\nFolge: gf und gc sind nicht unabhängig"},
- {id:"c8-15", f:"Berliner Modell (Jäger, 1982): die vier Operationen", b:"Bearbeitungsgeschwindigkeit\nGedächtnis\nEinfallsreichtum\nVerarbeitungskapazität"},
- {id:"c8-16", f:"Berliner Modell (Jäger, 1982): die drei Inhalte", b:"figural-bildhaft\nverbal\nnumerisch"},
- {id:"c8-17", f:"Berliner Modell: Wie kommt eine konkrete Leistung zustande?", b:"Kreuzung von einer Operation mit einem Inhalt\nverbal × Verarbeitungskapazität: verbale Analogien\nnumerisch × Gedächtnis: Zahlenlisten reproduzieren"},
- {id:"c8-18", f:"Three-Stratum-Theory (Carroll, 1993): die drei Schichten laut Folie", b:"Schicht 1: allgemeine Intelligenz g\nSchicht 2: 8 breite Faktoren\nSchicht 3: 69 spezifische Einzelfähigkeiten"},
- {id:"c8-19", f:"Klassische vs. alternative Intelligenzmodelle", b:"Klassisch: engere Fähigkeiten (logisch, sprachlich, numerisch)\nGardner: breiteres Spektrum an Domänen\nSternberg: Interaktion mit der Umwelt"},
- {id:"c8-20", f:"Sternbergs (1999) triarchisches Modell: die drei Komponenten", b:"kontextbezogene Anwendungskomponente\nErfahrungskomponente\nInformationsverarbeitung (Wissenserwerb, Strategien, Metakognition)"},
- {id:"c8-21", f:"Gardner (1983): Intelligenzen 1 bis 5", b:"sprachlich-linguistisch\nlogisch-mathematisch\nbildlich-räumlich\nmusikalisch-rhythmisch\nkörperlich-kinästhetisch"},
- {id:"c8-22", f:"Gardner (1983): Intelligenzen 6 bis 9", b:"naturalistisch\ninterpersonal (andere verstehen)\nintrapersonell (sich selbst verstehen)\nexistenziell (Fragen des Daseins)"},
- {id:"c8-23", erg:true, f:"Drei mögliche Kritikpunkte an Gardners Modell", b:"behauptete Unabhängigkeit passt nicht zu den Korrelationen kognitiver Leistungen\nmanche Bereiche sind eher Begabung oder Persönlichkeit\nkeine etablierten Tests"},
- {id:"c8-24", f:"Wie stabil ist Intelligenz?", b:"Eine der stabilsten Personeneigenschaften: Ab dem Schulalter bis ins hohe Erwachsenenalter ändert sich der IQ kaum."},
- {id:"c8-25", f:"Was heißt „ca. 50 % der IQ-Variation sind hereditär“?", b:"Etwa die Hälfte der Unterschiede zwischen Personen ist erblich bedingt.\nBelege: Zwillings- und Adoptionsstudien\nFalle: Es heißt nicht, dass die Hälfte der Intelligenz einer Person vererbt ist."},
- {id:"c8-26", f:"Range-of-Reaction-Prinzip (Gottesman, 1963)", b:"Genotyp: legt einen Bereich möglicher Erscheinungsformen fest, nicht rigide\nPhänotyp: entwickelt sich darin in Interaktion mit der Umwelt"},
- {id:"c8-27", f:"Plomin et al. (2008): Einfluss von Anlage und geteilter Umwelt im Lebenslauf", b:"Anlage: steigt\nGeteilte Umwelt: sinkt\nBeleg: Adoptierte Kinder ähneln mit dem Alter zunehmend den biologischen Eltern"},
- {id:"c8-28", f:"Plomin: Warum steigt der genetische Einfluss mit dem Alter?", b:"Die aktive Genotyp-Umwelt-Interaktion nimmt zu: Man wählt seine Umwelt immer mehr selbst und kann die genetische Ausstattung „ausleben“."},
- {id:"c8-29", f:"Die drei Typen der Genotyp-Umwelt-Interaktion (Plomin, 1997)", b:"passiv: Kind erfährt die Umwelt der biologischen Eltern\nevokativ: Verhalten des Kindes ruft Reaktionen der Umwelt hervor\naktiv: Individuum sucht sich seine Umwelt aus\nBeispiel: Ein Kind geht von sich aus in die Bücherei (aktiv)."},
- {id:"c8-30", erg:true, f:"Verlauf der drei Interaktionstypen mit dem Alter", b:"passiv: sinkt\nevokativ: bleibt gleich\naktiv: steigt"},
- {id:"c8-31", f:"Drei günstige Merkmale des familiären Kontexts (Bradley et al., 2001)", b:"hohe Responsivität\ngeringe Rigidität des Erziehungsstils\nhohe intellektuelle Stimulation"},
- {id:"c8-32", f:"Risikofaktoren (Sameroff, 1993): Womit hängen sie zusammen, wie wirken sie?", b:"Zusammenhang: v. a. niedriger sozio-ökonomischer Status der Eltern\nWirkung: additiv"},
- {id:"c8-33", f:"Fünf Risikofaktoren für die Intelligenzentwicklung", b:"Arbeitslosigkeit der Eltern\nniedriges Bildungsniveau\nHaushaltsgröße\nalleinerziehendes Elternteil\nPersönlichkeit der Erziehungsperson (psychische Erkrankung, negativ-kontrollierend)"},
- {id:"c8-34", f:"Head-Start: Was ist das, und die vier Wirkungsbereiche", b:"Was: US-Frühförderung für sozio-ökonomisch unterprivilegierte Familien, seit den 1960ern\n- Schulerfolg\n- Schulabschlüsse\n- Delinquenz\n- beruflicher Erfolg"},
+ {id:"c8-07", f:"IQ-Verteilung: Anteile in ±1, ±2 und ±3 Standardabweichungen", b:"1. μ ± 1σ (85–115): 68,3 %\n2. μ ± 2σ (70–130): 95,4 %\n3. μ ± 3σ (55–145): 99,7 %"},
+ {id:"c8-08", f:"Was ist die Grundfrage psychometrischer Intelligenzkonzepte?", b:"Ist Intelligenz eine **einheitliche Eigenschaft** oder ein **Set unterschiedlicher Komponenten**?"},
+ {id:"c8-09", f:"Spearman (1904), Generalfaktorenmodell: Was sind g und s?", b:"g: allgemeines, angeborenes Intelligenzniveau\ns: unabhängige bereichs- bzw. aufgabenspezifische Faktoren\nMerke: s braucht es, weil Testaufgaben nicht perfekt korrelieren."},
+ {id:"c8-10", f:"Thurstone (1938): sieben Primärfaktoren", b:"1. räumlich-visuelle Verarbeitung\n2. Gedächtnis\n3. schlussfolgerndes Denken\n4. Auffassungsgeschwindigkeit\n5. Rechenfähigkeit\n6. Sprachverständnis\n7. Wortflüssigkeit"},
+ {id:"c8-11", f:"Was ist das Problem an Thurstones Modell?", b:"Die Primärfaktoren **korrelieren hoch miteinander**, sind also **nicht so unabhängig** wie angenommen.\nBeispiel: Wer gut schlussfolgert, rechnet meist auch gut."},
+ {id:"c8-12", f:"Was ist fluide Intelligenz (gf)?", b:"Die **generelle Denkfähigkeit**: Verarbeitungsgeschwindigkeit, Problemlösen, Schlussfolgern. Sie ist **angeboren**, erreicht ihr **Maximum im frühen Erwachsenenalter** und sinkt dann.\nBeispiel: Matrizenaufgabe."},
+ {id:"c8-13", f:"Was ist kristalline Intelligenz (gc)?", b:"**Erworbenes** Wissen, Wortschatz und Erfahrungen. Sie bleibt über das Erwachsenenalter **stabil, eher steigend**.\nBeispiel: verbale Analogie „Blatt zu Baum wie Haar zu …?“"},
+ {id:"c8-14", f:"Was besagt die Theory of Cognitive Investment? (Cattell, 1971; Ackerman, 1996)", b:"**Fluide Fähigkeit wird in Wissenserwerb investiert**, daraus entsteht **kristalline Intelligenz**. gf und gc sind also **nicht unabhängig**.\nBeispiel: Wer schnell begreift, sammelt beim Lesen auch mehr Wissen."},
+ {id:"c8-15", f:"Berliner Modell (Jäger, 1982): vier Operationen", b:"1. Bearbeitungsgeschwindigkeit\n2. Gedächtnis\n3. Einfallsreichtum\n4. Verarbeitungskapazität"},
+ {id:"c8-16", f:"Berliner Modell (Jäger, 1982): drei Inhalte", b:"1. figural-bildhaft\n2. verbal\n3. numerisch"},
+ {id:"c8-17", f:"Berliner Modell: Wie kommt eine konkrete Leistung zustande?", b:"Durch die **Kreuzung von einer Operation mit einem Inhalt**.\nBeispiel: verbale Analogien (verbal × Verarbeitungskapazität), Zahlenlisten reproduzieren (numerisch × Gedächtnis)"},
+ {id:"c8-18", f:"Three-Stratum-Theory (Carroll, 1993): drei Schichten laut Folie", b:"1. Schicht 1: allgemeine Intelligenz g\n2. Schicht 2: 8 breite Faktoren\n3. Schicht 3: 69 spezifische Einzelfähigkeiten"},
+ {id:"c8-19", f:"Klassische und alternative Intelligenzmodelle", b:"1. Klassisch: engere Fähigkeiten (logisch, sprachlich, numerisch)\n2. Gardner: breiteres Spektrum an Domänen\n3. Sternberg: Interaktion mit der Umwelt"},
+ {id:"c8-20", f:"Sternbergs (1999) triarchisches Modell: drei Komponenten", b:"1. kontextbezogene Anwendungskomponente\n2. Erfahrungskomponente\n3. Informationsverarbeitung (Wissenserwerb, Strategien, Metakognition)"},
+ {id:"c8-21", f:"Gardner (1983): Intelligenzen 1 bis 5", b:"1. sprachlich-linguistisch\n2. logisch-mathematisch\n3. bildlich-räumlich\n4. musikalisch-rhythmisch\n5. körperlich-kinästhetisch"},
+ {id:"c8-22", f:"Gardner (1983): Intelligenzen 6 bis 9", b:"6. naturalistisch\n7. interpersonal (andere verstehen)\n8. intrapersonell (sich selbst verstehen)\n9. existenziell (Fragen des Daseins)"},
+ {id:"c8-23", erg:true, f:"Drei mögliche Kritikpunkte an Gardners Modell", b:"1. Behauptete Unabhängigkeit passt nicht zu den Korrelationen kognitiver Leistungen\n2. Manche Bereiche sind eher Begabung oder Persönlichkeit\n3. Keine etablierten Tests"},
+ {id:"c8-24", f:"Wie stabil ist Intelligenz?", b:"Sie ist eine der **stabilsten Personeneigenschaften**: Ab dem **Schulalter** bis ins hohe Erwachsenenalter ändert sich der IQ kaum."},
+ {id:"c8-25", f:"Was heißt „ca. 50 % der IQ-Variation sind hereditär“?", b:"Etwa die Hälfte der **Unterschiede zwischen Personen** ist erblich bedingt. Belege sind **Zwillings- und Adoptionsstudien**.\nMerke: Es heißt nicht, dass die Hälfte der Intelligenz einer Person vererbt ist."},
+ {id:"c8-26", f:"Range-of-Reaction-Prinzip (Gottesman, 1963): Genotyp und Phänotyp", b:"Genotyp: legt einen Bereich möglicher Erscheinungsformen fest, nicht rigide\nPhänotyp: entwickelt sich darin in Interaktion mit der Umwelt\nBeispiel: Zwei Geschwister mit ähnlicher Anlage: Wer mehr gefördert wird, landet weiter oben in seinem Bereich."},
+ {id:"c8-27", f:"Plomin et al. (2008): Wie ändert sich der Einfluss im Lebenslauf?", b:"Anlage: steigt\nGeteilte Umwelt: sinkt\nMerke: Beleg: Adoptierte Kinder ähneln mit dem Alter zunehmend den biologischen Eltern."},
+ {id:"c8-28", f:"Plomin: Warum steigt der genetische Einfluss mit dem Alter?", b:"Die **aktive Genotyp-Umwelt-Interaktion nimmt zu**: Man wählt seine Umwelt immer mehr selbst und kann die genetische Ausstattung „**ausleben**“.\nBeispiel: Als Jugendliche entscheidest du selbst: Schachclub, Band oder Fußball."},
+ {id:"c8-29", f:"Drei Typen der Genotyp-Umwelt-Interaktion (Plomin, 1997)", b:"1. Passiv: Kind erfährt die Umwelt der biologischen Eltern\n2. Evokativ: Verhalten des Kindes ruft Reaktionen der Umwelt hervor\n3. Aktiv: Individuum sucht sich seine Umwelt aus\nBeispiel: Ein Kind geht von sich aus in die Bücherei (aktiv)."},
+ {id:"c8-30", erg:true, f:"Verlauf der drei Interaktionstypen mit dem Alter", b:"1. Passiv: sinkt\n2. Evokativ: bleibt gleich\n3. Aktiv: steigt"},
+ {id:"c8-31", f:"Drei günstige Merkmale des familiären Kontexts (Bradley et al., 2001)", b:"1. hohe Responsivität\n2. geringe Rigidität des Erziehungsstils\n3. hohe intellektuelle Stimulation"},
+ {id:"c8-32", f:"Risikofaktoren (Sameroff, 1993): Womit hängen sie zusammen, wie wirken sie?", b:"Sie hängen v. a. mit **niedrigem sozio-ökonomischem Status der Eltern** zusammen und wirken **additiv**.\nBeispiel: Drei Risikofaktoren zusammen belasten mehr als einer."},
+ {id:"c8-33", f:"Fünf Risikofaktoren für die Intelligenzentwicklung", b:"1. Arbeitslosigkeit der Eltern\n2. niedriges Bildungsniveau\n3. Haushaltsgröße\n4. alleinerziehendes Elternteil\n5. Persönlichkeit der Erziehungsperson (psychische Erkrankung, negativ-kontrollierend)"},
+ {id:"c8-34", f:"Head-Start: Was ist das, und auf welche vier Bereiche wirkt es?", b:"1. Schulerfolg\n2. Schulabschlüsse\n3. Delinquenz\n4. beruflicher Erfolg\nMerke: Head-Start ist US-Frühförderung für sozio-ökonomisch unterprivilegierte Familien, seit den 1960ern."},
  {id:"c8-35", f:"Geschlecht und Intelligenz: Was gilt bei g und bei der Streuung?", b:"g: keine Unterschiede\nStreuung: Werte von Jungen/Männern variieren ggf. stärker"},
- {id:"c8-36", f:"Warum zeigen Intelligenztests kaum Geschlechterunterschiede?", b:"Sie sind über die Normierung so angelegt, dass sie Geschlechterunterschiede minimieren."},
+ {id:"c8-36", f:"Warum zeigen Intelligenztests kaum Geschlechterunterschiede?", b:"Sie sind **über die Normierung so angelegt**, dass sie Geschlechterunterschiede **minimieren**."},
  {id:"c8-37", f:"Worauf gehen gefundene Geschlechterunterschiede zurück?", b:"Halpern et al. (2007): verbale vs. räumlich-visuelle Verarbeitung\nLindberg et al. (2010): bei numerischer Verarbeitung länderspezifisch, in beide Richtungen"},
- {id:"c8-38", f:"Vier Einschränkungen von Intelligenztests", b:"am genauesten nur im mittleren Bereich (Boden-/Deckeneffekte)\nMessfehler, daher Konfidenzintervalle\nErgebnis hängt von der Intelligenzdefinition ab\nnur Ausschnitte kognitiver Fähigkeiten"},
- {id:"c8-39", f:"Konfidenzintervall", b:"Was: Bereich um den Testwert, in dem der wahre Wert mit bestimmter Wahrscheinlichkeit liegt\nWarum: Tests sind mit Messfehlern behaftet\nBeispiel: IQ 105, Intervall 99 bis 111."},
- {id:"c8-40", f:"Statusdiagnostik vs. Lerntestkonzept", b:"Statusdiagnostik: erfasst den aktuellen Stand\nLerntest: klassische Items plus Feedback und Lernhilfen, nur ergänzend"},
- {id:"c8-41", f:"Eindimensionale Intelligenztests: Eigenschaften", b:"Was: v. a. fluide Intelligenz\nVorteil: sprachfrei (bildungsunabhängig), ökonomisch\nNachteil: gleichförmige Items (Akzeptanz, Motivation)\nAufgaben: Klassifikation, Reihen, Matrizen"},
- {id:"c8-42", f:"Mehrdimensionale Intelligenztests: Eigenschaften", b:"Was: mehrere Fähigkeitsbereiche\nItems: sprachfrei plus sprachbasiert\nErgebnis: Skalenwerte und g-Score\nNachteil: aufwändig"},
- {id:"c8-43", f:"Drei Testfamilien, die fluide Intelligenz erfassen", b:"CFT (Grundintelligenztests)\nRaven-Matrizentests (CPM, SPM, APM)\nSON-R (nonverbal)"},
- {id:"c8-44", f:"Fünf Tests für mehrere Intelligenzdimensionen", b:"KFT\nHAWIK (Hamburg-Wechsler)\nAID-2\nIST 2000 R\nBIS"},
- {id:"c8-45", f:"Wie erhebt man Intelligenz bildungsunabhängig?", b:"sprachfreie Aufgaben\nfluide statt kristalline Intelligenz\nohne schulisches Vorwissen lösbar, z. B. Matrizen oder Reihen fortsetzen"}
+ {id:"c8-38", f:"Vier Einschränkungen von Intelligenztests", b:"1. am genauesten nur im mittleren Bereich (Boden-/Deckeneffekte)\n2. Messfehler, daher Konfidenzintervalle\n3. Ergebnis hängt von der Intelligenzdefinition ab\n4. nur Ausschnitte kognitiver Fähigkeiten"},
+ {id:"c8-39", f:"Was ist ein Konfidenzintervall?", b:"Der **Bereich um den Testwert**, in dem der **wahre Wert mit bestimmter Wahrscheinlichkeit** liegt. Man braucht es, weil Tests mit **Messfehlern** behaftet sind.\nBeispiel: IQ 105, Intervall 99 bis 111."},
+ {id:"c8-40", f:"Statusdiagnostik und Lerntestkonzept", b:"Statusdiagnostik: erfasst den aktuellen Stand\nLerntest: klassische Items plus Feedback und Lernhilfen, nur ergänzend"},
+ {id:"c8-41", f:"Eindimensionale Intelligenztests: Was erfassen sie, was spricht dafür und dagegen?", b:"1. Erfassen: v. a. fluide Intelligenz, mit Klassifikation, Reihen, Matrizen\n2. Vorteil: sprachfrei (bildungsunabhängig), ökonomisch\n3. Nachteil: gleichförmige Items (Akzeptanz, Motivation)"},
+ {id:"c8-42", f:"Mehrdimensionale Intelligenztests: Was kennzeichnet sie?", b:"1. Erfassen: mehrere Fähigkeitsbereiche\n2. Items: sprachfrei plus sprachbasiert\n3. Ergebnis: Skalenwerte und g-Score\n4. Nachteil: aufwändig"},
+ {id:"c8-43", f:"Drei Testfamilien, die fluide Intelligenz erfassen", b:"1. CFT (Grundintelligenztests)\n2. Raven-Matrizentests (CPM, SPM, APM)\n3. SON-R (nonverbal)"},
+ {id:"c8-44", f:"Fünf Tests für mehrere Intelligenzdimensionen", b:"1. KFT\n2. HAWIK (Hamburg-Wechsler)\n3. AID-2\n4. IST 2000 R\n5. BIS"},
+ {id:"c8-45", f:"Wie erhebt man Intelligenz bildungsunabhängig?", b:"Mit **sprachfreien Aufgaben**, die **fluide statt kristalline Intelligenz** erfassen und **ohne schulisches Vorwissen** lösbar sind.\nBeispiel: Matrizen oder Reihen fortsetzen."}
 ];
 Object.assign(CARD_INFO,{
  "c8-01":"Boring: auf der Folie „Bohring“ geschrieben.",

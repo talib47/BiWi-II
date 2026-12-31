@@ -52,6 +52,8 @@ Muster der Kreuzaufgaben: etwa die Hälfte der Aussagen wahr, oft nur eine von d
 | `bewerten.js` | Automatische Bewertung der offenen Aufgaben: Kriterien (`RUBRIK`), Punkteprognose, Markierungen |
 | `exam.js` | Offene Aufgaben (Schreiben, Rückmeldung, Überarbeiten) und Probeklausur mit Timer |
 | `task.js`, `start.js` | Aufgabenansicht (vorgerechnet, geführt, frei), Start, Zoom, Token aus dem Link |
+| `ansicht.css` | Ruhige Ansicht (seit 31.12., in allen Apps wortgleich): keine Trennung im Wort, feste Spalten, grüne Beispiele, Aufklapper `.tief`, Abbildungen `.fg`. Wird nach `design.css` eingesetzt |
+| `fig.js` | Baukasten für die Abbildungen (`FG`, in Lektionen `{{fig:name}}`, auf Karten `CARD_FIG`), `nbx` für feste Leerzeichen |
 | `dump.js` | „Alles aufschreiben“: 5 Minuten freies Abrufen je Kapitel, dann Abgleich mit den Lektionen |
 
 ## Geräte-Abgleich

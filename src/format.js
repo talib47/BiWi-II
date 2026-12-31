@@ -4,7 +4,7 @@
    - richText(): "- " Aufzählung, "1. " Schritte, "Begriff: Erklärung", "$ Formel", "| A | B" Gegenüberstellung */
 const nb=s=>String(s).replace(/(\d) (%|Prozent|Punkte|P\.|Tage|Minuten|SD|dB)(?![a-zäöüß])/g,"$1&nbsp;$2");
 const quietParens=s=>s.replace(/\(([^()]{2,})\)/g,(m,x)=>/^[A-Za-zÄÖÜäöüß„]/.test(x)&&/[A-Za-zÄÖÜäöüß]{3,}/.test(x)&&!/[=+−·<>\/]/.test(x)?`<span class="pz">(${x})</span>`:m);
-const inl=s=>quietParens(nb(String(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")));
+const inl=s=>quietParens(nb(nbx(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")));
 const fx=s=>nb(s);
 const TERM=/^([^:=⇒]{1,42}): (.+)$/;
 function cmp(rows){

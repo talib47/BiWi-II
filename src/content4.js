@@ -18,6 +18,7 @@ check:[
 {id:"2-2", t:"Das modale Modell (Atkinson & Shiffrin, 1968)", html:`
 <p>Das <b>Mehrkomponentenmodell</b> (modales Modell) von <b>Atkinson & Shiffrin (1968)</b> nimmt unterschiedliche Gedächtnissysteme an. Sie unterscheiden sich in</p>
 <ul><li>zeitlichen Constraints,</li><li>Kapazitäts-Constraints,</li><li>Vergessensmechanismen,</li><li>ihrer neuroanatomischen Basis.</li></ul>
+{{fig:speicher}}
 <table class="kvq"><tr><th>Speicher</th><th>Dauer</th><th>Vergessen</th></tr>
 <tr><td><b>Sensorischer Speicher</b> (visuell, auditiv, haptisch)</td><td>unter 1 Sekunde</td><td>Zerfall nicht beachteter Information</td></tr>
 <tr><td><b>Kurzzeitspeicher</b></td><td>mehrere Sekunden, aber verlängerbar durch <b>Rehearsal</b></td><td>Interferenz und Verdrängung durch neue Information</td></tr>
@@ -28,6 +29,7 @@ check:[
  {q:"Wie lange hält der Kurzzeitspeicher Information im modalen Modell?", o:["Unter einer Sekunde, dann zerfällt die Spur","Mehrere Sekunden, länger mit Rehearsal","Etwa 20 Minuten, solange die Aufmerksamkeit bleibt","Beliebig lange, auch ohne Rehearsal"], a:1, ex:"Ohne Wiederholung geht die Information nach Sekunden verloren. Rehearsal hält sie aktiv.", w:["Unter einer Sekunde gilt für den sensorischen Speicher.",null,"Ohne Rehearsal geht Information nach etwa 20 Sekunden verloren, nicht nach Minuten.","Beliebige Dauer gilt für das Langzeitgedächtnis."]}
 ]},
 {id:"2-3", t:"Gedächtnissysteme und semantisches Netzwerk", html:`
+{{fig:lzg}}
 <p>Heines Übersicht der Gedächtnissysteme:</p>
 <table class="kvq"><tr><th colspan="2">Langzeitgedächtnis</th></tr>
 <tr><td><b>deklarativ</b> (explizit)</td><td><b>episodisches Gedächtnis</b>: persönliche Erlebnisse<br><b>semantisches Gedächtnis</b>: Weltwissen, Sprache</td></tr>
@@ -39,6 +41,7 @@ check:[
 <li>Je mehr Eigenschaften zwei Konzepte teilen, desto mehr Verbindungen haben sie.</li>
 <li>Wird ein Konzept verarbeitet, wird es <b>aktiviert</b>. Die Aktivierung <b>breitet sich auf nahe liegende Knoten aus</b>.</li>
 <li>Die Aktivierung nimmt mit zunehmender <b>Entfernung</b> vom Zielknoten ab, und sie nimmt mit der <b>Zeit</b> ab.</li></ul>
+{{fig:netz}}
 <div class="merk"><b>So stand es in der Klausur WiSe 24/25</b><div class="mrows">
 <div><span class="ml"><span class="vd t">wahr</span></span><span>Spreading Activation: semantische Inhalte in einem nicht-hierarchischen Netzwerk</span></div>
 <div><span class="ml"><span class="vd f">falsch</span></span><span>„Das prozedurale Gedächtnis ist Teil des transienten Gedächtnisses.“<br><span class="small muted">Grund: Es gehört zum (non-deklarativen) Langzeitgedächtnis.</span></span></div>
@@ -70,6 +73,7 @@ check:[
 <tr><td>1. <b>kognitive Phase</b></td><td>Wissen ist explizit, oft verbal repräsentiert (Schemata); die Ausführung erfordert starke Aufmerksamkeit.</td></tr>
 <tr><td>2. <b>assoziative Phase</b></td><td>Durch wiederholtes Üben prägen sich zunehmend automatisierte Antwortmuster auf relevante Reize ein.</td></tr>
 <tr><td>3. <b>autonome Phase</b></td><td>Sehr genaue, schnelle Ausführung ohne Aufmerksamkeit.</td></tr></table>
+{{fig:nacht}}
 <p><b>Exkurs: Langzeitgedächtnis und Schlaf.</b> Schlaf ist unabdingbar für die <b>Konsolidierung</b> (Verfestigung) von LZG-Inhalten. Dabei werden dieselben Hirnareale aktiv wie bei der ersten Reizverarbeitung (Interaktion Hippocampus und Kortex). Schlafphasen wechseln zyklisch:</p>
 <ul><li><b>Non-REM-Schlaf</b> (slow-wave sleep, <b>SWS</b>, Stadien III und IV): stärker in der <b>ersten Schlafhälfte</b>, langsame EEG-Oszillationen. Befördert vor allem die Konsolidierung <b>deklarativer</b> Inhalte (Wortpaare).</li>
 <li><b>REM-Schlaf</b>: stärker in der <b>zweiten Schlafhälfte</b>, schnelle EEG-Oszillationen und Augenbewegungen. Befördert vor allem <b>nicht-deklarative</b> Inhalte (Mirror-Tracing).</li></ul>`,
@@ -101,6 +105,7 @@ check:[
 <ul><li><b>Annahme eines passiven Speichers:</b> Wie soll dann aktive Manipulation von Information beim Problemlösen gehen?</li>
 <li><b>Annahme eines unitären Speichers:</b> <b>Dual-Task-Studien</b> zeigen, dass bestimmte Aufgabentypen kaum interferieren.</li></ul>
 <p>Das <b>Arbeitsgedächtnis</b> (AG) nach <b>Baddeley & Hitch (1974)</b> ist ein <b>aktives</b> Verarbeitungssystem, das die für die aktuelle Aufgabe nötige Information temporär bereitstellt und <b>manipuliert</b>. Es besteht aus mindestens vier Subsystemen, die untereinander und mit dem LZG interagieren:</p>
+{{fig:ag}}
 <table class="kvq"><tr><th>Subsystem</th><th>Aufgabe</th></tr>
 <tr><td><b>phonologische Schleife</b></td><td>hält sprachbasierte Information aufrecht</td></tr>
 <tr><td><b>räumlich-visueller Notizblock</b></td><td>hält visuell-räumliche Information aufrecht</td></tr>
@@ -116,32 +121,32 @@ check:[
 ];
 
 CARDS[2]=[
- {id:"c2-01", f:"Gedächtnis (Definition)", b:"Das Fortbestehen aufgenommener Information über die Zeit, das deren Verfügbarmachung ermöglicht."},
- {id:"c2-02", f:"Strukturelle vs. prozedurale Sicht auf Gedächtnis", b:"Strukturell: Gedächtnis ist ein Ort, an dem Information aufbewahrt wird (räumliche Metaphern).\nProzedural: Gedächtnis sind die Prozesse, durch die Inhalte entstehen (dynamisch)."},
- {id:"c2-03", f:"Die drei zentralen Gedächtnisprozesse", b:"Enkodierung\nSpeicherung\nAbruf\nBeispiel: Vokabel lernen (Enkodierung), bis zum Test behalten (Speicherung), im Test einfallen lassen (Abruf)."},
- {id:"c2-04", f:"Vergessen (Definition)", b:"Verlust von zugreifbarer Information."},
- {id:"c2-05", f:"Modales Modell (Atkinson & Shiffrin, 1968): Worin unterscheiden sich die Speicher?", b:"zeitliche Constraints\nKapazitäts-Constraints\nVergessensmechanismen\nneuroanatomische Basis"},
- {id:"c2-06", f:"Die drei Speicher im modalen Modell mit Dauer", b:"Sensorischer Speicher: unter 1 Sekunde\nKurzzeitspeicher: mehrere Sekunden (aber Rehearsal)\nLangzeitgedächtnis: beliebige Dauer"},
- {id:"c2-07", f:"Deklaratives Langzeitgedächtnis", b:"Explizit, bewusst und berichtbar.\nEpisodisch: persönliche Erlebnisse\nSemantisch: Weltwissen, Sprache\nBeispiel: Episodisch: deine Einschulung. Semantisch: Berlin ist die Hauptstadt."},
- {id:"c2-08", f:"Non-deklaratives Langzeitgedächtnis", b:"Implizit, wirkt sich auf Verhalten aus, ohne zwangsläufig bewusst zu werden.\nProzedural (motorische Fertigkeiten), perzeptuelles Priming (PRS), klassische Konditionierung, non-assoziatives Lernen\nBeispiel: Fahrradfahren, ohne erklären zu können, wie genau es geht (prozedural)."},
- {id:"c2-09", f:"Transientes Gedächtnis", b:"Sensorische Register, Kurzzeit- und Arbeitsgedächtnis. Das prozedurale Gedächtnis gehört nicht dazu (Klausur 24/25)."},
- {id:"c2-10", f:"Spreading-Activation-Modell (Collins & Loftus, 1975)", b:"Aufbau: semantische Konzepte in einem nicht-hierarchischen Netzwerk\nVerbindungen: je mehr gemeinsame Eigenschaften, desto mehr\nAktivierung: breitet sich auf nahe Knoten aus, nimmt mit Entfernung und Zeit ab\nBeispiel: „Feuerwehr“ aktiviert „rot“ stark, über „rot“ schwächer auch „Rose“."},
- {id:"c2-11", f:"Episodisches Gedächtnis", b:"Was: Enkodierung, Speicherung und Abruf selbst erlebter, spezifischer Ereignisse\nInhalt: neben dem „was“ auch wann, wo und wie\nKontextgebunden: Quellengedächtnis"},
- {id:"c2-12", f:"Godden & Baddeley (1975)", b:"Abruf ist am besten, wenn Enkodierungs- und Abrufsituation ähnlich sind (Umgebung). Mentales Simulieren des Kontexts reicht häufig aus.\nBeispiel: In der Klausur hilft es, sich den Raum vorzustellen, in dem man gelernt hat."},
- {id:"c2-13", f:"Kontexteffekte des physischen Status", b:"Godwin et al. (1969): unter Alkohol Gelerntes wird unter Alkohol besser abgerufen (auch andere psychotrope Substanzen).\nMiles & Hardman (1998): gleicher kardiovaskulärer Status verbessert die Gedächtnisleistung."},
- {id:"c2-14", f:"Stimmungsabhängigkeit vs. Stimmungskongruenz", b:"Abhängigkeit (Eich et al., 1994): Abruf am besten bei gleicher Stimmung bei Enkodierung und Abruf.\nKongruenz: Bias, bei positiver bzw. negativer Stimmung vor allem positive bzw. negative Ereignisse zu erinnern (→ Depression).\nBeispiel: Wer niedergeschlagen ist, erinnert vor allem misslungene Klassenarbeiten (Kongruenz)."},
- {id:"c2-15", f:"Implizites Gedächtnis (Schacter, 1987)", b:"Was: Teil des Gedächtnisses, der Verhalten beeinflusst, ohne zwangsläufig bewusst zu werden\nGegenstück: explizites Gedächtnis mit bewussten, berichtbaren (deklarativen) Inhalten"},
- {id:"c2-16", f:"Prozedurales Gedächtnis", b:"Durch Übung erworbenes Wissen um automatisierte motorische Muster bzw. Handlungsabläufe wie Gehen, Sprechen, Jonglieren."},
- {id:"c2-17", f:"Drei Phasen des Erwerbs prozeduralen Wissens", b:"Kognitiv: explizit, oft verbal, starke Aufmerksamkeit nötig\nAssoziativ: durch Üben zunehmend automatisierte Antwortmuster\nAutonom: genau und schnell, ohne Aufmerksamkeit\nBeispiel: Tippen am PC: erst jede Taste suchen (kognitiv), dann flüssiger (assoziativ), schließlich blind (autonom)."},
- {id:"c2-18", f:"Schlaf und Konsolidierung: SWS vs. REM", b:"Früher, SWS-reicher Schlaf (Non-REM, Stadien III/IV, langsame EEG-Wellen): vor allem deklarative Inhalte.\nSpäter REM-Schlaf (schnelle EEG-Wellen, Augenbewegungen): vor allem nicht-deklarative Inhalte."},
- {id:"c2-19", f:"Sensorisches Gedächtnis: Eigenschaften", b:"streng modalitätsspezifisch\nsehr kurze Speicherdauer\nrelativ hohe Kapazität (z. B. > 7)\nunabhängig von Aufmerksamkeit/Bewusstsein\nVergessen durch Spurenzerfall"},
- {id:"c2-20", f:"Kurzzeitgedächtnis: Eigenschaften", b:"bewusste Verarbeitungsstufe, leicht zugreifbar\nVerlust nach etwa 20 Sekunden, außer bei Rehearsal\nKapazität 7 ± 2 Einheiten bei Ungeübten (Miller, 1956)\nChunking erlaubt größere Mengen"},
- {id:"c2-21", f:"Chunking", b:"Was: einfache Elemente zu größeren Einheiten (Stimuluskomplexen) bündeln\nVoraussetzung: Zugriff auf Vorwissen aus dem LZG (Klausur 24/25: wahr)\nBeispiel Lehrbuch: i-t-b-m-w → IT, BMW"},
- {id:"c2-22", f:"Vergessen im KZG: zwei Erklärungen", b:"Spurenverlust in Abhängigkeit von der Zeit (Peterson & Peterson, 1959).\nWahrscheinlicher: Interferenz zwischen Elementen im KZG (Waugh & Norman, 1965)."},
- {id:"c2-23", f:"Zwei Schwächen des modalen Modells (KZG)", b:"Annahme eines passiven Speichers: Wie geht aktive Manipulation beim Problemlösen?\nAnnahme eines unitären Speichers: Dual-Task-Studien zeigen, dass bestimmte Aufgabentypen kaum interferieren."},
- {id:"c2-24", f:"Arbeitsgedächtnis (Baddeley & Hitch, 1974)", b:"Was: aktives, multikomponentielles Verarbeitungssystem\nAufgabe: stellt die für die aktuelle Aufgabe nötige Information kurz bereit und manipuliert sie\nAbgrenzung: nicht nur ein passiver Kurzzeitspeicher\nBeispiel: Kopfrechnen 17 · 4: Zwischenergebnis halten und gleichzeitig weiterrechnen."},
- {id:"c2-25", f:"Die vier Subsysteme des Arbeitsgedächtnisses", b:"Phonologische Schleife: sprachbasierte Information\nRäumlich-visueller Notizblock: visuell-räumliche Information\nEpisodischer Puffer: multimodal, Binding\nZentrale Exekutive: überwacht, verteilt Ressourcen, lenkt Aufmerksamkeit\nBeispiel: Telefonnummer innerlich wiederholen (phonologische Schleife), Schulweg im Kopf abgehen (Notizblock)."},
- {id:"c2-26", f:"Zentrale Exekutive: wann ist sie gefragt?", b:"Vorbild: supervisory attentional system (Norman & Shallice, 1986)\nGefragt bei: nicht-automatisierten Handlungen\nund bei: Konflikten, wenn unerwünschte Tendenzen unterdrückt werden müssen"}
+ {id:"c2-01", f:"Was ist Gedächtnis?", b:"Das **Fortbestehen aufgenommener Information über die Zeit**, das deren **Verfügbarmachung** ermöglicht.\nBeispiel: Gestern gelesen, heute kannst du es erzählen."},
+ {id:"c2-02", f:"Strukturelle und prozedurale Sicht auf Gedächtnis", b:"Strukturell: Gedächtnis ist ein Ort, an dem Information aufbewahrt wird (räumliche Metaphern).\nProzedural: Gedächtnis sind die Prozesse, durch die Inhalte entstehen (dynamisch).\nBeispiel: „In der Schublade ablegen“ (strukturell), „jedes Mal neu zusammensetzen“ (prozedural)."},
+ {id:"c2-03", f:"Die drei zentralen Gedächtnisprozesse", b:"1. Enkodierung\n2. Speicherung\n3. Abruf\nBeispiel: Vokabel lernen (Enkodierung), bis zum Test behalten (Speicherung), im Test einfallen lassen (Abruf)."},
+ {id:"c2-04", f:"Was ist Vergessen?", b:"Der **Verlust von zugreifbarer Information**.\nBeispiel: Der Name liegt dir auf der Zunge, kommt aber nicht."},
+ {id:"c2-05", f:"Modales Modell (Atkinson & Shiffrin, 1968): Worin unterscheiden sich die Speicher? Vier Punkte", b:"1. zeitliche Constraints\n2. Kapazitäts-Constraints\n3. Vergessensmechanismen\n4. neuroanatomische Basis"},
+ {id:"c2-06", f:"Die drei Speicher im modalen Modell mit Dauer", b:"1. Sensorischer Speicher: unter 1 Sekunde\n2. Kurzzeitspeicher: mehrere Sekunden (aber Rehearsal)\n3. Langzeitgedächtnis: beliebige Dauer"},
+ {id:"c2-07", f:"Deklaratives Langzeitgedächtnis: Was gehört dazu?", b:"Episodisch: persönliche Erlebnisse\nSemantisch: Weltwissen, Sprache\nBeispiel: deine Einschulung (episodisch), Berlin ist die Hauptstadt (semantisch).\nMerke: Deklarativ heißt explizit, bewusst und berichtbar."},
+ {id:"c2-08", f:"Non-deklaratives Langzeitgedächtnis: Welche vier Formen?", b:"1. Prozedural: motorische Fertigkeiten\n2. Perzeptuelles Priming (PRS)\n3. Klassische Konditionierung\n4. Non-assoziatives Lernen\nBeispiel: Fahrradfahren, ohne erklären zu können, wie genau es geht (prozedural).\nMerke: Es ist implizit und wirkt sich auf Verhalten aus, ohne zwangsläufig bewusst zu werden."},
+ {id:"c2-09", f:"Was gehört zum transienten Gedächtnis?", b:"**Sensorische Register, Kurzzeit- und Arbeitsgedächtnis.** Das prozedurale Gedächtnis gehört **nicht** dazu (Klausur 24/25).\nBeispiel: Eine Telefonnummer, die du nur bis zum Wählen behältst."},
+ {id:"c2-10", f:"Was besagt das Spreading-Activation-Modell? (Collins & Loftus, 1975)", b:"Semantische Konzepte bilden ein **nicht-hierarchisches Netzwerk**. Je mehr **gemeinsame Eigenschaften**, desto mehr Verbindungen. Die Aktivierung **breitet sich auf nahe Knoten aus** und nimmt mit Entfernung und Zeit ab.\nBeispiel: „Feuerwehr“ aktiviert „rot“ stark, über „rot“ schwächer auch „Rose“."},
+ {id:"c2-11", f:"Was ist das episodische Gedächtnis?", b:"Enkodierung, Speicherung und Abruf **selbst erlebter, spezifischer Ereignisse**, neben dem „was“ auch **wann, wo und wie**. Es ist kontextgebunden (Quellengedächtnis).\nBeispiel: dein erster Tag als Lehrer, mit Raum, Wetter und Aufregung."},
+ {id:"c2-12", f:"Was zeigten Godden & Baddeley (1975)?", b:"Der Abruf ist am besten, wenn **Enkodierungs- und Abrufsituation ähnlich** sind (Umgebung). Mentales Simulieren des Kontexts reicht häufig aus.\nBeispiel: In der Klausur hilft es, sich den Raum vorzustellen, in dem man gelernt hat."},
+ {id:"c2-13", f:"Kontexteffekte des physischen Status: zwei Studien", b:"Godwin et al. (1969): Unter Alkohol Gelerntes wird unter Alkohol besser abgerufen (auch andere psychotrope Substanzen).\nMiles & Hardman (1998): Gleicher kardiovaskulärer Status verbessert die Gedächtnisleistung."},
+ {id:"c2-14", f:"Stimmungsabhängigkeit und Stimmungskongruenz", b:"Abhängigkeit (Eich et al., 1994): Der Abruf ist am besten bei gleicher Stimmung bei Enkodierung und Abruf.\nKongruenz: Bias, bei positiver bzw. negativer Stimmung vor allem positive bzw. negative Ereignisse zu erinnern (→ Depression).\nBeispiel: Wer niedergeschlagen ist, erinnert vor allem misslungene Klassenarbeiten (Kongruenz)."},
+ {id:"c2-15", f:"Implizites und explizites Gedächtnis (Schacter, 1987)", b:"Implizit: beeinflusst Verhalten, ohne zwangsläufig bewusst zu werden\nExplizit: bewusste, berichtbare (deklarative) Inhalte\nBeispiel: blind tippen (implizit), sagen können, wo das Q liegt (explizit)."},
+ {id:"c2-16", f:"Was ist das prozedurale Gedächtnis?", b:"Durch **Übung erworbenes Wissen** um **automatisierte motorische Muster** bzw. Handlungsabläufe.\nBeispiel: Gehen, Sprechen, Jonglieren."},
+ {id:"c2-17", f:"Drei Phasen des Erwerbs prozeduralen Wissens", b:"1. Kognitiv: explizit, oft verbal, starke Aufmerksamkeit nötig\n2. Assoziativ: durch Üben zunehmend automatisierte Antwortmuster\n3. Autonom: genau und schnell, ohne Aufmerksamkeit\nBeispiel: Tippen am PC: erst jede Taste suchen (kognitiv), dann flüssiger (assoziativ), schließlich blind (autonom)."},
+ {id:"c2-18", f:"Schlaf und Konsolidierung: SWS und REM", b:"SWS: früher Schlaf (Non-REM, Stadien III/IV, langsame EEG-Wellen), vor allem deklarative Inhalte\nREM: später Schlaf (schnelle EEG-Wellen, Augenbewegungen), vor allem nicht-deklarative Inhalte\nBeispiel: Vokabeln festigen sich eher am Anfang der Nacht (SWS), ein Klavierstück eher gegen Morgen (REM)."},
+ {id:"c2-19", f:"Fünf Eigenschaften des sensorischen Gedächtnisses", b:"1. streng modalitätsspezifisch\n2. sehr kurze Speicherdauer\n3. relativ hohe Kapazität (z. B. > 7)\n4. unabhängig von Aufmerksamkeit/Bewusstsein\n5. Vergessen durch Spurenzerfall"},
+ {id:"c2-20", f:"Vier Eigenschaften des Kurzzeitgedächtnisses", b:"1. Bewusste Verarbeitungsstufe, leicht zugreifbar\n2. Verlust nach etwa 20 Sekunden, außer bei Rehearsal\n3. Kapazität 7 ± 2 Einheiten bei Ungeübten (Miller, 1956)\n4. Chunking erlaubt größere Mengen"},
+ {id:"c2-21", f:"Was ist Chunking?", b:"Einfache Elemente zu **größeren Einheiten (Stimuluskomplexen)** bündeln. Voraussetzung ist der **Zugriff auf Vorwissen aus dem LZG** (Klausur 24/25: wahr).\nBeispiel Lehrbuch: i-t-b-m-w → IT, BMW"},
+ {id:"c2-22", f:"Vergessen im KZG: zwei Erklärungen", b:"Spurenverlust: abhängig von der Zeit (Peterson & Peterson, 1959)\nInterferenz: Elemente im KZG stören sich (Waugh & Norman, 1965). Das ist wahrscheinlicher."},
+ {id:"c2-23", f:"Zwei Schwächen des modalen Modells (KZG)", b:"Passiver Speicher: Wie geht dann aktive Manipulation beim Problemlösen?\nUnitärer Speicher: Dual-Task-Studien zeigen, dass bestimmte Aufgabentypen kaum interferieren."},
+ {id:"c2-24", f:"Was ist das Arbeitsgedächtnis? (Baddeley & Hitch, 1974)", b:"Ein **aktives, multikomponentielles Verarbeitungssystem**: Es stellt die für die aktuelle Aufgabe nötige Information **kurz bereit und manipuliert** sie. Es ist nicht nur ein passiver Kurzzeitspeicher.\nBeispiel: Kopfrechnen 17 · 4: Zwischenergebnis halten und gleichzeitig weiterrechnen."},
+ {id:"c2-25", f:"Die vier Subsysteme des Arbeitsgedächtnisses", b:"1. Phonologische Schleife: sprachbasierte Information\n2. Räumlich-visueller Notizblock: visuell-räumliche Information\n3. Episodischer Puffer: multimodal, Binding\n4. Zentrale Exekutive: überwacht, verteilt Ressourcen, lenkt Aufmerksamkeit\nBeispiel: Telefonnummer innerlich wiederholen (phonologische Schleife), Schulweg im Kopf abgehen (Notizblock)."},
+ {id:"c2-26", f:"Wann ist die zentrale Exekutive gefragt?", b:"Bei **nicht-automatisierten Handlungen** und bei **Konflikten**, wenn unerwünschte Tendenzen unterdrückt werden müssen. Vorbild ist das supervisory attentional system (Norman & Shallice, 1986).\nBeispiel: Du willst zur neuen Schule fahren und musst dir verkneifen, wie immer links abzubiegen."}
 ];
 Object.assign(CARD_INFO,{
  "c2-03":"Enkodierung: Information in eine speicherbare Form bringen (englisch encoding).",
@@ -215,6 +220,7 @@ check:[
 <tr><td><b>retroaktive Interferenz</b></td><td><b>Neu</b> erworbene Information stört den Abruf <b>früher</b> erworbener Inhalte.</td></tr>
 <tr><td><b>proaktive Interferenz</b></td><td><b>Früher</b> erworbene Information stört den Abruf <b>später</b> erworbener Inhalte.</td></tr>
 <tr><td><b>abrufinduziertes Vergessen</b></td><td>Der Abruf bestimmter Teilinformationen behindert einen späteren Abruf anderer Informationsteile.</td></tr></table>
+{{fig:interferenz}}
 <div class="merk"><b>Eselsbrücke</b><div class="mrows">
 <div><span class="ml">retro</span><span>„zurück“: Das Neue wirkt zurück auf das Alte.</span></div>
 <div><span class="ml">pro</span><span>„vorwärts“: Das Alte wirkt nach vorn auf das Neue.</span></div></div></div>
@@ -229,22 +235,22 @@ check:[
 ];
 
 CARDS[3]=[
- {id:"c3-01", f:"Enkodierung", b:"Prozess des Abspeicherns von Information, noch während der Stimulus präsent ist."},
- {id:"c3-02", f:"Vier Faktoren für die Qualität der Enkodierung", b:"Verarbeitungstiefe (levels of processing, deep/shallow encoding)\nPassung der Enkodierungs- und Abrufprozesse\nVorwissen\nLernrate"},
- {id:"c3-03", f:"Verarbeitungstiefe", b:"Regel: je tiefer (z. B. semantisch) bei der Enkodierung verarbeitet, desto besser behalten\nFalle: „desto schwieriger der Abruf“ war 24/25 falsch\nBeispiel: Wer über die Bedeutung eines Fachbegriffs nachdenkt, behält ihn besser als wer nur das Schriftbild abschreibt."},
- {id:"c3-04", f:"Gedächtnis als konstruktiver Prozess", b:"Kern: Gedächtnisinhalte sind keine objektiven Abbildungen (Augenzeugenberichte!)\nBei der Enkodierung: Schemata und Skripte lenken Selektion, Abstraktion, Interpretation, Integration\nBeim Abruf: Rekonstruktion\nBeispiel: Zwei Schüler schildern denselben Streit ganz unterschiedlich, und beide sind überzeugt."},
- {id:"c3-05", f:"Schemata und Skripte", b:"Gelernte Muster von Ereignisabfolgen, die als „Situationsmodelle“ Enkodierung und Abruf lenken.\nBeispiel: Skript „Restaurantbesuch“: Platz nehmen, bestellen, essen, zahlen. Fehlt ein Schritt in einer Geschichte, wird er oft dazu erinnert."},
- {id:"c3-06", f:"Behaltensleistung: permastore", b:"Verlauf: Abfall in den ersten 2–3 Jahren, danach bleibt semantisches Gedächtnis relativ stabil\nAbruf: wirkt konservierend\nAber: ggf. wird das zuletzt Erinnerte erinnert, nicht das Original"},
- {id:"c3-07", f:"Abruf und retrieval cue", b:"Beim Abruf wird ein Gedächtnisinhalt nach einem Schlüsselreiz reproduziert, z. B. „agua“ nach dem Cue „water“."},
- {id:"c3-08", f:"Vier Faktoren des Abrufs (erste Folie)", b:"Aufmerksamkeitslenkung (unbeachteter Cue senkt den Erfolg)\nCue-Relevanz (Ähnlichkeit von Enkodierung und Abruf)\nassoziative Stärke von Cue und Target\nAnzahl der Cues (Kombinationen wirken besser)"},
- {id:"c3-09", f:"Drei weitere Faktoren des Abrufs", b:"Stärke der Gedächtnisspur\nAbrufstrategie (ähnlich der Enkodierungsstrategie)\nmentaler Modus (aktiviertes Schema lenkt auf relevante Cues)"},
- {id:"c3-10", f:"Drei Ursachen inzidentellen Vergessens", b:"Spurenzerfall (unklar, ob es ihn gibt)\nKontextfluktuation (Abruf-Cues gehen verloren)\nInterferenz (ähnliche Information stört den Abruf)"},
- {id:"c3-11", f:"Spurenzerfall im LZG", b:"Graduelles Abschwächen der Gedächtnisspur. Unklar, ob es existiert, weil es nicht zu untersuchen ist: Abruf führt zu Konsolidierung."},
- {id:"c3-12", f:"Kontextfluktuation", b:"Verlust von Abruf-Cues durch Veränderung des Kontextes. Bedingt Vergessen (Klausur 24/25: wahr).\nBeispiel: In den Ferien Gelerntes fällt im Klassenraum schwerer ein, weil die Abruf-Cues von damals fehlen."},
- {id:"c3-13", f:"Cue-Competition und Cue-Overload-Prinzip", b:"Cue-Competition: Ein Cue ist mit mehr als einer Spur verknüpft, die Inhalte blockieren sich.\nCue-Overload: Die Abrufleistung sinkt systematisch mit der Anzahl der Einheiten an einem Cue.\nBeispiel: Cue-Overload: Je mehr Vokabeln unter „Kapitel 3“ abgelegt sind, desto schlechter findest du eine einzelne."},
- {id:"c3-14", f:"Retroaktive Interferenz", b:"Neu erworbene Information stört den Abruf früher erworbener Inhalte.\nBeispiel: Nach dem Lernen der neuen Handynummer fällt dir die alte nicht mehr ein."},
- {id:"c3-15", f:"Proaktive Interferenz", b:"Früher erworbene Information stört den Abruf später erworbener Inhalte (Klausur 24/25: wahr).\nBeispiel: Die alte Handynummer drängt sich auf, wenn du die neue nennen willst."},
- {id:"c3-16", f:"Abrufinduziertes Vergessen", b:"Der Abruf bestimmter Teilinformationen behindert einen späteren Abruf anderer Informationsteile.\nBeispiel: Wer vor der Klausur nur einige Themen abfragt, erinnert verwandte, nicht geübte Themen danach schlechter."}
+ {id:"c3-01", f:"Was ist Enkodierung?", b:"Der Prozess des **Abspeicherns von Information**, noch **während der Stimulus präsent** ist.\nBeispiel: Du hörst einen Namen und verknüpfst ihn sofort mit dem Gesicht."},
+ {id:"c3-02", f:"Vier Faktoren für die Qualität der Enkodierung", b:"1. Verarbeitungstiefe (levels of processing, deep/shallow encoding)\n2. Passung der Enkodierungs- und Abrufprozesse\n3. Vorwissen\n4. Lernrate"},
+ {id:"c3-03", f:"Was besagt die Verarbeitungstiefe?", b:"Je **tiefer (z. B. semantisch)** bei der Enkodierung verarbeitet wird, desto **besser wird behalten**.\nBeispiel: Wer über die Bedeutung eines Fachbegriffs nachdenkt, behält ihn besser als wer nur das Schriftbild abschreibt.\nMerke: Falle in der Klausur 24/25: „desto schwieriger der Abruf“ war falsch."},
+ {id:"c3-04", f:"Warum gilt Gedächtnis als konstruktiver Prozess?", b:"Gedächtnisinhalte sind **keine objektiven Abbildungen** (Augenzeugenberichte!). Bei der **Enkodierung** lenken Schemata und Skripte Selektion, Abstraktion, Interpretation und Integration, beim **Abruf** wird **rekonstruiert**.\nBeispiel: Zwei Schüler schildern denselben Streit ganz unterschiedlich, und beide sind überzeugt."},
+ {id:"c3-05", f:"Was sind Schemata und Skripte?", b:"**Gelernte Muster von Ereignisabfolgen**, die als „Situationsmodelle“ **Enkodierung und Abruf lenken**.\nBeispiel: Skript „Restaurantbesuch“: Platz nehmen, bestellen, essen, zahlen. Fehlt ein Schritt in einer Geschichte, wird er oft dazu erinnert."},
+ {id:"c3-06", f:"Was heißt „permastore“?", b:"Die Behaltensleistung **fällt in den ersten 2–3 Jahren**, danach bleibt das semantische Gedächtnis **relativ stabil**. Abruf wirkt **konservierend**, aber ggf. wird das zuletzt Erinnerte erinnert, nicht das Original.\nBeispiel: Schulenglisch: vieles ist nach drei Jahren weg, der Rest hält jahrzehntelang."},
+ {id:"c3-07", f:"Was ist ein retrieval cue?", b:"Ein **Schlüsselreiz**, nach dem beim **Abruf** ein Gedächtnisinhalt **reproduziert** wird.\nBeispiel: „agua“ nach dem Cue „water“."},
+ {id:"c3-08", f:"Vier Faktoren des Abrufs (erste Folie)", b:"1. Aufmerksamkeitslenkung: unbeachteter Cue senkt den Erfolg\n2. Cue-Relevanz: Ähnlichkeit von Enkodierung und Abruf\n3. Assoziative Stärke von Cue und Target\n4. Anzahl der Cues: Kombinationen wirken besser"},
+ {id:"c3-09", f:"Drei weitere Faktoren des Abrufs", b:"1. Stärke der Gedächtnisspur\n2. Abrufstrategie: ähnlich der Enkodierungsstrategie\n3. Mentaler Modus: aktiviertes Schema lenkt auf relevante Cues"},
+ {id:"c3-10", f:"Drei Ursachen inzidentellen Vergessens", b:"1. Spurenzerfall: unklar, ob es ihn gibt\n2. Kontextfluktuation: Abruf-Cues gehen verloren\n3. Interferenz: ähnliche Information stört den Abruf"},
+ {id:"c3-11", f:"Was ist Spurenzerfall im LZG, und warum ist er unklar?", b:"Ein **graduelles Abschwächen der Gedächtnisspur**. Ob es ihn gibt, ist unklar, weil er **nicht zu untersuchen** ist: **Abruf führt zu Konsolidierung**.\nBeispiel: Sobald du prüfst, ob die Vokabel noch da ist, frischst du sie auf."},
+ {id:"c3-12", f:"Was ist Kontextfluktuation?", b:"Der **Verlust von Abruf-Cues** durch **Veränderung des Kontextes**. Sie bedingt Vergessen (Klausur 24/25: wahr).\nBeispiel: In den Ferien Gelerntes fällt im Klassenraum schwerer ein, weil die Abruf-Cues von damals fehlen."},
+ {id:"c3-13", f:"Cue-Competition und Cue-Overload-Prinzip", b:"Cue-Competition: Ein Cue ist mit mehr als einer Spur verknüpft, die Inhalte blockieren sich.\nCue-Overload: Die Abrufleistung sinkt systematisch mit der Anzahl der Einheiten an einem Cue.\nBeispiel: Je mehr Vokabeln unter „Kapitel 3“ abgelegt sind, desto schlechter findest du eine einzelne (Cue-Overload)."},
+ {id:"c3-14", f:"Was ist retroaktive Interferenz?", b:"**Neu** erworbene Information stört den Abruf **früher** erworbener Inhalte.\nBeispiel: Nach dem Lernen der neuen Handynummer fällt dir die alte nicht mehr ein."},
+ {id:"c3-15", f:"Was ist proaktive Interferenz?", b:"**Früher** erworbene Information stört den Abruf **später** erworbener Inhalte (Klausur 24/25: wahr).\nBeispiel: Die alte Handynummer drängt sich auf, wenn du die neue nennen willst."},
+ {id:"c3-16", f:"Was ist abrufinduziertes Vergessen?", b:"Der **Abruf bestimmter Teilinformationen** behindert einen **späteren Abruf anderer** Informationsteile.\nBeispiel: Wer vor der Klausur nur einige Themen abfragt, erinnert verwandte, nicht geübte Themen danach schlechter."}
 ];
 Object.assign(CARD_INFO,{
  "c3-02":"Ergänzung (nicht auf der Folie): Der Ansatz „levels of processing“ geht auf Craik & Lockhart (1972) zurück.",

@@ -17,6 +17,7 @@ LESSONS[10]=[
 <table class="kvq"><tr><th>vorher</th><td>NS (Ton) → keine Reaktion · US (Futter) → UR (Speichelfluss)</td></tr>
 <tr><th>Lernen</th><td>NS (Ton) + US (Futter) → UR (Speichelfluss), mehrfach</td></tr>
 <tr><th>nachher</th><td>CS (Ton) → CR (Speichelfluss)</td></tr></table>
+{{fig:pawlow}}
 <p><b>Zwei Typen:</b></p>
 <table class="kvq"><tr><th>Fall</th><th>Typ</th><th>US</th><th>UR</th><th>NS/CS</th><th>CR</th></tr>
 <tr><td>Pawlows Hunde</td><td><b>appetitiv</b></td><td>Futter</td><td>Speichelfluss</td><td>Metronom</td><td>Speichelfluss</td></tr>
@@ -56,6 +57,7 @@ check:[
 <tr><th>danach</th><td>CS (Ton) → CR (Speichelfluss)</td></tr>
 <tr><th>zweite Ordnung</th><td>Licht wird mit dem Ton gekoppelt, ganz ohne Futter. Danach: CS (Licht) → CR (Speichelfluss)</td></tr></table>
 <p><b>Warum relevant für uns?</b> So erklärt Heine z. B. <b>Matheangst</b>:</p>
+{{fig:matheangst}}
 <table class="kvq"><tr><th>Schritt 1</th><td>NS (Lehrer) + US (Tadel) → UR (Angstreaktion). Danach: CS (Lehrer) → CR (Angstreaktion)</td></tr>
 <tr><th>Schritt 2</th><td>NS („Zahlen“) + CS (Lehrer) → CR (Angstreaktion). Danach: CS („Zahlen“) → CR (Angstreaktion)</td></tr></table>
 <div class="merk"><b>Merksatz</b>Die Zahlen selbst wurden nie getadelt. Sie lösen Angst aus, weil sie mit dem Lehrer gekoppelt waren, der seinerseits mit Tadel gekoppelt war. Genauso lassen sich Prüfungs- und Schulangst erklären.</div>`,
@@ -66,20 +68,20 @@ check:[
 ];
 
 CARDS[10]=[
- {id:"ckk-01", f:"Klassische Konditionierung (Definition)", b:"Vorher: ein neutraler Reiz (NS) löst die antizipatorische Reaktion nicht aus\nKopplung: mit einem Reiz, der sie unbedingt auslöst (US)\nNachher: der frühere NS ist ein CS und löst die Reaktion aus (CR)"},
- {id:"ckk-02", f:"US, UR, NS, CS, CR", b:"US: unkonditionierter Reiz\nUR: unkonditionierte, reflexartige Reaktion\nNS: neutraler Reiz\nCS: konditionierter Reiz\nCR: konditionierte Reaktion"},
- {id:"ckk-03", f:"Schema des Erwerbs (Pawlow)", b:"Vorher: Ton (NS) → keine Reaktion; Futter (US) → Speichelfluss (UR)\nLernen: Ton + Futter → Speichelfluss\nNachher: Ton (CS) → Speichelfluss (CR)"},
- {id:"ckk-04", f:"Appetitive vs. aversive Konditionierung", b:"Appetitiv: Pawlows Hunde, US Futter, UR/CR Speichelfluss, CS Metronom.\nAversiv: „Little Albert“, US lauter Ton, UR Schreckreaktion, CS Ratte, CR Angstreaktion."},
- {id:"ckk-05", f:"„Little Albert“ (Watson & Rayner)", b:"Beispiel für Furchtkonditionierung bzw. „Conditioned Emotional Response“ (CER): Eine Ratte (NS) wird mit einem lauten Ton (US) gekoppelt und löst danach Angst aus (CR)."},
- {id:"ckk-06", f:"Klassische Konditionierung: nur Verstärkung von Verhalten?", b:"Nein, auch Unterdrückung: Ton (CS) kündigt Schock (US) an und löst danach Freezing aus.\nStandard: zeitlich verzögerte Darbietung des US, der CS ist prädiktiv."},
- {id:"ckk-07", f:"Extinktion (klassische Konditionierung)", b:"Wie: CS (Glocke) wiederholt ohne US (Futter) darbieten\nFolge: CR schwächt sich ganz oder teilweise ab\nAber: etablierte CRs sind sehr stabil\nBeispiel: Der Lehrer (CS) tadelt nicht mehr, die Angst vor ihm lässt allmählich nach."},
- {id:"ckk-08", f:"Spontanerholung (klassische Konditionierung)", b:"Das Wiederaufflackern einer gelöschten CR auf den CS nach einer Ruhephase.\nBeispiel: Nach den Sommerferien ist die schon gelöschte Angst vor dem Lehrer kurz wieder da."},
- {id:"ckk-09", f:"Generalisierung und Generalisierungsgradient", b:"Generalisierung: die CR folgt auch auf Reize, die dem CS ähneln\nGradient: je ähnlicher dem CS, desto stärker die CR\nBeispiel: CS 1000 Hz, schwächere CR auf 900 oder 1100 Hz."},
- {id:"ckk-10", f:"Diskriminierungstraining", b:"Ziel: die CR auf den CS fokussieren. Basis: konditionierte Inhibition, d. h. ein CS2 sagt das Ausbleiben des US vorher."},
- {id:"ckk-11", f:"Drei Parameter der Konditionierungsstärke nach Pawlow", b:"Kontiguität (zeitliche Nähe der Reize, vor allem)\nIntensität des US (bestimmt Intensität der CR)\nHäufigkeit des gemeinsamen Auftretens (Ausnahme: erlernte Geschmacksaversion)"},
- {id:"ckk-12", f:"Kontingenz nach Rescorla", b:"Wahrscheinlichkeit des US bei Anwesenheit des CS im Verhältnis zur Wahrscheinlichkeit des US ohne CS. Frage: Ist der CS ein zuverlässiger Prädiktor?\nBeispiel: Kommt der Schock ohne Ton genauso oft wie mit Ton, sagt der Ton nichts vorher, es wird kaum gelernt."},
- {id:"ckk-13", f:"Konditionierung zweiter Ordnung", b:"Was: ein neutraler dritter Reiz wird mit einem CS gekoppelt und wird selbst zum (abgeschwächten) CS\nBesonders: Lernen ohne US\nBeispiel: Licht wird mit dem Ton gekoppelt."},
- {id:"ckk-14", f:"Matheangst als klassische Konditionierung", b:"Schritt 1: Lehrer (NS) + Tadel (US) → Angst (UR); danach Lehrer (CS) → Angst (CR).\nSchritt 2: „Zahlen“ (NS) + Lehrer (CS) → Angst; danach „Zahlen“ (CS) → Angst (CR). Konditionierung zweiter Ordnung."}
+ {id:"ckk-01", f:"Was ist klassische Konditionierung?", b:"Ein **neutraler Reiz (NS)**, der die antizipatorische Reaktion nicht auslöst, wird mit einem Reiz **gekoppelt**, der sie unbedingt auslöst (**US**). Danach ist der frühere NS ein **CS** und löst die Reaktion aus (**CR**).\nBeispiel: Beim Zahnarzt tut das Bohren weh. Bald reicht das Geräusch des Bohrers, und du verkrampfst."},
+ {id:"ckk-02", f:"Wofür stehen US, UR, NS, CS und CR?", b:"1. US: unkonditionierter Reiz\n2. UR: unkonditionierte, reflexartige Reaktion\n3. NS: neutraler Reiz\n4. CS: konditionierter Reiz\n5. CR: konditionierte Reaktion"},
+ {id:"ckk-03", f:"Pawlow: Wie läuft der Erwerb ab?", b:"1. Vorher: Ton (NS) → keine Reaktion; Futter (US) → Speichelfluss (UR)\n2. Lernen: Ton + Futter → Speichelfluss\n3. Nachher: Ton (CS) → Speichelfluss (CR)"},
+ {id:"ckk-04", f:"Appetitive und aversive Konditionierung", b:"Appetitiv: Pawlows Hunde. US Futter, UR/CR Speichelfluss, CS Metronom.\nAversiv: „Little Albert“. US lauter Ton, UR Schreckreaktion, CS Ratte, CR Angstreaktion."},
+ {id:"ckk-05", f:"Wofür steht „Little Albert“ (Watson & Rayner)?", b:"Für **Furchtkonditionierung** bzw. „Conditioned Emotional Response“ (CER): Eine **Ratte (NS)** wird mit einem **lauten Ton (US)** gekoppelt und löst danach **Angst (CR)** aus."},
+ {id:"ckk-06", f:"Klassische Konditionierung: nur Verstärkung von Verhalten?", b:"**Nein, auch Unterdrückung.** Der Ton (CS) kündigt den Schock (US) an und löst danach Freezing aus.\nMerke: Standard ist die zeitlich verzögerte Darbietung des US, so ist der CS prädiktiv."},
+ {id:"ckk-07", f:"Was ist Extinktion bei der klassischen Konditionierung?", b:"Der **CS wird wiederholt ohne US** dargeboten (Glocke ohne Futter), die **CR schwächt sich ganz oder teilweise ab**. Etablierte CRs sind aber sehr stabil.\nBeispiel: Der Lehrer (CS) tadelt nicht mehr, die Angst vor ihm lässt allmählich nach."},
+ {id:"ckk-08", f:"Was ist Spontanerholung bei der klassischen Konditionierung?", b:"Das **Wiederaufflackern einer gelöschten CR** auf den CS **nach einer Ruhephase**.\nBeispiel: Nach den Sommerferien ist die schon gelöschte Angst vor dem Lehrer kurz wieder da."},
+ {id:"ckk-09", f:"Generalisierung und Generalisierungsgradient", b:"Generalisierung: Die CR folgt auch auf Reize, die dem CS ähneln.\nGradient: Je ähnlicher dem CS, desto stärker die CR.\nBeispiel: CS 1000 Hz, schwächere CR auf 900 oder 1100 Hz."},
+ {id:"ckk-10", f:"Was ist Diskriminierungstraining?", b:"Es soll die **CR auf den CS fokussieren**. Basis ist die **konditionierte Inhibition**: Ein CS2 sagt das **Ausbleiben des US** vorher.\nBeispiel: Beim hohen Ton gibt es Futter, beim tiefen nie. Bald speichelt der Hund nur noch beim hohen."},
+ {id:"ckk-11", f:"Drei Parameter der Konditionierungsstärke nach Pawlow", b:"1. Kontiguität: zeitliche Nähe der Reize, vor allem\n2. Intensität des US: bestimmt die Intensität der CR\n3. Häufigkeit des gemeinsamen Auftretens (Ausnahme: erlernte Geschmacksaversion)"},
+ {id:"ckk-12", f:"Was meint Kontingenz nach Rescorla?", b:"Wie **wahrscheinlich ist der US mit CS**, verglichen mit der Wahrscheinlichkeit des **US ohne CS**? Entscheidend ist also: Ist der CS ein **zuverlässiger Prädiktor**?\nBeispiel: Kommt der Schock ohne Ton genauso oft wie mit Ton, sagt der Ton nichts vorher, es wird kaum gelernt."},
+ {id:"ckk-13", f:"Was ist Konditionierung zweiter Ordnung?", b:"Ein **neutraler dritter Reiz** wird **mit einem CS gekoppelt** und wird selbst zum (abgeschwächten) CS. Besonders daran: Lernen **ohne US**.\nBeispiel: Licht wird mit dem Ton gekoppelt."},
+ {id:"ckk-14", f:"Wie entsteht Matheangst durch klassische Konditionierung?", b:"1. Lehrer (NS) + Tadel (US) → Angst (UR). Danach: Lehrer (CS) → Angst (CR).\n2. „Zahlen“ (NS) + Lehrer (CS) → Angst. Danach: „Zahlen“ (CS) → Angst (CR).\nMerke: Schritt 2 ist Konditionierung zweiter Ordnung."}
 ];
 Object.assign(CARD_INFO,{
  "ckk-01":"Antizipatorisch: vorwegnehmend, die Reaktion bereitet auf den kommenden US vor.",

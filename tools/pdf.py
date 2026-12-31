@@ -28,6 +28,11 @@ body{background:#fff!important;color:#1b1820;margin:0;padding:0;max-width:none;f
 .ergbox{background:#fff!important;border:1pt dashed #a07a2c!important;border-radius:6pt!important}
 .merk,.litbox,.ergbox,.bsp,tr,svg,.eq{break-inside:avoid}
 table{font-size:10pt!important;break-inside:avoid} .lesson p:has(+ul),.lesson p:has(+ol),.lesson p:has(+table){break-after:avoid} thead{display:table-header-group}
+.lesson h3,.abschn .dh{break-after:avoid} .fg{break-inside:avoid;margin:10pt auto!important;padding:0!important;max-width:118mm} .fg svg{display:block;width:100%;max-height:none!important} .fgt{display:none!important}
+.tief{border:0!important;border-left:1.5pt solid #d9cdd0!important;padding:0 0 0 10pt!important;margin:9pt 0!important} .tief>summary{list-style:none;padding:0 0 3pt!important;min-height:0!important;font-weight:600} .tief .ta{display:none!important} .tief>div{padding:0!important}
+.lesson *{-webkit-hyphens:manual!important;hyphens:manual!important} .kvq td,.kvq th{overflow-wrap:break-word!important}
+.lesson ol{margin:4pt 0 8pt}
+.ergbox>b:first-child,.litbox>b:first-child{display:block;margin-bottom:3pt}
 svg.fig{display:block;max-width:115mm;margin:8pt auto;background:#fff;border-color:#ddd}
 '''
 PCSS='''

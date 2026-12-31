@@ -15,7 +15,7 @@ LESSONS[4]=[
 <li><b>Parasympathische Prozesse</b> laufen gegenläufig und stellen das <b>Äquilibrium</b> (Gleichgewicht) her.</li></ul>
 <p><b>Stimmungen</b> sind davon abzugrenzen. Sie sind weniger spezifisch, weniger intensiv, zeitlich eher ausgedehnt und vor allem <b>weniger reaktiv</b>.</p>
 <div class="merk"><b>Merksatz</b>Emotion: Reaktion auf etwas Bestimmtes, stark und kurz. Stimmung: Hintergrund ohne klaren Auslöser, schwächer und länger.</div>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> Im <b>INVO-Modell</b> (Hasselhorn & Gold, 2013) kreist Heine diesmal das Rad <b>„Volition und lernbegleitende Emotionen“</b> ein. Es liegt auf der motivational-volitionalen Seite des erfolgreichen Lernens.</p></div>
+<div class="ergbox"><b>Emotion im INVO-Modell</b><p><span class="erg">Ergänzung</span> Im <b>INVO-Modell</b> (Hasselhorn & Gold, 2013) kreist Heine diesmal das Rad <b>„Volition und lernbegleitende Emotionen“</b> ein. Es liegt auf der motivational-volitionalen Seite des erfolgreichen Lernens.</p></div>
 <p class="small muted">Folien 12–17 (Sitzung 9)</p>`,
 check:[
  {q:"Welche drei Manifestationsebenen von Emotion nennt Heine?", o:["Sympathikus, Parasympathikus und Gleichgewicht","Reiz, Reaktion und Konsequenz","Körper, Verhalten, Kognition","Gesichtsausdruck, Stimme und Körperhaltung"], a:2, ex:"Körper (Gesichtsausdruck, Physiologie), Verhalten (Handlungstendenzen), Kognition (Erleben, Regulation, Bewertung).", w:["Das beschreibt nur die autonome Regulation, also einen Teil der Ebene Körper.","Das ist das Schema der operanten Konditionierung.",null,"Der Gesichtsausdruck ist nur ein Teil der Ebene Körper."]},
@@ -27,7 +27,7 @@ check:[
 <p>Zentral sind etablierte <b>„Thought-Action“-Tendenzen</b> (Plutchik, 1975), die mit spezifischen Emotionen verbunden sind. Sie folgen dem <b>hedonistischen Prinzip</b>:</p>
 <ul><li><b>Avoidance</b>: unangenehme Zustände vermeiden</li>
 <li><b>Seeking</b>: angenehme Zustände aufsuchen</li></ul>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> Das Verzweigungsbild auf Folie 19 liest sich so: <b>Reizereignis → Bewertung → angenehm oder unangenehm → Annäherung oder Vermeidung → Handlung</b>.</p>
+<div class="ergbox"><b>Verzweigungsbild auf Folie 19</b><p><span class="erg">Ergänzung</span> Das Verzweigungsbild auf Folie 19 liest sich so: <b>Reizereignis → Bewertung → angenehm oder unangenehm → Annäherung oder Vermeidung → Handlung</b>.</p>
 <table class="kvq"><tr><th>Annäherung (angenehm)</th><td>Explorieren: Erwartung, Hoffnung<br>Orientierung: Überraschung<br>Einverleiben: vertrauensvolles Akzeptieren<br>Paaren: Freude, Erregung</td></tr>
 <tr><th>Vermeidung (unangenehm)</th><td>Kämpfen: Wut<br>Fliehen: Furcht, Angst<br>Hilfesuchen: Trauer<br>Erbrechen: Ekel</td></tr></table>
 <p>Achtung: Auch Kämpfen (Wut) steht im Bild auf der Seite der Vermeidung, weil ein unangenehmer Zustand beendet werden soll.</p></div>
@@ -51,7 +51,7 @@ check:[
 <tr><th class="nw">Valenz</th><td><b>subjektive Qualität</b> der emotionalen Reaktion (negativ bis positiv)</td></tr></table>
 {{fig:circ}}
 <div class="merk"><b>So stand es in der Klausur WiSe 24/25 (10 Punkte)</b><p class="mi">Beide Dimensionen benennen, je zwei maximale Ausprägungen eintragen, eine Emotion verorten und am Beispiel Prüfungsangst je Dimension eine Regulationsstrategie nennen. Dort heißt das Modell „Russells Circumplexmodell affektiver Zustände (1980)“; welche Dimension auf welche Achse kommt, war frei.</p></div>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> Lage im Bild der Folie: <b>Überraschung</b> oben (hohes Arousal), <b>Furcht, Ärger, Ekel</b> links oben, <b>Trauer</b> links knapp unter der Mitte, <b>Freude</b> rechts leicht über der Mitte, <b>Ruhe und Entspannung</b> rechts unten. Orthogonal heißt: Kennt man die Valenz, weiß man noch nichts über das Arousal.</p></div>
+<div class="ergbox"><b>Lage der Emotionen im Bild</b><p><span class="erg">Ergänzung</span> Lage im Bild der Folie: <b>Überraschung</b> oben (hohes Arousal), <b>Furcht, Ärger, Ekel</b> links oben, <b>Trauer</b> links knapp unter der Mitte, <b>Freude</b> rechts leicht über der Mitte, <b>Ruhe und Entspannung</b> rechts unten. Orthogonal heißt: Kennt man die Valenz, weiß man noch nichts über das Arousal.</p></div>
 <p class="small muted">Folien 20–21 (Sitzung 9)</p>`,
 check:[
  {q:"Welche beiden Dimensionen hat das Circumplex-Modell?", o:["Intensität und Dauer","Annäherung und Vermeidung","Lokation und Stabilität","Arousal und Valenz"], a:3, ex:"Arousal: Intensität der körperlichen Reaktion. Valenz: positive oder negative Qualität.", w:["Dauer ist keine Dimension des Modells.","Das sind Handlungsrichtungen, keine Dimensionen des Modells.","Das sind Dimensionen der Attribution nach Weiner (Kapitel Motivation).",null]},
@@ -63,6 +63,7 @@ check:[
 <table class="kvq"><tr><th>James-Lange-Theorie (James, 1890)</th><td>Ereignis → Arousal → <b>dessen Gewahrwerden</b> → Emotion<br>„Ich habe Angst, weil ich zittere.“</td></tr>
 <tr><th>Zwei-Faktoren-Theorie (Schachter & Singer, 1962)</th><td>Ereignis → Arousal → <b>Bewertung</b> („labelling“) → spezifische Emotion</td></tr>
 <tr><th>Facial-Feedback-Theorie (Tomkins, 1962)</th><td>Ereignis → <b>Veränderung der Mimik</b> → Emotion</td></tr></table>
+{{fig:emotheorien}}
 <p><b>James-Lange:</b> Ein Reiz löst direkt eine <b>unspezifische</b> physiologische Reaktion aus. Die Emotion entsteht durch bewusstes Wahrnehmen dieser körperlichen Veränderung. <b>Drei Probleme:</b></p>
 <ul><li>Die Rückmeldung etwa <b>viszeraler Prozesse</b> (innere Organe) ist zu <b>diffus</b>.</li>
 <li><b>Gleiche körperliche Reaktionen</b> treten bei verschiedenen Emotionen auf (z. B. „Gänsehaut“).</li>
@@ -70,7 +71,7 @@ check:[
 <p><b>Schachter & Singer:</b> Emotionen haben neben der Physiologie einen <b>zweiten unverzichtbaren Anteil</b>, die kognitive Bewertung (<b>Appraisal</b>). Man ist erstens undifferenziert erregt und kommt zweitens im Zusammenhang mit der Situation zu einer Bewertung. Erst sie macht die Emotion reizspezifisch.</p>
 <p><b>Gesichtsausdruck:</b> Er hat <b>kommunikative Funktion</b>, dient der <b>Emotionsregulation</b> (Spannungsabfuhr) und <b>modifiziert das Erleben</b>. Die mimischen Muster von etwa sechs Basisemotionen sind <b>kulturunabhängig</b> (Ekman & Friesen, 1971). Kulturspezifische Verhaltenskodizes beeinflussen den Ausdruck <b>quantitativ, aber nicht qualitativ</b>.</p>
 <p><b>Facial Feedback:</b> Schon <b>Darwin (1872)</b> schrieb, der freie Ausdruck einer Emotion verstärke sie. Als Beleg nennt Heine die Manipulation von Mimik in der <b>Bleistiftstudie</b> (Strack et al., 1988).</p>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> In der Bleistiftstudie hielten Personen einen Stift mit den Zähnen (Lächelmuskeln aktiv) oder mit den Lippen (Lächeln gehemmt) und fanden Cartoons im ersten Fall lustiger. Eine große Wiederholungsstudie fand diesen Effekt 2016 nicht. Für die Klausur gilt die Folie: Die Studie ist der Beleg.</p></div>
+<div class="ergbox"><b>Die Bleistiftstudie</b><p><span class="erg">Ergänzung</span> In der Bleistiftstudie hielten Personen einen Stift mit den Zähnen (Lächelmuskeln aktiv) oder mit den Lippen (Lächeln gehemmt) und fanden Cartoons im ersten Fall lustiger. Eine große Wiederholungsstudie fand diesen Effekt 2016 nicht. Für die Klausur gilt die Folie: Die Studie ist der Beleg.</p></div>
 <p class="small muted">Folien 23–27 (Sitzung 9)</p>`,
 check:[
  {q:"Was kommt bei Schachter & Singer gegenüber James-Lange hinzu?", o:["Die körperliche Erregung nach dem Reiz","Die Rückmeldung der Gesichtsmuskeln","Die kognitive Bewertung","Eine angeborene Basisemotion"], a:2, ex:"Zweiter Faktor neben dem Arousal: Appraisal bzw. kognitives Labelling.", w:["Arousal nehmen beide Theorien an.","Das ist die Facial-Feedback-Theorie.",null,"Basisemotionen gehören zu den kategorialen Ansätzen."]},
@@ -80,14 +81,15 @@ check:[
 ]},
 {id:"4-5", t:"Emotion in der Schule und Ansatzpunkte der Regulation", html:`
 <p>Emotionen begleiten das Lernen, und Schulangst ist gut untersucht (<b>Fischer et al., 2022</b>, zu Risikofaktoren bei <b>Schulangst</b>).</p>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> In der Grafik der Studie werden leistungsbezogene Sorgen (Angst vor Klassenarbeiten, weniger zustande bringen als andere) häufiger bejaht als Angst vor Lehrkräften oder Mitschülern. Diese beiden verneint die Mehrheit deutlich.</p></div>
+<div class="ergbox"><b>Was Schüler am meisten sorgt</b><p><span class="erg">Ergänzung</span> In der Grafik der Studie werden leistungsbezogene Sorgen (Angst vor Klassenarbeiten, weniger zustande bringen als andere) häufiger bejaht als Angst vor Lehrkräften oder Mitschülern. Diese beiden verneint die Mehrheit deutlich.</p></div>
 <p><b>Definition:</b> <b>Emotionsregulation</b> ist die Fähigkeit eines Individuums, <b>eigenes emotionales Erleben zu beeinflussen bzw. zu kontrollieren</b>. Vier Aspekte unterliegen ihr:</p>
 <table class="kvq"><tr><th>Emotionales Erleben</th><td>Angst, Wut …</td></tr>
 <tr><th>Emotionsbezogene Kognitionen</th><td>emotionsbezogene Gedanken, Self-Monitoring</td></tr>
 <tr><th>Physiologische Prozesse</th><td>Herzrasen, Erröten</td></tr>
 <tr><th>Verhaltenstendenzen</th><td>Vermeidung, Gesichtsausdruck</td></tr></table>
 <p>Wo kann Regulation ansetzen? Heine zeigt die <b>Control-value theory of achievement emotions</b> (<b>Pekrun & Perry, 2014</b>) für leistungsbezogene Emotionen.</p>
-<div class="ergbox"><p><span class="erg">Ergänzung</span> Lesart des Schaubilds: <b>Umwelt → Appraisal → Emotion → Lernen und Leistung</b>, mit Rückwirkung der Leistung auf alles davor. Appraisal meint <b>Kontrolle</b> (Schaffe ich das?) und <b>Wert</b> (Ist es mir wichtig?). An jeder Station gibt es einen Ansatzpunkt:</p>
+{{fig:cvt}}
+<div class="ergbox"><b>Schaubild und Ansatzpunkte</b><p><span class="erg">Ergänzung</span> Lesart des Schaubilds: <b>Umwelt → Appraisal → Emotion → Lernen und Leistung</b>, mit Rückwirkung der Leistung auf alles davor. Appraisal meint <b>Kontrolle</b> (Schaffe ich das?) und <b>Wert</b> (Ist es mir wichtig?). An jeder Station gibt es einen Ansatzpunkt:</p>
 <table class="kvq"><tr><th class="nw">Umwelt</th><td>Lernumgebung gestalten: Unterrichtsqualität, Autonomie, Rückmeldung</td></tr>
 <tr><th class="nw">Appraisal</th><td>bewertungsorientierte Regulation: Situation umdeuten</td></tr>
 <tr><th class="nw">Emotion</th><td>emotionsorientierte Regulation: z. B. Atemübung, Entspannung</td></tr>
@@ -117,43 +119,43 @@ check:[
 ];
 
 CARDS[4]=[
- {id:"c4-01", f:"Emotion (Definition)", b:"Was: komplexe Muster körperlicher und mentaler Reaktionen\nWorauf: externe oder interne Stimuli\nFolge: Verhaltenstendenzen\nBeispiel: Beim Aufrufen an die Tafel rast das Herz, und der Schüler will am liebsten raus."},
- {id:"c4-02", f:"Die drei Manifestationsebenen von Emotion", b:"Körper\nVerhalten\nKognition"},
- {id:"c4-03", f:"Emotion auf der Ebene Körper: die zwei Aspekte", b:"Gesichtsausdruck: emotionsspezifische Konfiguration der Gesichtsmuskulatur\nPhysiologische Zustände: Veränderungen, die das autonome Nervensystem reguliert"},
- {id:"c4-04", f:"Emotion auf der Ebene Verhalten", b:"Motorische und Handlungstendenzen: der Drang, in spezifischer Weise zu handeln\nBeispiel: weglaufen wollen bei Angst."},
- {id:"c4-05", f:"Emotion auf der Ebene Kognition: die drei Aspekte", b:"Subjektives Erleben: persönliche Erfahrung des Zustands\nEmotionsregulation: Strategie des Umgangs damit\nIndividuelle Bewertung: Einschätzung der Situation"},
- {id:"c4-06", f:"Sympathische Prozesse bei Emotionen", b:"Wozu: bereiten den Körper auf Aktivität vor\nEs steigen: Blutdruck/Herzschlag, Atmung, Blutzucker, Schweißbildung, Pupillengröße"},
- {id:"c4-07", f:"Parasympathische Prozesse bei Emotionen", b:"Was: gegenläufig zu den sympathischen\nWozu: Herstellung des Äquilibriums (Gleichgewichts)"},
- {id:"c4-08", f:"Vier Unterschiede: Stimmung gegenüber Emotion", b:"weniger spezifisch\nweniger intensiv\nzeitlich eher ausgedehnt\nweniger reaktiv\nBeispiel: Wut über eine Fünf (Emotion) vs. den ganzen Tag schlecht drauf (Stimmung)."},
- {id:"c4-09", f:"Funktion von Emotion: klassische Annahme vs. heutiger Fokus", b:"Klassisch: Regulation sozialer Prozesse\nFokus: handlungssteuernde Wirkung (evolutionär, „Fight-or-Flight“)"},
- {id:"c4-10", f:"Thought-Action-Tendenzen (Plutchik, 1975)", b:"Was: etablierte Handlungstendenzen, verbunden mit spezifischen Emotionen\nPrinzip: hedonistisch\nBeispiel: Angst drängt zur Flucht."},
- {id:"c4-11", f:"Hedonistisches Prinzip: die zwei Richtungen", b:"Avoidance: unangenehme Zustände vermeiden\nSeeking: angenehme Zustände aufsuchen"},
- {id:"c4-12", erg:true, f:"Verzweigungsbild: die vier Handlungen auf der Seite der Vermeidung", b:"Kämpfen: Wut\nFliehen: Furcht, Angst\nHilfesuchen: Trauer\nErbrechen: Ekel"},
- {id:"c4-13", erg:true, f:"Verzweigungsbild: die vier Handlungen auf der Seite der Annäherung", b:"Explorieren: Erwartung, Hoffnung\nOrientierung: Überraschung\nEinverleiben: vertrauensvolles Akzeptieren\nPaaren: Freude, Erregung"},
- {id:"c4-14", f:"Kategoriale vs. dimensionale Ansätze", b:"Kategorial: Repertoire diskreter Basisemotionen (Ekman, Panksepp)\nDimensional: Einordnung nach unabhängigen Dimensionen (Wundt, Circumplex-Modell)"},
- {id:"c4-15", f:"Die fünf Kriterien für Basisemotionen", b:"auslösende Reize universell\nspezifischer Ausdruck universell\nkörperliche Reaktion universell\nbei allen Primaten nachweisbar\nrasch, kurz, unwillkürlich"},
- {id:"c4-16", f:"Ekmans (1982) sechs Basisemotionen", b:"Ekel\nFreude\nFurcht\nTrauer\nÜberraschung\nWut"},
- {id:"c4-17", f:"Panksepps (1982) vier Basisemotionen", b:"Erwartung\nFurcht\nPanik\nWut"},
- {id:"c4-18", f:"Circumplex-Modell (Barrett & Russell, 1999): die zwei Dimensionen", b:"Arousal: Intensitätsniveau der körperlichen Reaktion (niedrig–hoch)\nValenz: subjektive Qualität der emotionalen Reaktion (negativ–positiv)\nVerhältnis: orthogonal, also unabhängig voneinander"},
- {id:"c4-19", f:"Circumplex-Modell: je ein Beispiel für die vier Felder", b:"negativ, hohes Arousal: Wut, Angst\npositiv, hohes Arousal: Begeisterung\nnegativ, niedriges Arousal: Traurigkeit\npositiv, niedriges Arousal: Gelassenheit"},
- {id:"c4-20", f:"James-Lange-Theorie: der Ablauf", b:"Ereignis → Arousal → dessen Gewahrwerden → Emotion\nMerksatz: „Ich habe Angst, weil ich zittere.“"},
- {id:"c4-21", f:"Drei Probleme der James-Lange-Theorie", b:"Rückmeldung viszeraler Prozesse ist zu diffus\ngleiche Körperreaktion bei verschiedenen Emotionen (Gänsehaut)\nErleben auch bei unterbrochener Reizweiterleitung möglich (reduziert)"},
- {id:"c4-22", f:"Zwei-Faktoren-Theorie (Schachter & Singer, 1962): der Ablauf", b:"Ereignis → Arousal → Bewertung (Labelling) → spezifische Emotion\nFaktor 1: undifferenzierte physiologische Erregung\nFaktor 2: kognitive Bewertung (Appraisal)\nBeispiel: Herzklopfen vor dem Auftritt wird als Angst oder als Vorfreude gedeutet."},
- {id:"c4-23", f:"Facial-Feedback-Theorie (Tomkins, 1962): der Ablauf", b:"Ereignis → Veränderung der Mimik → Emotion\nKern: Mimik beeinflusst das Erleben systematisch\nBeleg: Bleistiftstudie (Strack et al., 1988)"},
- {id:"c4-24", f:"Die drei Funktionen des emotionalen Gesichtsausdrucks", b:"Kommunikation\nEmotionsregulation (Spannungsabfuhr)\nModifikation des emotionalen Erlebens"},
- {id:"c4-25", f:"Mimik und Kultur (Ekman & Friesen, 1971)", b:"Muster: bei etwa sechs Basisemotionen kulturunabhängig\nVerhaltenskodizes: beeinflussen den Ausdruck quantitativ, nicht qualitativ"},
- {id:"c4-26", f:"Emotionsregulation (Definition)", b:"Fähigkeit eines Individuums, eigenes emotionales Erleben zu beeinflussen bzw. zu kontrollieren"},
- {id:"c4-27", f:"Die vier Aspekte, die der Emotionsregulation unterliegen", b:"emotionales Erleben (Angst, Wut)\nemotionsbezogene Kognitionen (Gedanken, Self-Monitoring)\nphysiologische Prozesse (Herzrasen, Erröten)\nVerhaltenstendenzen (Vermeidung, Gesichtsausdruck)"},
+ {id:"c4-01", f:"Was ist eine Emotion?", b:"Ein **komplexes Muster körperlicher und mentaler Reaktionen** auf **externe oder interne Stimuli**, aus dem **Verhaltenstendenzen** folgen.\nBeispiel: Beim Aufrufen an die Tafel rast das Herz, und der Schüler will am liebsten raus."},
+ {id:"c4-02", f:"Die drei Manifestationsebenen von Emotion", b:"1. Körper\n2. Verhalten\n3. Kognition\nBeispiel: Vor dem Referat: Herzrasen (Körper), weglaufen wollen (Verhalten), „Das wird peinlich“ (Kognition)."},
+ {id:"c4-03", f:"Emotion auf der Ebene Körper: zwei Aspekte", b:"Gesichtsausdruck: emotionsspezifische Konfiguration der Gesichtsmuskulatur\nPhysiologische Zustände: Veränderungen, die das autonome Nervensystem reguliert\nBeispiel: aufgerissene Augen (Gesichtsausdruck), Herzrasen (physiologischer Zustand)."},
+ {id:"c4-04", f:"Wie zeigt sich Emotion auf der Ebene Verhalten?", b:"Als **motorische und Handlungstendenzen**: der **Drang, in spezifischer Weise zu handeln**.\nBeispiel: weglaufen wollen bei Angst."},
+ {id:"c4-05", f:"Emotion auf der Ebene Kognition: drei Aspekte", b:"1. Subjektives Erleben: persönliche Erfahrung des Zustands\n2. Emotionsregulation: Strategie des Umgangs damit\n3. Individuelle Bewertung: Einschätzung der Situation"},
+ {id:"c4-06", f:"Was bewirken sympathische Prozesse bei Emotionen?", b:"Sie **bereiten den Körper auf Aktivität vor**. Es steigen: **Blutdruck/Herzschlag, Atmung, Blutzucker, Schweißbildung, Pupillengröße**.\nBeispiel: Kurz vor dem Sprint pocht das Herz, die Hände werden feucht."},
+ {id:"c4-07", f:"Was bewirken parasympathische Prozesse bei Emotionen?", b:"Sie laufen **gegenläufig zu den sympathischen** und stellen das **Äquilibrium (Gleichgewicht)** her.\nBeispiel: Nach der Prüfung werden Puls und Atmung wieder ruhiger."},
+ {id:"c4-08", f:"Vier Unterschiede: Stimmung gegenüber Emotion", b:"1. weniger spezifisch\n2. weniger intensiv\n3. zeitlich eher ausgedehnt\n4. weniger reaktiv\nBeispiel: Wut über eine Fünf (Emotion), den ganzen Tag schlecht drauf (Stimmung)."},
+ {id:"c4-09", f:"Funktion von Emotion: klassische Annahme und heutiger Fokus", b:"Klassisch: Regulation sozialer Prozesse\nFokus: handlungssteuernde Wirkung (evolutionär, „Fight-or-Flight“)"},
+ {id:"c4-10", f:"Was sind Thought-Action-Tendenzen? (Plutchik, 1975)", b:"**Etablierte Handlungstendenzen**, die mit **spezifischen Emotionen** verbunden sind. Sie folgen dem **hedonistischen Prinzip**.\nBeispiel: Angst drängt zur Flucht."},
+ {id:"c4-11", f:"Hedonistisches Prinzip: zwei Richtungen", b:"Avoidance: unangenehme Zustände vermeiden\nSeeking: angenehme Zustände aufsuchen\nBeispiel: Zahnarzttermin verschieben (Avoidance), Freunde treffen (Seeking)."},
+ {id:"c4-12", erg:true, f:"Verzweigungsbild: die vier Handlungen auf der Seite der Vermeidung", b:"1. Kämpfen: Wut\n2. Fliehen: Furcht, Angst\n3. Hilfesuchen: Trauer\n4. Erbrechen: Ekel"},
+ {id:"c4-13", erg:true, f:"Verzweigungsbild: die vier Handlungen auf der Seite der Annäherung", b:"1. Explorieren: Erwartung, Hoffnung\n2. Orientierung: Überraschung\n3. Einverleiben: vertrauensvolles Akzeptieren\n4. Paaren: Freude, Erregung"},
+ {id:"c4-14", f:"Kategoriale und dimensionale Ansätze", b:"Kategorial: Repertoire diskreter Basisemotionen (Ekman, Panksepp)\nDimensional: Einordnung nach unabhängigen Dimensionen (Wundt, Circumplex-Modell)\nBeispiel: „Das ist Wut“ (kategorial), „sehr unangenehm und stark erregt“ (dimensional)."},
+ {id:"c4-15", f:"Fünf Kriterien für Basisemotionen", b:"1. auslösende Reize universell\n2. spezifischer Ausdruck universell\n3. körperliche Reaktion universell\n4. bei allen Primaten nachweisbar\n5. rasch, kurz, unwillkürlich"},
+ {id:"c4-16", f:"Ekmans (1982) sechs Basisemotionen", b:"1. Ekel\n2. Freude\n3. Furcht\n4. Trauer\n5. Überraschung\n6. Wut"},
+ {id:"c4-17", f:"Panksepps (1982) vier Basisemotionen", b:"1. Erwartung\n2. Furcht\n3. Panik\n4. Wut\nMerke: Furcht und Wut stehen auch bei Ekman, Erwartung und Panik nur bei Panksepp."},
+ {id:"c4-18", f:"Circumplex-Modell (Barrett & Russell, 1999): zwei Dimensionen", b:"Arousal: Intensitätsniveau der körperlichen Reaktion (niedrig–hoch)\nValenz: subjektive Qualität der emotionalen Reaktion (negativ–positiv)\nMerke: Die Dimensionen sind orthogonal, also unabhängig voneinander."},
+ {id:"c4-19", f:"Circumplex-Modell: je ein Beispiel für die vier Felder", b:"1. Negativ, hohes Arousal: Wut, Angst\n2. Positiv, hohes Arousal: Begeisterung\n3. Negativ, niedriges Arousal: Traurigkeit\n4. Positiv, niedriges Arousal: Gelassenheit"},
+ {id:"c4-20", f:"James-Lange-Theorie: Wie entsteht eine Emotion?", b:"**Ereignis → Arousal → dessen Gewahrwerden → Emotion**\nBeispiel: „Ich habe Angst, weil ich zittere.“"},
+ {id:"c4-21", f:"Drei Probleme der James-Lange-Theorie", b:"1. Rückmeldung viszeraler Prozesse ist zu diffus\n2. Gleiche Körperreaktion bei verschiedenen Emotionen (Gänsehaut)\n3. Erleben auch bei unterbrochener Reizweiterleitung möglich (reduziert)"},
+ {id:"c4-22", f:"Zwei-Faktoren-Theorie (Schachter & Singer, 1962): Wie entsteht eine Emotion?", b:"**Ereignis → Arousal → Bewertung (Labelling) → spezifische Emotion.** Faktor 1 ist die **undifferenzierte physiologische Erregung**, Faktor 2 die **kognitive Bewertung (Appraisal)**.\nBeispiel: Herzklopfen vor dem Auftritt wird als Angst oder als Vorfreude gedeutet."},
+ {id:"c4-23", f:"Facial-Feedback-Theorie (Tomkins, 1962): Wie entsteht eine Emotion?", b:"**Ereignis → Veränderung der Mimik → Emotion.** Die Mimik beeinflusst das Erleben **systematisch**.\nMerke: Beleg ist die Bleistiftstudie (Strack et al., 1988)."},
+ {id:"c4-24", f:"Drei Funktionen des emotionalen Gesichtsausdrucks", b:"1. Kommunikation\n2. Emotionsregulation (Spannungsabfuhr)\n3. Modifikation des emotionalen Erlebens"},
+ {id:"c4-25", f:"Mimik und Kultur: Was fanden Ekman & Friesen (1971)?", b:"Die Muster sind bei **etwa sechs Basisemotionen kulturunabhängig**. **Verhaltenskodizes** beeinflussen den Ausdruck **quantitativ, nicht qualitativ**.\nBeispiel: Auf einer Beerdigung weint man je nach Kultur laut oder leise, das Trauergesicht ist dasselbe."},
+ {id:"c4-26", f:"Was ist Emotionsregulation?", b:"Die **Fähigkeit** eines Individuums, **eigenes emotionales Erleben zu beeinflussen bzw. zu kontrollieren**.\nBeispiel: Vor der Antwort auf eine freche Bemerkung erst einmal durchatmen."},
+ {id:"c4-27", f:"Vier Aspekte, die der Emotionsregulation unterliegen", b:"1. emotionales Erleben (Angst, Wut)\n2. emotionsbezogene Kognitionen (Gedanken, Self-Monitoring)\n3. physiologische Prozesse (Herzrasen, Erröten)\n4. Verhaltenstendenzen (Vermeidung, Gesichtsausdruck)"},
  {id:"c4-28", f:"Prüfungsangst regulieren: je eine Strategie für Valenz und Arousal", b:"Valenz: Prüfung umdeuten, sich ermutigend zureden\nArousal: langsam atmen, Muskeln entspannen"},
- {id:"c4-29", erg:true, f:"Control-value theory (Pekrun & Perry, 2014): die Kette", b:"Umwelt → Appraisal → Emotion → Lernen und Leistung\nAppraisal: Kontrolle (Schaffe ich das?) und Wert (Ist es mir wichtig?)"},
- {id:"c4-30", erg:true, f:"Control-value theory: die vier Ansatzpunkte für Regulation", b:"Umwelt: Lernumgebung gestalten\nAppraisal: Situation umdeuten\nEmotion: z. B. entspannen\nLeistung: Kompetenzen trainieren"},
- {id:"c4-31", f:"Die drei Entwicklungsmuster der Emotionsregulation", b:"von external (Bezugsperson) zu internal (selbst)\nzunehmend kognitive Strategien\nzunehmende Angemessenheit der Strategien"},
- {id:"c4-32", f:"Selbstregulation in den ersten zwei Jahren: die vier Schritte", b:"bis ½ Jahr: vollständig external reguliert\nüber 6 Monate: Blick abwenden\nab 8 Monaten: körperliche Selbstberuhigung\n1–2 Jahre: sich ablenken"},
- {id:"c4-33", f:"Womit hängt emotionale Selbstregulation v. a. zusammen?", b:"Mit der emotionsbezogenen Verbalisierung der Eltern\nBeispiel: „Du bist gerade wütend, weil das Spiel vorbei ist.“"},
- {id:"c4-34", f:"Handlungsorientierte vs. kognitive Regulation", b:"Früh, handlungsorientiert: z. B. sich entfernen\nSpäter, kognitiv: Ziele überdenken, herunterspielen"},
- {id:"c4-35", f:"Angemessenheit der Regulation: Was lernen Kinder zu unterscheiden?", b:"Kontrollierbare Stressoren: z. B. Aufgaben\nNicht kontrollierbare Stressoren: z. B. Arztbesuch\nErgebnis: Handlungsflexibilität statt Frustration"}
+ {id:"c4-29", erg:true, f:"Control-value theory (Pekrun & Perry, 2014): die Kette", b:"**Umwelt → Appraisal → Emotion → Lernen und Leistung.** Das Appraisal fragt nach **Kontrolle** (Schaffe ich das?) und **Wert** (Ist es mir wichtig?).\nBeispiel: „Die Arbeit ist wichtig, aber ich schaffe sie nicht“ führt zu Prüfungsangst."},
+ {id:"c4-30", erg:true, f:"Control-value theory: vier Ansatzpunkte für Regulation", b:"1. Umwelt: Lernumgebung gestalten\n2. Appraisal: Situation umdeuten\n3. Emotion: z. B. entspannen\n4. Leistung: Kompetenzen trainieren"},
+ {id:"c4-31", f:"Drei Entwicklungsmuster der Emotionsregulation", b:"1. von external (Bezugsperson) zu internal (selbst)\n2. zunehmend kognitive Strategien\n3. zunehmende Angemessenheit der Strategien"},
+ {id:"c4-32", f:"Selbstregulation in den ersten zwei Jahren: vier Schritte", b:"1. bis ½ Jahr: vollständig external reguliert\n2. über 6 Monate: Blick abwenden\n3. ab 8 Monaten: körperliche Selbstberuhigung\n4. 1–2 Jahre: sich ablenken"},
+ {id:"c4-33", f:"Womit hängt emotionale Selbstregulation v. a. zusammen?", b:"Mit der **emotionsbezogenen Verbalisierung der Eltern**.\nBeispiel: „Du bist gerade wütend, weil das Spiel vorbei ist.“"},
+ {id:"c4-34", f:"Handlungsorientierte und kognitive Regulation", b:"Handlungsorientiert (früh): z. B. sich entfernen\nKognitiv (später): Ziele überdenken, herunterspielen\nBeispiel: Aus dem Zimmer rennen (handlungsorientiert), „War doch nur ein Spiel“ (kognitiv)."},
+ {id:"c4-35", f:"Angemessenheit der Regulation: Was lernen Kinder zu unterscheiden?", b:"**Kontrollierbare Stressoren** (z. B. Aufgaben) von **nicht kontrollierbaren** (z. B. Arztbesuch). Das Ergebnis ist **Handlungsflexibilität statt Frustration**.\nBeispiel: Beim Arzt lenkt sich das Kind ab, bei der Matheaufgabe fragt es nach Hilfe."}
 ];
-CARDS[5].push({id:"c5-45", f:"SMART-Goals (Latham, 2003): die fünf Buchstaben", b:"S: spezifisch\nM: messbar\nA: attraktiv (bzw. ausführbar, akzeptiert)\nR: realistisch\nT: terminiert\nBeispiel: „Bis Freitag löse ich zehn Bruchaufgaben ohne Hilfe.“"});
+CARDS[5].push({id:"c5-45", f:"SMART-Goals (Latham, 2003): die fünf Buchstaben", b:"1. S: spezifisch\n2. M: messbar\n3. A: attraktiv (bzw. ausführbar, akzeptiert)\n4. R: realistisch\n5. T: terminiert\nBeispiel: „Bis Freitag löse ich zehn Bruchaufgaben ohne Hilfe.“"});
 Object.assign(CARD_INFO,{
  "c4-06":"Sympathikus: der aktivierende Teil des autonomen Nervensystems.",
  "c4-07":"Eselsbrücke: Parasympathikus steht für Pause.",
